@@ -71,7 +71,7 @@ evals/
 ```bash
 cd <skill 根目录>
 
-python evals/scripts/validate_catalog.py            # catalog 标签机检（--apply 降级、--strict 严格）
+python evals/scripts/validate_catalog.py            # catalog 标签机检 v3（--apply 同步标签并写审计）
 python evals/scripts/check_staleness.py             # review_by 过期 / 缺 frontmatter / 日期错配
 python evals/scripts/scan_hardcoded.py              # 主题文件里的写死数值扫描
 python evals/scripts/validate_output.py --self-test # 校验器自测（7 个夹具）

@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**加利福尼亚州的分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自试点与本次实际打开的官方服务清单（证据见 `../ca/inventory-log.md`），再补充商业服务机构常见主题。表格内"文件"列路径（如 `ca/xxx.md`）相对 `references/` 目录。
 
-> 三档状态的可机检定义与机检命令以全局索引 `../../jurisdictions.yaml` 为准；本分区沿用同一套判据。深链判据为 ≥2（试点结论）。地方层见 `ca/profile.md`（`local_layer: [local_sales, local_property, local_transfer]`）。
+> 三档状态的可机检定义与机检命令以全局索引 `../../jurisdictions.yaml` 为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件；机制见 `evals/scripts/validate_catalog.py`）。地方层见 `ca/profile.md`（`local_layer: [local_sales, local_property, local_transfer]`）。
 
 ---
 
@@ -37,10 +37,10 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A3. 销售与使用税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Seller's permit 登记与 engaged in business 判定 | CDTFA | ca/sales-use-tax.md | 专题级 |
+| Seller's permit 登记与 engaged in business 判定 | CDTFA | ca/sales-use-tax.md | 导航级 |
 | 销售税三组件（state / local / district） | CDTFA | ca/sales-use-tax.md, ca/local-overview.md | 专题级 |
-| 使用税（合格购买者 / 州外采购 / 个人申报） | CDTFA / FTB | ca/sales-use-tax.md | 专题级 |
-| 数字产品应税性（SB 122，2027 起） | CDTFA | ca/sales-use-tax.md | 专题级 |
+| 使用税（合格购买者 / 州外采购 / 个人申报） | CDTFA / FTB | ca/sales-use-tax.md | 导航级 |
+| 数字产品应税性（SB 122，2027 起） | CDTFA | ca/sales-use-tax.md | 导航级 |
 | nexus / marketplace facilitator | CDTFA | ca/sales-use-tax.md | 导航级 |
 | 免税证明 / 转售证 | CDTFA | ca/sales-use-tax.md | 导航级 |
 | 地方附加税与 district tax 归集 | CDTFA / 地方 | ca/sales-use-tax.md, ca/local-overview.md | 导航级 |
@@ -48,8 +48,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A4. 雇主预扣税与工资相关税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 雇主工资税总览（UI / ETT / SDI / PIT） | EDD | ca/employer-payroll.md | 专题级 |
-| 应税工资计算（UI / ETT / SDI） | EDD | ca/employer-payroll.md | 专题级 |
+| 雇主工资税总览（UI / ETT / SDI / PIT） | EDD | ca/employer-payroll.md | 导航级 |
+| 应税工资计算（UI / ETT / SDI） | EDD | ca/employer-payroll.md | 导航级 |
 | SDI 与 PFL 预扣 | EDD | ca/employer-payroll.md | 导航级 |
 | PIT withholding 与存款时间表 | EDD | ca/employer-payroll.md | 导航级 |
 | ABC Test 雇员 vs 承包商分类 | EDD / DIR | ca/employer-payroll.md | 导航级 |
@@ -102,7 +102,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B1. 实体设立与名称
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| LLC / Corporation 设立 | SOS | ca/entity-registration.md | 专题级 |
+| LLC / Corporation 设立 | SOS | ca/entity-registration.md | 导航级 |
 | 名称可用性 / name reservation | SOS | ca/entity-registration.md | 导航级 |
 | Statement of Information（年报/双年报） | SOS | ca/entity-registration.md | 导航级 |
 | Registered agent 与法定地址 | SOS | ca/entity-registration.md | 导航级 |

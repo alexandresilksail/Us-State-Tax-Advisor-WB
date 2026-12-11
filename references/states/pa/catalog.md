@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**宾州分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../pa/inventory-log.md`）。表格内“文件”列路径相对 `references/` 目录。
 
-> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。深链判据 ≥2。地方层见 `pa/profile.md`（`local_layer: [city_income, occupational_license, local_sales, local_property, local_transfer]`）。宾州**有 flat PIT + inheritance/estate tax + realty transfer tax + CNIT**，地方有 earned income tax（Act 32）与 Philly/Allegheny 地方销售税。
+> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。地方层见 `pa/profile.md`（`local_layer: [city_income, occupational_license, local_sales, local_property, local_transfer]`）。宾州**有 flat PIT + inheritance/estate tax + realty transfer tax + CNIT**，地方有 earned income tax（Act 32）与 Philly/Allegheny 地方销售税。
 
 ---
 
@@ -25,8 +25,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A2. 公司税 / Business tax
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Pennsylvania corporate net income tax CNIT | Revenue | pa/business-tax.md | 专题级 |
-| PA Act 45 of 2025 CNIT 脱钩 | Revenue | pa/business-tax.md | 专题级 |
+| Pennsylvania corporate net income tax CNIT | Revenue | pa/business-tax.md | 导航级 |
+| PA Act 45 of 2025 CNIT 脱钩 | Revenue | pa/business-tax.md | 导航级 |
 | Gross Receipts / Financial Institutions Tax | Revenue | pa/business-tax.md | 导航级 |
 
 ### A3. 销售与使用税
@@ -82,10 +82,10 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B1. 实体设立
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Pennsylvania LLC formation registered office | DOS | pa/entity-registration.md | 专题级 |
-| Pennsylvania annual report | DOS | pa/entity-registration.md | 专题级 |
+| Pennsylvania LLC formation registered office | DOS | pa/entity-registration.md | 导航级 |
+| Pennsylvania annual report | DOS | pa/entity-registration.md | 导航级 |
 | Fictitious name / foreign association | DOS | pa/entity-registration.md | 导航级 |
-| Federal FinCEN BOI（联邦层） | FinCEN | pa/entity-registration.md | 专题级 |
+| Federal FinCEN BOI（联邦层） | FinCEN | pa/entity-registration.md | 导航级 |
 
 ### B2. 许可与持续合规
 | 主题 | 主管机关 | 文件 | 状态 |
@@ -99,7 +99,6 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 |---|---|---|---|
 | Pennsylvania local tax overview 无城市所得税但有 EIT | 地方 | pa/local-overview.md | 专题级 |
 | Local earned income tax Act 32 | 地方 | pa/local-overview.md | 导航级 |
-| Philadelphia Allegheny local sales tax | 地方 | pa/local-overview.md, pa/sales-use-tax.md | 导航级 |
 
 ---
 

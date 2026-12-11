@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**伊州分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../il/inventory-log.md`）。表格内“文件”列路径相对 `references/` 目录。
 
-> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。深链判据 ≥2。地方层见 `il/profile.md`（`local_layer: [local_sales, local_property, local_transfer]`）。伊州**有州个税与州遗产税**，UI 归 IDES。
+> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。地方层见 `il/profile.md`（`local_layer: [local_sales, local_property, local_transfer]`）。伊州**有州个税与州遗产税**，UI 归 IDES。
 
 ---
 
@@ -17,22 +17,22 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A1. 个人所得税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Illinois individual income tax 居民认定 | IDOR | il/income-tax.md | 专题级 |
-| Illinois individual income tax（单一 flat 税率，无分级） | IDOR | il/income-tax.md | 专题级 |
+| Illinois individual income tax 居民认定 | IDOR | il/income-tax.md | 导航级 |
+| Illinois individual income tax（单一 flat 税率，无分级） | IDOR | il/income-tax.md | 导航级 |
 | IL-1040 申报与 estimated payment | IDOR | il/income-tax.md | 导航级 |
 | 联邦个人所得税层级区分 | IRS（联邦） | il/income-tax.md | 导航级 |
 
 ### A2. 企业所得税 / Business tax
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Illinois corporate income tax | IDOR | il/business-tax.md | 导航级 |
+| Illinois corporate income tax | IDOR | il/business-tax.md | 专题级 |
 | Partnership / S corp pass-through 州级处理 | IDOR | il/business-tax.md | 导航级 |
 | MyTax REG-1 新企业税务注册 | IDOR | il/business-tax.md | 导航级 |
 
 ### A3. 销售与使用税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Illinois sales and use tax 登记与申报 | IDOR | il/sales-use-tax.md | 导航级 |
+| Illinois sales and use tax 登记与申报 | IDOR | il/sales-use-tax.md | 专题级 |
 | Certificate of Resale CRT-61 | IDOR | il/sales-use-tax.md | 导航级 |
 | 远程卖家 / marketplace nexus | IDOR | il/sales-use-tax.md | 导航级 |
 | 地方 home rule 销售税附加 | IDOR/地方 | il/sales-use-tax.md, il/local-overview.md | 导航级 |
@@ -40,8 +40,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A4. 雇主预扣与失业税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Illinois employer withholding | IDOR | il/employer-payroll.md | 专题级 |
-| Illinois unemployment insurance UI-3/40 | IDES | il/employer-payroll.md | 专题级 |
+| Illinois employer withholding | IDOR | il/employer-payroll.md | 导航级 |
+| Illinois unemployment insurance UI-3/40 | IDES | il/employer-payroll.md | 导航级 |
 | IDES 新雇主 UI contribution rate | IDES | il/employer-payroll.md | 导航级 |
 | 联邦 FICA/FUTA 层级区分 | IRS/DOL | il/employer-payroll.md | 导航级 |
 
@@ -76,8 +76,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A9. 税务行政与优惠
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Illinois tax audit appeal | IDOR | il/tax-administration.md | 导航级 |
-| Illinois EITC 与税收优惠 | IDOR/DCEO | il/credits-incentives.md | 导航级 |
+| Illinois tax audit appeal | IDOR | il/tax-administration.md | 专题级 |
+| Illinois EITC 与税收优惠 | IDOR/DCEO | il/credits-incentives.md | 专题级 |
 | Tax amnesty / installment | IDOR | il/tax-administration.md | 导航级 |
 
 ---
@@ -87,10 +87,10 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B1. 实体设立
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Illinois LLC formation registered agent | SOS | il/entity-registration.md | 专题级 |
-| Illinois annual report LLC Corp | SOS | il/entity-registration.md | 专题级 |
+| Illinois LLC formation registered agent | SOS | il/entity-registration.md | 导航级 |
+| Illinois annual report LLC Corp | SOS | il/entity-registration.md | 导航级 |
 | Foreign qualification / termination | SOS | il/entity-registration.md | 导航级 |
-| Federal FinCEN BOI（联邦层） | FinCEN | il/entity-registration.md | 专题级 |
+| Federal FinCEN BOI（联邦层） | FinCEN | il/entity-registration.md | 导航级 |
 
 ### B2. 许可与持续合规
 | 主题 | 主管机关 | 文件 | 状态 |
@@ -111,7 +111,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ## C. 验证与易错点
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 伊州特有易错点与复核策略 | 全机关 | il/verification-notes.md | 导航级 |
+| 伊州特有易错点与复核策略 | 全机关 | il/verification-notes.md | 专题级 |
 | 跨州隔离（无 NY 城市税/无 LLCTA） | 全机关 | il/verification-notes.md | 导航级 |
 
 ---

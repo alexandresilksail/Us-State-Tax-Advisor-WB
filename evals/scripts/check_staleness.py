@@ -5,8 +5,10 @@
 做三件事：
   1. 遍历 `references/**/*.md`，读取 frontmatter 的 `last_verified` / `review_by` /
      `watch`；缺字段、日期不可解析、`review_by < 今天` 一律报出。
-  2. 读取 `references/jurisdictions.yaml` 的 `meta.last_verified`，与州包内文件的
-     最新 `last_verified` 比对，找出"注册表说已核验、但州包文件更旧"的错配。
+  2. **按州**比对：`references/jurisdictions.yaml` 里每个辖区的 `last_verified`
+     与该州包内文件的**最新** `last_verified` 比对——
+     注册表更新 → META-MISMATCH（抬高了核验日）；注册表更旧 → META-LAG（补记即可）。
+     `meta.last_verified` 只作"注册表结构版本"，不参与内容比对。
   3. `--soon N`：把 `review_by` 落在未来 N 天内（默认 30）的文件列为"即将到期"。
 
 分级：
@@ -14,7 +16,8 @@
   DUE-SOON  临近 review_by
   NO-FM     缺 frontmatter 或缺字段
   STALE-FM  review_by 早于 last_verified（自相矛盾）
-  META-MISMATCH  注册表与州包文件日期错配
+  META-MISMATCH  注册表声称的核验日比州包内最新文件更新（不实）
+  META-LAG       注册表落后于州包内最新文件（记账滞后，不影响结论）
 
 用法：
   python evals/scripts/check_staleness.py [--root .] [--soon 30] [--json] [--quiet]
@@ -113,29 +116,35 @@ def main():
             items.append({"file": rel, "level": lvl, "last_verified": str(lv), "review_by": str(rb),
                           "watch": fm.get("watch", "")})
 
-    # 注册表与州包日期错配
+    # 注册表与州包日期错配：**按州比对**（每个辖区的 last_verified 与其州包内最新文件比）
+    # meta.last_verified 只表示"注册表结构版本"，不参与内容比对。
     meta, juris = load_meta(os.path.join(refs, "jurisdictions.yaml"))
     meta_lv = parse_date(meta.get("last_verified"))
     mismatches = []
-    if meta_lv:
-        for j in juris:
-            if j.get("coverage") == "none":
-                continue
-            st = (j.get("pack_path") or "").split("/")[-1]
-            if not st:
-                continue
-            dates = []
-            for it in items:
-                if f"references/states/{st}/" in it["file"] and it["last_verified"]:
-                    d = parse_date(it["last_verified"])
-                    if d:
-                        dates.append(d)
-            if dates and max(dates) < meta_lv:
-                mismatches.append({"state": j.get("code"), "meta": str(meta_lv),
-                                   "newest_pack_file": str(max(dates))})
-                problems.append({"file": f"references/states/{st}/",
-                                 "level": "META-MISMATCH",
-                                 "detail": f"注册表 last_verified={meta_lv}，但该州包内最新文件为 {max(dates)}"})
+    for j in juris:
+        if j.get("coverage") == "none":
+            continue
+        st = (j.get("pack_path") or "").split("/")[-1]
+        if not st:
+            continue
+        reg_lv = parse_date(j.get("last_verified"))
+        dates = []
+        for it in items:
+            if f"references/states/{st}/" in it["file"] and it["last_verified"]:
+                d = parse_date(it["last_verified"])
+                if d:
+                    dates.append(d)
+        if not reg_lv or not dates:
+            continue
+        pack_max = max(dates)
+        if reg_lv > pack_max:
+            mismatches.append({"state": j.get("code"), "kind": "claim_newer",
+                               "registry": str(reg_lv), "newest_pack_file": str(pack_max)})
+            problems.append({"file": f"references/states/{st}/", "level": "META-MISMATCH",
+                             "detail": f"注册表称 {reg_lv} 已核验，但州包内最新文件只到 {pack_max}（抬高了核验日期）"})
+        elif reg_lv < pack_max:
+            problems.append({"file": f"references/states/{st}/", "level": "META-LAG",
+                             "detail": f"注册表 {reg_lv} 落后于州包内最新文件 {pack_max}（补记即可）"})
 
     expired = [p for p in problems if p["level"] == "EXPIRED"]
     nofm = [p for p in problems if p["level"] == "NO-FM"]

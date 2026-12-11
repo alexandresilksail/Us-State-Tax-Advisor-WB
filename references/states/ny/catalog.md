@@ -9,6 +9,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 本文件是**纽约州的分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自**本次实际打开**的官方服务清单（证据见 `../ny/inventory-log.md`），再补充商业服务机构常见主题。表格内"文件"列路径（如 `ny/xxx.md`）相对 `references/` 目录。
 
 > 三档状态的可机检定义与机检命令以全局索引 `../../jurisdictions.yaml` 为准；本分区沿用同一套判据。
+>
+> 判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。
 
 **构建方法（已执行）**：
 1. DOS 公司司核心服务页（inventory-log A1）：实体设立 / 授权 / 实体数据库 / assumed name / certificate of status / 文件副本 / 诉讼文书 / 商标与 games of chance / UCC / 联邦税留置权。
@@ -35,32 +37,32 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A1. 个人所得税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 居民 / 非居民 / part-year 申报判定 | DTF | ny/income-tax.md | 专题级 |
-| Domicile 与 statutory residency 认定 | DTF | ny/income-tax.md | 专题级 |
-| 州与地方税（NYC、Yonkers）叠加 | DTF / NYC DOF | ny/income-tax.md, ny/local-nyc.md | 专题级 |
-| 远程办公与"雇主便利规则"(convenience of employer) | DTF | ny/income-tax.md | 专题级 |
+| 居民 / 非居民 / part-year 申报判定 | DTF | ny/income-tax.md | 导航级 |
+| Domicile 与 statutory residency 认定 | DTF | ny/income-tax.md | 导航级 |
+| 州与地方税（NYC、Yonkers）叠加 | DTF / NYC DOF | ny/income-tax.md, ny/local-nyc.md | 导航级 |
+| 远程办公与"雇主便利规则"(convenience of employer) | DTF | ny/income-tax.md | 导航级 |
 | 退休收入（pension/annuity exclusion） | DTF | ny/income-tax.md | 导航级（本次降级：仅关键词） |
 | 加密资产、赌博收入 | DTF / IRS | ny/income-tax.md | 导航级 |
 | 估税与预缴（estimated tax） | DTF | ny/income-tax.md | 导航级（本次降级：仅关键词） |
-| 非居民申报（nonresident return） | DTF | ny/income-tax.md | 专题级 |
+| 非居民申报（nonresident return） | DTF | ny/income-tax.md | 导航级 |
 | School district code、filing status、standard/itemized deduction | DTF | ny/income-tax.md | 导航级 |
-| 个人税务抵免（EIC、household、child/dependent care、Empire State child、college tuition） | DTF | ny/credits-incentives.md | 专题级 |
+| 个人税务抵免（EIC、household、child/dependent care、Empire State child、college tuition） | DTF | ny/credits-incentives.md | 导航级 |
 | 报税资源中心 / Free File / 退税查询 | DTF | ny/income-tax.md | 导航级 |
 | Sales and use tax on my income tax return | DTF | ny/income-tax.md | 导航级（本次新增） |
 
 ### A2. 企业所得税 / 特许经营税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Corporation tax（含分摊 apportionment） | DTF | ny/business-tax.md | 专题级 |
+| Corporation tax（含分摊 apportionment） | DTF | ny/business-tax.md | 导航级 |
 | S corp 州级 S 选择（conformity） | DTF | ny/business-tax.md | 导航级（本次降级） |
 | 合伙 / LLC 所得税（含 LLP、non-resident groups/teams） | DTF | ny/business-tax.md | 导航级（本次降级） |
-| Pass-through entity tax（PTET）与 NYC PTET | DTF | ny/business-tax.md, ny/local-nyc.md | 专题级 |
+| Pass-through entity tax（PTET）与 NYC PTET | DTF | ny/business-tax.md, ny/local-nyc.md | 导航级 |
 | 联合 / 合并申报（combined return） | DTF | ny/business-tax.md | 导航级 |
 | 来源地规则（apportionment / sourcing） | DTF / NYC DOF | ny/business-tax.md | 导航级（本次降级） |
 | P.L. 86-272 保护与 nexus | DTF | ny/business-tax.md | 导航级 |
 | 最低税 / 固定税额（fixed dollar minimum） | DTF | ny/business-tax.md | 导航级 |
-| MTA 附加税 / MCTMT | DTF | ny/business-tax.md, ny/employer-payroll.md | 专题级 |
-| NYC 地方企业税：GCT、BCT、UBT | NYC DOF | ny/business-tax.md, ny/local-nyc.md | 专题级 |
+| MTA 附加税 / MCTMT | DTF | ny/business-tax.md, ny/employer-payroll.md | 导航级 |
+| NYC 地方企业税：GCT、BCT、UBT | NYC DOF | ny/business-tax.md, ny/local-nyc.md | 导航级 |
 | E-file mandate / PrompTax / 电子申报 | DTF | ny/tax-administration.md | 导航级 |
 | Employer Compensation Expense Program（ECEP） | DTF | ny/employer-payroll.md | 导航级 |
 | Part-year / nonresident partnership reporting | DTF | ny/business-tax.md | 导航级（本次新增） |
@@ -83,13 +85,13 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A4. 雇主预扣税与工资相关税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 所得税预扣（withholding） | DTF | ny/employer-payroll.md | 专题级 |
-| 失业保险（UI） | DOL | ny/employer-payroll.md | 专题级 |
+| 所得税预扣（withholding） | DTF | ny/employer-payroll.md | 导航级 |
+| 失业保险（UI） | DOL | ny/employer-payroll.md | 导航级 |
 | 带薪家庭假（PFL） | WCB | ny/employer-payroll.md | 导航级（本次降级） |
 | 残疾福利（DBL） | WCB | ny/employer-payroll.md | 导航级（本次降级） |
 | 工伤保险（workers' compensation） | WCB | ny/employer-payroll.md | 导航级（本次降级） |
 | 地方工资税 / NYC、Yonkers 相关 | DTF / 地方 | ny/employer-payroll.md, ny/local-nyc.md | 导航级 |
-| MCTMT（雇主季度申报） | DTF | ny/employer-payroll.md | 专题级 |
+| MCTMT（雇主季度申报） | DTF | ny/employer-payroll.md | 导航级 |
 | 新员工报告（new hire reporting） | DOL / OTDA | ny/employer-payroll.md | 导航级 |
 | 雇员 vs 独立承包商分类 | DOL / DTF / IRS | ny/employer-payroll.md | 导航级 |
 | PEO / 人力外包 | DOL / DTF | ny/employer-payroll.md | 导航级 |
@@ -123,21 +125,21 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A7. 房地产转让税及相关
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 州转让税（real estate transfer tax） | DTF | ny/real-estate-transfer.md | 专题级 |
-| 地方转让税 / NYC RPTT | NYC DOF | ny/real-estate-transfer.md, ny/local-nyc.md | 专题级 |
+| 州转让税（real estate transfer tax） | DTF | ny/real-estate-transfer.md | 导航级 |
+| 地方转让税 / NYC RPTT | NYC DOF | ny/real-estate-transfer.md, ny/local-nyc.md | 导航级 |
 | 高价住宅附加税（mansion tax） | DTF | ny/real-estate-transfer.md | 导航级（本次降级） |
-| 抵押登记税（mortgage recording tax，州与 NYC） | DTF / NYC DOF | ny/real-estate-transfer.md | 专题级 |
+| 抵押登记税（mortgage recording tax，州与 NYC） | DTF / NYC DOF | ny/real-estate-transfer.md | 导航级 |
 | 转让申报 / RPTT forms | NYC DOF | ny/real-estate-transfer.md | 导航级 |
 | RP-5217 与转让税表格的区别 | DTF | ny/property-tax.md, ny/real-estate-transfer.md | 导航级（本次新增） |
 
 ### A8. 特殊税种 / 消费税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 酒类税（alcoholic beverages tax） | DTF / SLA | ny/special-taxes.md | 专题级 |
-| 香烟与烟草制品税、vapor products | DTF | ny/special-taxes.md | 专题级 |
-| 汽油与机动车燃料税、fuel use tax / IFTA | DTF | ny/special-taxes.md | 专题级 |
-| 公路使用税（highway use tax） | DTF | ny/special-taxes.md | 专题级 |
-| 成人用大麻税（adult-use cannabis products tax） | DTF / OCM | ny/special-taxes.md | 专题级 |
+| 酒类税（alcoholic beverages tax） | DTF / SLA | ny/special-taxes.md | 导航级 |
+| 香烟与烟草制品税、vapor products | DTF | ny/special-taxes.md | 导航级 |
+| 汽油与机动车燃料税、fuel use tax / IFTA | DTF | ny/special-taxes.md | 导航级 |
+| 公路使用税（highway use tax） | DTF | ny/special-taxes.md | 导航级 |
+| 成人用大麻税（adult-use cannabis products tax） | DTF / OCM | ny/special-taxes.md | 导航级 |
 | 医用大麻消费税（excise tax on medical cannabis） | DTF / OCM | ny/special-taxes.md | 导航级 |
 | Petroleum business tax | DTF | ny/special-taxes.md | 导航级 |
 | Congestion surcharge / taxi & hail trip tax / TNC assessment | DTF | ny/special-taxes.md | 导航级 |
@@ -156,13 +158,13 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A9. 税务行政
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 审计（audits） | DTF | ny/tax-administration.md | 专题级 |
-| 罚款与利息、PAID program | DTF | ny/tax-administration.md | 专题级 |
-| 分期付款（installment payment agreement） | DTF | ny/tax-administration.md | 专题级 |
+| 审计（audits） | DTF | ny/tax-administration.md | 导航级 |
+| 罚款与利息、PAID program | DTF | ny/tax-administration.md | 导航级 |
+| 分期付款（installment payment agreement） | DTF | ny/tax-administration.md | 导航级 |
 | 税务清算证明（tax clearance） | DTF | ny/tax-administration.md | 导航级 |
-| 自愿披露（VDA / Voluntary Disclosure and Compliance Program） | DTF | ny/tax-administration.md | 专题级 |
+| 自愿披露（VDA / Voluntary Disclosure and Compliance Program） | DTF | ny/tax-administration.md | 导航级 |
 | Offer in Compromise | DTF | ny/tax-administration.md | 导航级 |
-| 上诉与异议（disagree / Tax Appeals Tribunal） | DTF / NYC DOF | ny/tax-administration.md | 专题级 |
+| 上诉与异议（disagree / Tax Appeals Tribunal） | DTF / NYC DOF | ny/tax-administration.md | 导航级 |
 | 征收行动（warrants、levies、offset、license suspension） | DTF | ny/tax-administration.md | 导航级 |
 | 信息申报（1099 等） | DTF / IRS | ny/tax-administration.md | 导航级 |
 | 通知与账户管理（notices、power of attorney、地址变更） | DTF | ny/tax-administration.md | 导航级 |
@@ -173,8 +175,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A10. 税收优惠与抵免
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 州级经济发展 / 就业激励 | DTF / ESD | ny/credits-incentives.md | 专题级 |
-| Business incentives（州） | DTF | ny/credits-incentives.md | 专题级 |
+| 州级经济发展 / 就业激励 | DTF / ESD | ny/credits-incentives.md | 导航级 |
+| Business incentives（州） | DTF | ny/credits-incentives.md | 导航级 |
 | START-UP NY | DTF | ny/credits-incentives.md | 导航级 |
 | Support and Incentives（Business Express wizard） | Business Express | ny/credits-incentives.md | 导航级 |
 | 研发 / 电影 / 能源抵免 | DTF / ESD | ny/credits-incentives.md | 导航级 |
@@ -188,21 +190,21 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B1. 实体类型与设立
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| LLC 设立（Articles of Organization） | DOS | ny/entity-registration.md | 专题级 |
-| Corporation 设立（Certificate of Incorporation） | DOS | ny/entity-registration.md | 专题级 |
+| LLC 设立（Articles of Organization） | DOS | ny/entity-registration.md | 导航级 |
+| Corporation 设立（Certificate of Incorporation） | DOS | ny/entity-registration.md | 导航级 |
 | Benefit corporation | DOS | ny/entity-registration.md | 导航级 |
 | Professional service corporation (PC) / PLLC | DOS / 教育署 | ny/entity-registration.md | 导航级 |
 | 合伙 GP / LP / LLP | DOS | ny/entity-registration.md | 导航级（本次降级） |
 | 非营利公司设立（not-for-profit） | DOS | ny/entity-registration.md, ny/other-compliance.md | 导航级（本次降级） |
 | Cooperative / 信托等其他实体 | DOS | ny/entity-registration.md | 导航级 |
-| Entity database 查询（DOS ID / Public Inquiry） | DOS | ny/entity-registration.md | 专题级 |
+| Entity database 查询（DOS ID / Public Inquiry） | DOS | ny/entity-registration.md | 导航级 |
 
 ### B2. 名称
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 名称可用性查询 / name reservation | DOS | ny/entity-registration.md | 专题级 |
+| 名称可用性查询 / name reservation | DOS | ny/entity-registration.md | 导航级 |
 | 假名 / DBA（assumed name，含 discontinuance） | DOS | ny/entity-registration.md | 导航级（本次降级） |
-| 名称变更（certificate of change / amendment） | DOS | ny/entity-registration.md | 专题级 |
+| 名称变更（certificate of change / amendment） | DOS | ny/entity-registration.md | 导航级 |
 
 ### B3. 设立文件与内部文件
 | 主题 | 主管机关 | 文件 | 状态 |
@@ -213,21 +215,21 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B4. 注册代理与地址
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Registered agent 与法定地址 / 邮寄地址 | DOS | ny/entity-registration.md | 专题级 |
-| 代理人变更（change agent）与辞任（resignation） | DOS | ny/entity-registration.md | 专题级 |
+| Registered agent 与法定地址 / 邮寄地址 | DOS | ny/entity-registration.md | 导航级 |
+| 代理人变更（change agent）与辞任（resignation） | DOS | ny/entity-registration.md | 导航级 |
 | Address confidentiality program（1933-F） | DOS | ny/entity-registration.md | 导航级 |
 | 代收诉讼文书（service of process） | DOS | ny/entity-registration.md | 导航级（本次新增） |
 
 ### B5. 公示
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| LLC 公示（publication）要求与逾期后果 | DOS | ny/entity-registration.md | 专题级 |
+| LLC 公示（publication）要求与逾期后果 | DOS | ny/entity-registration.md | 导航级 |
 | 与双年报义务的区别 | DOS | ny/entity-registration.md | 导航级（本次降级） |
 
 ### B6. 定期报告
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Biennial statement（corp / LLC） | DOS | ny/entity-registration.md | 专题级 |
+| Biennial statement（corp / LLC） | DOS | ny/entity-registration.md | 导航级 |
 | Biennial statement amendment | DOS | ny/entity-registration.md | 导航级 |
 | Games of chance 登记 | DOS State Records Bureau | ny/entity-registration.md | 导航级（本次新增） |
 | 替代义务（如非营利 990 相关） | AG / DOS | ny/entity-registration.md | 导航级 |
@@ -235,14 +237,14 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B7. 变更与重组
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 修订（amendment）、correction | DOS | ny/entity-registration.md | 专题级 |
+| 修订（amendment）、correction | DOS | ny/entity-registration.md | 导航级 |
 | 转换（conversion）、合并（merger）、分立 | DOS | ny/entity-registration.md | 导航级（本次降级） |
 | 国内迁入 / 迁出（domestication） | DOS | ny/entity-registration.md | 导航级 |
 
 ### B8. 外国资格与撤销
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Foreign qualification（application for authority） | DOS | ny/entity-registration.md | 专题级 |
+| Foreign qualification（application for authority） | DOS | ny/entity-registration.md | 导航级 |
 | Withdrawal / surrender / termination of existence | DOS | ny/entity-registration.md | 导航级（本次降级） |
 
 ### B9. 解散与恢复
@@ -277,8 +279,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 |---|---|---|---|
 | EIN | IRS | ny/entity-registration.md | 导航级 |
 | S 选择（联邦表格） | IRS | ny/entity-registration.md | 导航级 |
-| **联邦 FinCEN BOI（联邦层，独立于 LLCTA）** | FinCEN | ny/entity-registration.md, ny/verification-notes.md | 专题级 |
-| **纽约州 LLC Transparency Act（LLCTA）受益人披露（州层，DOS）** | DOS / AG | ny/entity-registration.md, ny/verification-notes.md | 专题级 |
+| **联邦 FinCEN BOI（联邦层，独立于 LLCTA）** | FinCEN | ny/entity-registration.md, ny/verification-notes.md | 导航级 |
+| **纽约州 LLC Transparency Act（LLCTA）受益人披露（州层，DOS）** | DOS / AG | ny/entity-registration.md, ny/verification-notes.md | 导航级 |
 | 外国人 / 海外创始人设立美国实体的州级注意事项 | DOS / DTF | ny/entity-registration.md | 导航级（本次降级） |
 | Applicant 信息与 2026-01-01 前后差异 | DOS | ny/entity-registration.md | 导航级（本次新增） |
 
@@ -296,7 +298,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### C1. 综合许可
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 综合营业许可 / Business Wizard checklist | Business Express | ny/licenses-permits.md | 专题级 |
+| 综合营业许可 / Business Wizard checklist | Business Express | ny/licenses-permits.md | 导航级 |
 | 专业执照（理发、美容、appearance enhancement 等） | DOS Division of Licensing Services | ny/licenses-permits.md | 导航级（本次降级） |
 | 承包商 / 家装执照 | DOS / 地方 | ny/licenses-permits.md | 导航级 |
 | License renewal / duplicate license | DOS | ny/licenses-permits.md | 导航级 |
@@ -304,9 +306,9 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### C2. 受管制商品
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 酒类零售 / 制造 / 批发许可、临时许可、brand label、价格申报 | SLA | ny/licenses-permits.md, ny/special-taxes.md | 专题级 |
+| 酒类零售 / 制造 / 批发许可、临时许可、brand label、价格申报 | SLA | ny/licenses-permits.md, ny/special-taxes.md | 导航级 |
 | 烟草 / vape 零售登记 | DTF / 地方 | ny/licenses-permits.md | 导航级 |
-| 大麻成人用 / 医用许可 | OCM | ny/licenses-permits.md, ny/special-taxes.md | 专题级 |
+| 大麻成人用 / 医用许可 | OCM | ny/licenses-permits.md, ny/special-taxes.md | 导航级 |
 | 燃油经销许可 | DTF | ny/licenses-permits.md | 导航级 |
 | 食品与餐饮许可 | DOH / 地方 HD | ny/licenses-permits.md | 导航级 |
 | 健康相关许可 | DOH | ny/licenses-permits.md | 导航级 |

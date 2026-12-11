@@ -54,3 +54,34 @@ watch: "历史存档，仅追溯时参考，不再主动维护"
 - 新增 `scaffold_state.py`（只建骨架、不写规则、默认不落真实目录）、`gen_cross_cases.py`、
   `scan_hardcoded.py`、`shared/serious-keywords.txt`（与 style-guide、校验脚本共用）、
   `evals/regression-cases.md`、`evals/humor-cases.md`。
+
+## 判据 v3（2026-12-11，三项决定落地）
+
+**① 独占条件改为强制（原为 `--strict` 可选）**
+- "唯一"的粒度由 **URL** 改为 **文件**：一行至少引用 1 个只被本行引用的文件。
+- 原因：145 个专题级行只挂在 78 个文件上（`ny/entity-registration.md` 被 13 行共用），
+  "每专题独占一个 URL"在现有文件结构下无法满足——按 URL 判会把全部行打成导航级（实测仅 16 行存活，CA 归零）。
+- 独占条件与"哪一行是专题级"互相依赖，改为**不动点迭代**求解；结果自洽、可复现、只减不增。
+- `--strict` 参数移除，改为 `--lenient`（关闭独占条件，不推荐）。
+
+**② 深链阈值 ≥2 → ≥1，并强制"第二来源/交叉核对"段**
+- 否定式断言（"无州个人所得税""无 corporate income tax"）天然只有 1 个权威页面，≥2 是判据误伤。
+- 编写目标仍为每文件 ≥2 深链，机检底线放宽到 ≥1（见 `shared/state-pack-template.md`）。
+
+**③ 标签变更可审计**
+- 新增 `evals/generated/label-history.tsv`（date / state / topic / from / to / reason / note）。
+- 只允许把历史降级原因为 `deep_links_lt_2` 的行重新升级；其他原因不自动回涨，避免把覆盖标签往上凑。
+
+**④ 时效口径改为按州比对**
+- `check_staleness.py` 不再拿 `meta.last_verified` 去比州包，改为**每州** `last_verified`
+  与其州包内最新文件比：注册表更新 → `META-MISMATCH`（抬高核验日），注册表更旧 → `META-LAG`（补记即可）。
+- `meta.last_verified` 语义收窄为"注册表结构版本"；注册表 NY 回填为如实的 `2026-12-09`。
+
+**结果**：543 行 catalog，专题级 145 → **54**（CA3 / FL5 / IL9 / MA9 / NJ7 / NY3 / PA8 / TX4 / WA6），
+降级 107 行（原因均为 `no_exclusive_file`），恢复 16 行。审计记录 146 条。
+
+**顺带修正**
+- 删除 2 处重复行（WA 的 "Small Business B&O Tax Credit / MATC" 与中文名重复；PA 的
+  "Philadelphia Allegheny local sales tax" 重复出现两次）——重复行会互相抢独占文件，必须先清。
+- NJ 表述与 `facts.md` A6/C1 对齐：NJ **无自有** convenience of employer 规则，
+  P.L.2023 c.125 起按**居民州**规则适用（原 catalog 写"为 NJ 官方规则"，自相矛盾）。

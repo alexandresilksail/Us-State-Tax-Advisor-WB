@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**麻州分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../ma/inventory-log.md`）。表格内“文件”列路径相对 `references/` 目录。
 
-> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。深链判据 ≥2。地方层见 `ma/profile.md`（`local_layer: [local_property]`）。麻州**有州个税（含 surtax）与州遗产税**，UI=DUA / workers' comp=DIA / PFML 分立。
+> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。地方层见 `ma/profile.md`（`local_layer: [local_property]`）。麻州**有州个税（含 surtax）与州遗产税**，UI=DUA / workers' comp=DIA / PFML 分立。
 
 ---
 
@@ -17,8 +17,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A1. 个人所得税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Massachusetts personal income tax 居民认定 | DOR | ma/income-tax.md | 专题级 |
-| Massachusetts high-income surtax 高收入附加 | DOR | ma/income-tax.md | 专题级 |
+| Massachusetts personal income tax 居民认定 | DOR | ma/income-tax.md | 导航级 |
+| Massachusetts high-income surtax 高收入附加 | DOR | ma/income-tax.md | 导航级 |
 | 资本利得与利息股息专门税率 | DOR | ma/income-tax.md | 导航级 |
 | 联邦个人所得税层级区分 | IRS（联邦） | ma/income-tax.md | 导航级 |
 
@@ -40,8 +40,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A4. 雇主预扣与工资税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Massachusetts employer withholding | DOR | ma/employer-payroll.md | 专题级 |
-| Massachusetts unemployment insurance DUA | DUA | ma/employer-payroll.md | 专题级 |
+| Massachusetts employer withholding | DOR | ma/employer-payroll.md | 导航级 |
+| Massachusetts unemployment insurance DUA | DUA | ma/employer-payroll.md | 导航级 |
 | Workers' compensation DIA | DIA | ma/employer-payroll.md | 导航级 |
 | Paid Family and Medical Leave PFML | PFML | ma/employer-payroll.md | 导航级 |
 
@@ -86,10 +86,10 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B1. 实体设立
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| Massachusetts LLC Certificate of Organization | Secretary | ma/entity-registration.md | 专题级 |
-| Massachusetts annual report resident agent | Secretary | ma/entity-registration.md | 专题级 |
+| Massachusetts LLC Certificate of Organization | Secretary | ma/entity-registration.md | 导航级 |
+| Massachusetts annual report resident agent | Secretary | ma/entity-registration.md | 导航级 |
 | Foreign entity registration | Secretary | ma/entity-registration.md | 导航级 |
-| Federal FinCEN BOI（联邦层） | FinCEN | ma/entity-registration.md | 专题级 |
+| Federal FinCEN BOI（联邦层） | FinCEN | ma/entity-registration.md | 导航级 |
 
 ### B2. 许可与持续合规
 | 主题 | 主管机关 | 文件 | 状态 |

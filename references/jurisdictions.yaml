@@ -9,6 +9,7 @@
 #
 meta:
   schema_version: 2
+  # last_verified = **注册表结构**最后一次核验；内容核验日按辖区记在各自条目里
   last_verified: "2026-12-11"
   coverage_legend:
     full: "完整州包，可走完整流程"
@@ -58,7 +59,7 @@ jurisdictions:
       - "STAR"
       - "RPTT"
       - "convenience of the employer"
-    last_verified: "2026-12-11"
+    last_verified: "2026-12-09"
   - code: CA
     name_en: "California"
     name_zh: "加利福尼亚州"

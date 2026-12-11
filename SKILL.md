@@ -123,7 +123,7 @@ agent_created: true
 
 | 脚本 | 作用 |
 |---|---|
-| `evals/scripts/validate_catalog.py [--apply] [--strict]` | catalog 覆盖标签机检：文件存在、`facts.md` 存在、frontmatter 完整、≥2 深链（排除首页/语言首页）、含易错点与第二来源；`--apply` 把不达标行降级为 `导航级`；`--strict` 把"无唯一深链"也计为不达标 |
+| `evals/scripts/validate_catalog.py [--apply] [--lenient]` | catalog 覆盖标签机检（判据 v3）：文件存在、`facts.md` 存在、frontmatter 完整、≥1 深链（排除首页/语言首页）、含"第二来源/交叉核对"段、**独占文件**（至少 1 个文件只被本行引用；不动点迭代求解）；`--apply` 就地同步标签并写 `evals/generated/label-history.tsv` 审计；`--lenient` 关闭独占条件（不推荐） |
 | `evals/scripts/validate_output.py <answer.md> [--serious] [--state X[,Y]] [--self-test]` | 答案静态硬约束 + **正向来源溯源**隔离检查 |
 | `evals/scripts/check_staleness.py [--soon N]` | `review_by` 过期 / 缺 frontmatter / 日期自相矛盾 / 注册表与州包日期错配 |
 | `evals/scripts/scan_hardcoded.py` | 全量扫描主题文件里不该写死的税率/金额/期限（`facts.md` 与 `inventory-log.md` 豁免） |

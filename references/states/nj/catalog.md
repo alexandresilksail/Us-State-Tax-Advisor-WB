@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**新州分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../nj/inventory-log.md`）。表格内“文件”列路径相对 `references/` 目录。
 
-> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。深链判据 ≥2。地方层见 `nj/profile.md`（`local_layer: [local_property]`）。新州**有 GIT + Inheritance Tax，Estate Tax 2018 起取消**，Convenience of Employer 为 NJ 官方规则，PA/NJ reciprocal 有条件。
+> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。地方层见 `nj/profile.md`（`local_layer: [local_property]`）。新州**有 GIT + Inheritance Tax，Estate Tax 2018 起取消**，NJ **无自有** convenience of employer 规则（P.L.2023 c.125 起按**居民州**规则适用，见 `nj/facts.md` A6），PA/NJ reciprocal 有条件。
 
 ---
 
@@ -17,8 +17,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A1. Gross Income Tax
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| New Jersey gross income tax 居民认定 | Taxation | nj/income-tax.md | 专题级 |
-| Convenience of the Employer sourcing rule | Taxation | nj/income-tax.md | 专题级 |
+| New Jersey gross income tax 居民认定 | Taxation | nj/income-tax.md | 导航级 |
+| Convenience of the Employer sourcing rule（按居民州规则适用） | Taxation | nj/income-tax.md | 导航级 |
 | PA NJ reciprocal agreement 跨州通勤 | Taxation | nj/income-tax.md | 导航级 |
 | Pass-Through Business Alternative Income Tax | Taxation | nj/income-tax.md | 导航级 |
 
@@ -39,8 +39,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A4. 雇主预扣与工资税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| New Jersey employer withholding | Taxation | nj/employer-payroll.md | 专题级 |
-| New Jersey unemployment disability rates | DOL | nj/employer-payroll.md | 专题级 |
+| New Jersey employer withholding | Taxation | nj/employer-payroll.md | 导航级 |
+| New Jersey unemployment disability rates | DOL | nj/employer-payroll.md | 导航级 |
 | Secure Choice Savings Program | 州 | nj/employer-payroll.md | 导航级 |
 | 联邦 FICA/FUTA 层级区分 | IRS/DOL | nj/employer-payroll.md | 导航级 |
 
@@ -54,8 +54,8 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A6. 遗产与继承税
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| New Jersey inheritance tax 继承税 | Taxation | nj/estate-tax.md | 专题级 |
-| New Jersey estate tax repeal 2018 | Taxation | nj/estate-tax.md | 专题级 |
+| New Jersey inheritance tax 继承税 | Taxation | nj/estate-tax.md | 导航级 |
+| New Jersey estate tax repeal 2018 | Taxation | nj/estate-tax.md | 导航级 |
 | 联邦 estate tax 层级区分 | IRS | nj/estate-tax.md | 导航级 |
 
 ### A7. 房地产转让费
@@ -85,10 +85,10 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### B1. 实体设立
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| New Jersey LLC formation annual report | DORES | nj/entity-registration.md | 专题级 |
-| Registered agent business registration certificate | DORES | nj/entity-registration.md | 专题级 |
+| New Jersey LLC formation annual report | DORES | nj/entity-registration.md | 导航级 |
+| Registered agent business registration certificate | DORES | nj/entity-registration.md | 导航级 |
 | S corporation election / foreign qualification | DORES | nj/entity-registration.md | 导航级 |
-| Federal FinCEN BOI（联邦层） | FinCEN | nj/entity-registration.md | 专题级 |
+| Federal FinCEN BOI（联邦层） | FinCEN | nj/entity-registration.md | 导航级 |
 
 ### B2. 许可与持续合规
 | 主题 | 主管机关 | 文件 | 状态 |
