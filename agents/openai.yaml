@@ -1,0 +1,29 @@
+# UI metadata for the us-state-tax-advisor skill (if the host supports agent UI metadata).
+# These are non-binding display hints; behavior is defined by SKILL.md and references/.
+
+interface:
+  display_name: "US State Tax Advisor"
+  short_description: "美国州税与企业注册合规助手（当前仅纽约州）"
+  default_prompt: "Use the us-state-tax-advisor skill for this question."
+  description: >-
+    用中文或英文咨询美国州税、企业注册与合规。当前覆盖纽约州（含 NYC 与 Yonkers 地方层），
+    回答有来源、可核查、经交叉验证。其他州暂不支持，仅提供通用流程与官方机关指引。
+  suggested_prompts:
+    - "我是 2025 税年纽约州居民，住在 NYC，远程为外州雇主工作，所得怎么报税？"
+    - "在纽约设立 LLC 需要履行哪些持续合规义务？"
+    - "NYC 的 GCT、UBT 和纽约州公司税有什么区别？"
+    - "非居民卖家在纽约有没有销售税登记义务？"
+    - "纽约州的 FinCEN BOI 和 DOS 受益人披露是一回事吗？"
+  capability_tags:
+    - "tax"
+    - "business-registration"
+    - "compliance"
+    - "new-york"
+    - "research"
+  coverage:
+    supported_jurisdictions:
+      - "US-NY (including NYC and Yonkers local layers)"
+    not_yet_supported: "All other US states and DC"
+  disclaimers:
+    - "General information only; not legal or tax advice; no client relationship is created."
+    - "Rates, thresholds, deadlines, and form numbers are retrieved from official sources at answer time, never from memory."
