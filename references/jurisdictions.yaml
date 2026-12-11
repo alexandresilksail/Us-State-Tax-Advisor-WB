@@ -1,0 +1,909 @@
+# jurisdictions.yaml — 唯一州/辖区注册表（single source of truth）
+#
+# 字段说明：
+#   coverage: full = 完整核验州包；basic = 有州包但深度有限；none = 仅登记机关/域名，无规则内容
+#   local_layer: 多值特征列表，取值 city_income / county_income / municipal_income_multi /
+#                local_sales / local_gross_receipts / local_transfer / occupational_license / local_property
+#   exclusive_regimes: 本辖区专有制度名及别名（整词匹配用）
+#   机关条目格式: {name, url}；official_domains 为可用于来源核验的官方域名
+#
+meta:
+  schema_version: 2
+  last_verified: "2026-12-11"
+  coverage_legend:
+    full: "完整州包，可走完整流程"
+    basic: "有基础州包但覆盖深度有限，回答须披露"
+    none: "未建内容，仅登记机关与域名，回答只做 Step 1 澄清并指向官方机关"
+jurisdictions:
+  - code: NY
+    name_en: "New York"
+    name_zh: "纽约州"
+    coverage: full
+    pack_path: "states/ny"
+    agencies:
+      - {role: tax, name: "New York State Department of Taxation and Finance", url: "https://www.tax.ny.gov"}
+      - {role: entity_registration, name: "New York Department of State", url: "https://dos.ny.gov"}
+      - {role: labor_unemployment, name: "New York State Department of Labor", url: "https://dol.ny.gov"}
+      - {role: other, name: "NYC Department of Finance", url: "https://www.nyc.gov/site/finance/index.page"}
+      - {role: other, name: "NYS Workers' Comp Board", url: "https://www.wcb.ny.gov"}
+      - {role: other, name: "NYS Liquor Authority", url: "https://sla.ny.gov"}
+      - {role: other, name: "Office of Cannabis Management", url: "https://cannabis.ny.gov"}
+      - {role: other, name: "Department of Financial Services", url: "https://www.dfs.ny.gov"}
+    official_domains:
+      - "tax.ny.gov"
+      - "dos.ny.gov"
+      - "dol.ny.gov"
+      - "wcb.ny.gov"
+      - "sla.ny.gov"
+      - "cannabis.ny.gov"
+      - "dfs.ny.gov"
+      - "ag.ny.gov"
+      - "health.ny.gov"
+      - "nyc.gov"
+      - "yonkersny.gov"
+      - "businessexpress.ny.gov"
+    local_layer:
+      - city_income
+      - local_sales
+      - local_property
+    exclusive_regimes:
+      - "LLCTA"
+      - "MCTMT"
+      - "PTET"
+      - "GCT"
+      - "UBT"
+      - "NYC"
+      - "Yonkers"
+      - "mansion tax"
+      - "STAR"
+      - "RPTT"
+      - "convenience of the employer"
+    last_verified: "2026-12-11"
+  - code: CA
+    name_en: "California"
+    name_zh: "加利福尼亚州"
+    coverage: full
+    pack_path: "states/ca"
+    agencies:
+      - {role: tax, name: "California Department of Tax and Fee Administration (CDTFA)", url: "https://www.cdtfa.ca.gov"}
+      - {role: entity_registration, name: "California Secretary of State", url: "https://www.sos.ca.gov"}
+      - {role: labor_unemployment, name: "California Employment Development Department (EDD)", url: "https://edd.ca.gov"}
+      - {role: other, name: "California Franchise Tax Board (FTB)", url: "https://www.ftb.ca.gov"}
+      - {role: other, name: "California Office of the Attorney General (charities)", url: "https://oag.ca.gov"}
+    official_domains:
+      - "cdtfa.ca.gov"
+      - "edd.ca.gov"
+      - "ftb.ca.gov"
+      - "sos.ca.gov"
+      - "oag.ca.gov"
+      - "dir.ca.gov"
+      - "abc.ca.gov"
+      - "dcc.ca.gov"
+    local_layer:
+      - local_sales
+      - local_property
+      - local_transfer
+    exclusive_regimes:
+      - "district tax"
+      - "documentary transfer tax"
+    last_verified: "2026-12-11"
+  - code: TX
+    name_en: "Texas"
+    name_zh: "德克萨斯州"
+    coverage: full
+    pack_path: "states/tx"
+    agencies:
+      - {role: tax, name: "Texas Comptroller of Public Accounts", url: "https://comptroller.texas.gov"}
+      - {role: entity_registration, name: "Texas Secretary of State", url: "https://sos.texas.gov"}
+      - {role: labor_unemployment, name: "Texas Workforce Commission", url: "https://twc.texas.gov"}
+      - {role: other, name: "Texas Alcoholic Beverage Commission", url: "https://www.tabc.texas.gov"}
+    official_domains:
+      - "comptroller.texas.gov"
+      - "sos.texas.gov"
+      - "twc.texas.gov"
+      - "tabc.texas.gov"
+    local_layer:
+      - local_sales
+      - local_property
+    exclusive_regimes:
+      - "franchise tax on margin"
+    last_verified: "2026-12-11"
+  - code: FL
+    name_en: "Florida"
+    name_zh: "佛罗里达州"
+    coverage: full
+    pack_path: "states/fl"
+    agencies:
+      - {role: tax, name: "Florida Department of Revenue", url: "https://floridarevenue.com"}
+      - {role: entity_registration, name: "Florida Department of State", url: "https://dos.myflorida.com"}
+      - {role: labor_unemployment, name: "Florida Department of Commerce (Reemployment Assistance)", url: "https://www.floridajobs.org"}
+      - {role: other, name: "Florida Division of Alcoholic Beverages and Tobacco", url: "https://www.myfloridalicense.com"}
+    official_domains:
+      - "floridarevenue.com"
+      - "dos.myflorida.com"
+      - "floridajobs.org"
+      - "myfloridalicense.com"
+    local_layer:
+      - local_sales
+      - local_property
+    exclusive_regimes:
+      - "reemployment tax"
+      - "documentary stamp tax"
+      - "discretionary sales surtax"
+    last_verified: "2026-12-11"
+  - code: WA
+    name_en: "Washington"
+    name_zh: "华盛顿州"
+    coverage: full
+    pack_path: "states/wa"
+    agencies:
+      - {role: tax, name: "Washington State Department of Revenue", url: "https://dor.wa.gov"}
+      - {role: entity_registration, name: "Washington Secretary of State", url: "https://sos.wa.gov"}
+      - {role: labor_unemployment, name: "Washington Employment Security Department", url: "https://esd.wa.gov"}
+      - {role: other, name: "WA Dept. of Labor & Industries", url: "https://www.lni.wa.gov"}
+      - {role: other, name: "WA State Liquor and Cannabis Board", url: "https://lcb.wa.gov"}
+    official_domains:
+      - "dor.wa.gov"
+      - "sos.wa.gov"
+      - "esd.wa.gov"
+      - "lni.wa.gov"
+      - "lcb.wa.gov"
+      - "liquorandcannabis.wa.gov"
+      - "paidleave.wa.gov"
+      - "leg.wa.gov"
+    local_layer:
+      - local_sales
+      - local_property
+      - local_gross_receipts
+    exclusive_regimes:
+      - "B&O tax"
+      - "WA Cares"
+      - "capital gains tax"
+      - "ESSB 6346"
+    last_verified: "2026-12-11"
+  - code: IL
+    name_en: "Illinois"
+    name_zh: "伊利诺伊州"
+    coverage: full
+    pack_path: "states/il"
+    agencies:
+      - {role: tax, name: "Illinois Department of Revenue", url: "https://tax.illinois.gov"}
+      - {role: entity_registration, name: "Illinois Secretary of State", url: "https://ilsos.gov"}
+      - {role: labor_unemployment, name: "Illinois Department of Employment Security", url: "https://ides.illinois.gov"}
+      - {role: other, name: "Illinois Liquor Control Commission", url: "https://ilcc.illinois.gov"}
+    official_domains:
+      - "tax.illinois.gov"
+      - "ilsos.gov"
+      - "ides.illinois.gov"
+    local_layer:
+      - local_sales
+      - local_property
+      - local_transfer
+    exclusive_regimes:
+      - "Personal Property Replacement Tax"
+      - "home rule"
+    last_verified: "2026-12-11"
+  - code: MA
+    name_en: "Massachusetts"
+    name_zh: "马萨诸塞州"
+    coverage: full
+    pack_path: "states/ma"
+    agencies:
+      - {role: tax, name: "Massachusetts Department of Revenue", url: "https://www.mass.gov/orgs/massachusetts-department-of-revenue"}
+      - {role: entity_registration, name: "Massachusetts Secretary of the Commonwealth", url: "https://www.sec.state.ma.us"}
+      - {role: labor_unemployment, name: "Massachusetts Department of Unemployment Assistance", url: "https://www.mass.gov/orgs/department-of-unemployment-assistance"}
+      - {role: other, name: "Massachusetts Department of Industrial Accidents", url: "https://www.mass.gov/orgs/department-of-industrial-accidents"}
+      - {role: other, name: "Massachusetts Paid Family and Medical Leave", url: "https://www.mass.gov/orgs/department-of-family-and-medical-leave"}
+      - {role: other, name: "Massachusetts Alcoholic Beverages Control Commission", url: "https://www.mass.gov/orgs/alcoholic-beverages-control-commission"}
+    official_domains:
+      - "mass.gov"
+      - "sec.state.ma.us"
+    local_layer:
+      - local_property
+    exclusive_regimes:
+      - "high-income surtax"
+      - "deeds excise"
+    last_verified: "2026-12-11"
+  - code: NJ
+    name_en: "New Jersey"
+    name_zh: "新泽西州"
+    coverage: full
+    pack_path: "states/nj"
+    agencies:
+      - {role: tax, name: "New Jersey Division of Taxation", url: "https://www.nj.gov/treasury/taxation/"}
+      - {role: entity_registration, name: "New Jersey Division of Revenue and Enterprise Services", url: "https://www.nj.gov/treasury/revenue/"}
+      - {role: labor_unemployment, name: "New Jersey Department of Labor and Workforce Development", url: "https://www.nj.gov/labor/"}
+      - {role: other, name: "NJ Division of Alcoholic Beverage Control", url: "https://www.nj.gov/oag/abc/"}
+      - {role: other, name: "NJ Cannabis Regulatory Commission", url: "https://www.nj.gov/cannabis/"}
+    official_domains:
+      - "nj.gov"
+    local_layer:
+      - local_property
+    exclusive_regimes:
+      - "Gross Income Tax"
+      - "Convenience of the Employer"
+      - "Inheritance Tax"
+    last_verified: "2026-12-11"
+  - code: PA
+    name_en: "Pennsylvania"
+    name_zh: "宾夕法尼亚州"
+    coverage: full
+    pack_path: "states/pa"
+    agencies:
+      - {role: tax, name: "Pennsylvania Department of Revenue", url: "https://www.pa.gov/agencies/revenue"}
+      - {role: entity_registration, name: "Pennsylvania Department of State (BCCO)", url: "https://www.pa.gov/agencies/dos"}
+      - {role: labor_unemployment, name: "Pennsylvania Department of Labor and Industry", url: "https://www.pa.gov/agencies/labor-industry"}
+      - {role: other, name: "City of Philadelphia Department of Revenue", url: "https://www.phila.gov/departments/department-of-revenue/"}
+      - {role: other, name: "Pennsylvania Liquor Control Board", url: "https://www.pa.gov/agencies/lcb"}
+    official_domains:
+      - "pa.gov"
+      - "phila.gov"
+    local_layer:
+      - city_income
+      - occupational_license
+      - local_sales
+      - local_property
+      - local_transfer
+    exclusive_regimes:
+      - "Act 32"
+      - "CNIT"
+      - "BIRT"
+      - "Net Profits Tax"
+      - "Local Services Tax"
+    last_verified: "2026-12-11"
+  - code: AK
+    name_en: "Alaska"
+    name_zh: "阿拉斯加州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Alaska Department of Revenue, Tax Division", url: "https://tax.alaska.gov"}
+      - {role: entity_registration, name: "Business", url: "https://alaska.gov/businessHome.html"}
+      - {role: labor_unemployment, name: "Labor and Workforce Development", url: "https://labor.alaska.gov"}
+    official_domains:
+      - "tax.alaska.gov"
+      - "alaska.gov"
+      - "labor.alaska.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: AL
+    name_en: "Alabama"
+    name_zh: "阿拉巴马州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Alabama Department of Revenue - Businesses", url: "https://www.revenue.alabama.gov/businesses"}
+      - {role: entity_registration, name: "Office of the Secretary of State", url: "https://www.sos.alabama.gov"}
+      - {role: labor_unemployment, name: "State of Alabama Department of Labor", url: "https://www.labor.alabama.gov"}
+    official_domains:
+      - "revenue.alabama.gov"
+      - "sos.alabama.gov"
+      - "labor.alabama.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: AR
+    name_en: "Arkansas"
+    name_zh: "阿肯色州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Arkansas Taxpayer Access Point", url: "https://atap.arkansas.gov/_"}
+      - {role: entity_registration, name: "Business", url: "https://portal.arkansas.gov/pages/owning-a-business"}
+      - {role: labor_unemployment, name: "Arkansas Department of Labor", url: "https://labor.arkansas.gov"}
+    official_domains:
+      - "atap.arkansas.gov"
+      - "portal.arkansas.gov"
+      - "labor.arkansas.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: AZ
+    name_en: "Arizona"
+    name_zh: "亚利桑那州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Arizona Department of Revenue", url: "https://www.azdor.gov"}
+      - {role: entity_registration, name: "Business", url: "https://az.gov/work/business"}
+      - {role: labor_unemployment, name: "Industrial Commission of Arizona", url: "https://www.azica.gov/resources/employees"}
+    official_domains:
+      - "azdor.gov"
+      - "az.gov"
+      - "azica.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: CO
+    name_en: "Colorado"
+    name_zh: "科罗拉多州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Colorado Department of Revenue", url: "https://cdor.colorado.gov"}
+      - {role: entity_registration, name: "MyBizColorado", url: "https://mybiz.colorado.gov/intro"}
+      - {role: labor_unemployment, name: "Colorado Department of Labor and Employment - Businesses and Employers", url: "https://cdle.colorado.gov/businesses-employers"}
+    official_domains:
+      - "cdor.colorado.gov"
+      - "mybiz.colorado.gov"
+      - "cdle.colorado.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: CT
+    name_en: "Connecticut"
+    name_zh: "康涅狄格州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Connecticut Department of Revenue Services", url: "https://portal.ct.gov/drs"}
+      - {role: entity_registration, name: "Occupational Professional Licensing Division", url: "https://portal.ct.gov/DCP/Agency-Administration/Division-Home-Pages/Occupational--Professional-Licensing-Division"}
+      - {role: labor_unemployment, name: "Connecticut Department of Labor", url: "https://portal.ct.gov/dol"}
+    official_domains:
+      - "portal.ct.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: DC
+    name_en: "District of Columbia"
+    name_zh: "哥伦比亚特区"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Office of Tax and Revenue", url: "https://otr.cfo.dc.gov"}
+      - {role: entity_registration, name: "DC Department of Licensing and Consumer Protection (DLCP)", url: "https://dlcp.dc.gov"}
+      - {role: labor_unemployment, name: "Department of Employment Services", url: "https://does.dc.gov"}
+    official_domains:
+      - "otr.cfo.dc.gov"
+      - "dlcp.dc.gov"
+      - "does.dc.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: DE
+    name_en: "Delaware"
+    name_zh: "特拉华州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Finance - Division of Revenue", url: "https://revenue.delaware.gov"}
+      - {role: entity_registration, name: "Delaware - Business", url: "https://delaware.gov/guides/business"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://labor.delaware.gov"}
+    official_domains:
+      - "revenue.delaware.gov"
+      - "delaware.gov"
+      - "labor.delaware.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: GA
+    name_en: "Georgia"
+    name_zh: "佐治亚州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue", url: "https://dor.georgia.gov"}
+      - {role: entity_registration, name: "Register a new business in Georgia", url: "https://dor.georgia.gov/taxes/register-new-business-georgia"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://dol.georgia.gov"}
+    official_domains:
+      - "dor.georgia.gov"
+      - "dol.georgia.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: HI
+    name_en: "Hawaii"
+    name_zh: "夏威夷州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Taxation", url: "https://tax.hawaii.gov"}
+      - {role: entity_registration, name: "Business", url: "https://portal.ehawaii.gov/#business"}
+      - {role: labor_unemployment, name: "Department of Labor and Industrial Relations", url: "https://labor.hawaii.gov"}
+    official_domains:
+      - "tax.hawaii.gov"
+      - "portal.ehawaii.gov"
+      - "labor.hawaii.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: IA
+    name_en: "Iowa"
+    name_zh: "艾奥瓦州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Iowa Department of Revenue", url: "https://tax.iowa.gov"}
+      - {role: entity_registration, name: "For Businesses", url: "https://sos.iowa.gov/business-services"}
+      - {role: labor_unemployment, name: "Iowa Department of Labor", url: "https://www.iowadivisionoflabor.gov"}
+    official_domains:
+      - "tax.iowa.gov"
+      - "sos.iowa.gov"
+      - "iowadivisionoflabor.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: ID
+    name_en: "Idaho"
+    name_zh: "爱达荷州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "State Tax Commission", url: "https://tax.idaho.gov"}
+      - {role: entity_registration, name: "Business", url: "https://www.idaho.gov/business"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://labor.idaho.gov/dnn/Default.aspx"}
+    official_domains:
+      - "tax.idaho.gov"
+      - "idaho.gov"
+      - "labor.idaho.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: IN
+    name_en: "Indiana"
+    name_zh: "印第安纳州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Indiana Department of Revenue", url: "https://www.in.gov/dor"}
+      - {role: entity_registration, name: "Secretary of State - Business Services Division", url: "https://in.gov/sos/business/index.htm"}
+      - {role: labor_unemployment, name: "Unemployment information", url: "https://www.in.gov/dwd/indiana-unemployment/employers"}
+    official_domains:
+      - "in.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: KS
+    name_en: "Kansas"
+    name_zh: "堪萨斯州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Kansas Department of Revenue", url: "https://www.ksrevenue.org"}
+      - {role: entity_registration, name: "Kansas Business Center", url: "https://www.kansas.gov/businesscenter"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://www.dol.ks.gov"}
+    official_domains:
+      - "ksrevenue.org"
+      - "kansas.gov"
+      - "dol.ks.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: KY
+    name_en: "Kentucky"
+    name_zh: "肯塔基州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Kentucky Department of Revenue", url: "https://revenue.ky.gov/Pages/index.aspx"}
+      - {role: entity_registration, name: "Business", url: "https://kentucky.gov/business/Pages/default.aspx"}
+      - {role: labor_unemployment, name: "Kentucky Career Center", url: "https://kcc.ky.gov/Pages/default.aspx"}
+    official_domains:
+      - "revenue.ky.gov"
+      - "kentucky.gov"
+      - "kcc.ky.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: LA
+    name_en: "Louisiana"
+    name_zh: "路易斯安那州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Louisiana Department of Revenue - Business", url: "https://revenue.louisiana.gov/businesses"}
+      - {role: entity_registration, name: "Business in Louisiana", url: "https://louisiana.gov/Business"}
+      - {role: labor_unemployment, name: "Louisiana Workforce Commission", url: "https://www.laworks.net"}
+    official_domains:
+      - "revenue.louisiana.gov"
+      - "louisiana.gov"
+      - "laworks.net"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: MD
+    name_en: "Maryland"
+    name_zh: "马里兰州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Comptroller of Maryland - Information for Business Taxpayers", url: "https://www.marylandtaxes.gov"}
+      - {role: entity_registration, name: "Maryland Business Resources", url: "https://www.maryland.gov/pages/business.aspx"}
+      - {role: labor_unemployment, name: "Maryland Department of Labor", url: "https://www.dllr.state.md.us"}
+    official_domains:
+      - "marylandtaxes.gov"
+      - "maryland.gov"
+      - "dllr.state.md.us"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: ME
+    name_en: "Maine"
+    name_zh: "缅因州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Revenue Services", url: "https://www.maine.gov/revenue"}
+      - {role: entity_registration, name: "Businesses", url: "https://www.maine.gov/portal/business"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://www.maine.gov/labor/index.shtml"}
+    official_domains:
+      - "maine.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: MI
+    name_en: "Michigan"
+    name_zh: "密歇根州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Treasury - Business Taxes", url: "https://www.michigan.gov/taxes/0,4676,7-238-43519---,00.html"}
+      - {role: entity_registration, name: "Economic & Community Development", url: "https://www.michigan.gov/mdard/business-development/grow-your-business"}
+      - {role: labor_unemployment, name: "Unemployment Insurance Agency", url: "https://www.michigan.gov/leo/0,5863,7-336-94422_97241---,00.html"}
+    official_domains:
+      - "michigan.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: MN
+    name_en: "Minnesota"
+    name_zh: "明尼苏达州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue - Business Taxpayers", url: "https://www.revenue.state.mn.us/minnesota-department-revenue-divisions"}
+      - {role: entity_registration, name: "Business", url: "https://mn.gov/portal/business/index.jsp"}
+      - {role: labor_unemployment, name: "Department of Labor and Industry", url: "https://www.dli.mn.gov"}
+    official_domains:
+      - "revenue.state.mn.us"
+      - "mn.gov"
+      - "dli.mn.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: MO
+    name_en: "Missouri"
+    name_zh: "密苏里州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue - Business Tax", url: "https://dor.mo.gov/taxation/business"}
+      - {role: entity_registration, name: "24/7 Missouri Business", url: "https://openforbiz.mo.gov"}
+      - {role: labor_unemployment, name: "Department of Labor and Industrial Relations", url: "https://labor.mo.gov"}
+    official_domains:
+      - "dor.mo.gov"
+      - "openforbiz.mo.gov"
+      - "labor.mo.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: MS
+    name_en: "Mississippi"
+    name_zh: "密西西比州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue", url: "https://www.dor.ms.gov/Pages/default.aspx"}
+      - {role: entity_registration, name: "Business in Mississippi", url: "https://www.ms.gov/sos/onestopshop"}
+      - {role: labor_unemployment, name: "Mississippi Department of Employment Security", url: "https://www.mdes.ms.gov"}
+    official_domains:
+      - "dor.ms.gov"
+      - "ms.gov"
+      - "mdes.ms.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: MT
+    name_en: "Montana"
+    name_zh: "蒙大拿州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue", url: "https://mtrevenue.gov"}
+      - {role: entity_registration, name: "Business information", url: "https://montana.gov/business"}
+      - {role: labor_unemployment, name: "Department of Labor and Industry", url: "https://dli.mt.gov"}
+    official_domains:
+      - "mtrevenue.gov"
+      - "montana.gov"
+      - "dli.mt.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: NC
+    name_en: "North Carolina"
+    name_zh: "北卡罗来纳州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "North Carolina Department of Revenue", url: "https://www.ncdor.gov"}
+      - {role: entity_registration, name: "Business Services and Information", url: "https://edpnc.com/start-or-grow-a-business/grow-a-business/resources"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://www.labor.nc.gov"}
+    official_domains:
+      - "ncdor.gov"
+      - "edpnc.com"
+      - "labor.nc.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: ND
+    name_en: "North Dakota"
+    name_zh: "北达科他州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Office of State Tax Commissioner", url: "https://www.nd.gov/tax"}
+      - {role: entity_registration, name: "Doing business in ND", url: "https://www.nd.gov/doing-business-nd"}
+      - {role: labor_unemployment, name: "Department of Labor and Human Rights", url: "https://www.nd.gov/labor"}
+    official_domains:
+      - "nd.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: NE
+    name_en: "Nebraska"
+    name_zh: "内布拉斯加州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue", url: "https://revenue.nebraska.gov"}
+      - {role: entity_registration, name: "Secretary of State - Corporate and Business", url: "https://sos.nebraska.gov/business-services/corporate-and-business"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://dol.nebraska.gov"}
+    official_domains:
+      - "revenue.nebraska.gov"
+      - "sos.nebraska.gov"
+      - "dol.nebraska.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: NH
+    name_en: "New Hampshire"
+    name_zh: "新罕布什尔州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue Administration", url: "https://www.revenue.nh.gov"}
+      - {role: entity_registration, name: "Resources for businesses", url: "https://www.nh.gov/businesses"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://www.dol.nh.gov"}
+    official_domains:
+      - "revenue.nh.gov"
+      - "nh.gov"
+      - "dol.nh.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: NM
+    name_en: "New Mexico"
+    name_zh: "新墨西哥州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "New Mexico Taxation and Revenue Department", url: "https://www.tax.newmexico.gov/Default.aspx"}
+      - {role: entity_registration, name: "Business", url: "https://www.nm.gov/business"}
+      - {role: labor_unemployment, name: "Department of Workforce Solutions", url: "https://www.dws.state.nm.us/en-us"}
+    official_domains:
+      - "tax.newmexico.gov"
+      - "nm.gov"
+      - "dws.state.nm.us"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: NV
+    name_en: "Nevada"
+    name_zh: "内华达州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Taxation", url: "https://tax.nv.gov"}
+      - {role: entity_registration, name: "Business", url: "https://nv.gov/business"}
+      - {role: labor_unemployment, name: "Department of Employment, Training, and Rehabilitation", url: "https://detr.nv.gov"}
+    official_domains:
+      - "tax.nv.gov"
+      - "nv.gov"
+      - "detr.nv.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: OH
+    name_en: "Ohio"
+    name_zh: "俄亥俄州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Taxation", url: "https://tax.ohio.gov"}
+      - {role: entity_registration, name: "Information for Businesses", url: "https://ohio.gov/business"}
+      - {role: labor_unemployment, name: "Office of Unemployment Insurance Operations", url: "https://jfs.ohio.gov/ouc/index.stm"}
+    official_domains:
+      - "tax.ohio.gov"
+      - "ohio.gov"
+      - "jfs.ohio.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: OK
+    name_en: "Oklahoma"
+    name_zh: "俄克拉何马州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Oklahoma Tax Commission", url: "https://www.ok.gov/tax"}
+      - {role: entity_registration, name: "Business", url: "https://www.okcommerce.gov"}
+      - {role: labor_unemployment, name: "Employment Security Commission", url: "https://ok.gov/oesc"}
+    official_domains:
+      - "ok.gov"
+      - "okcommerce.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: OR
+    name_en: "Oregon"
+    name_zh: "俄勒冈州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Oregon Department of Revenue", url: "https://www.oregon.gov/DOR/pages/index.aspx"}
+      - {role: entity_registration, name: "Department of Consumer and Business Services", url: "https://www.oregon.gov/DCBS/pages/index.aspx"}
+      - {role: labor_unemployment, name: "Bureau of Labor and Industries", url: "https://www.oregon.gov/BOLI/pages/index.aspx"}
+    official_domains:
+      - "oregon.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: RI
+    name_en: "Rhode Island"
+    name_zh: "罗得岛州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Division of Taxation", url: "https://www.tax.ri.gov"}
+      - {role: entity_registration, name: "Business", url: "https://www.ri.gov/business"}
+      - {role: labor_unemployment, name: "Department of Labor and Training", url: "https://dlt.ri.gov"}
+    official_domains:
+      - "tax.ri.gov"
+      - "ri.gov"
+      - "dlt.ri.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: SC
+    name_en: "South Carolina"
+    name_zh: "南卡罗来纳州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "South Carolina Department of Revenue", url: "https://dor.sc.gov"}
+      - {role: entity_registration, name: "Business", url: "https://sc.gov/business"}
+      - {role: labor_unemployment, name: "Department of Labor, Licensing and Regulation", url: "https://www.llr.sc.gov"}
+    official_domains:
+      - "dor.sc.gov"
+      - "sc.gov"
+      - "llr.sc.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: SD
+    name_en: "South Dakota"
+    name_zh: "南达科他州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Department of Revenue", url: "https://dor.sd.gov"}
+      - {role: entity_registration, name: "Business", url: "https://sd.gov/business.aspx"}
+      - {role: labor_unemployment, name: "Department of Labor and Regulation", url: "https://dlr.sd.gov"}
+    official_domains:
+      - "dor.sd.gov"
+      - "sd.gov"
+      - "dlr.sd.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: TN
+    name_en: "Tennessee"
+    name_zh: "田纳西州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Tennessee Department of Revenue", url: "https://www.tn.gov/revenue"}
+      - {role: entity_registration, name: "Business in Tennessee", url: "https://www.tn.gov/business.html"}
+      - {role: labor_unemployment, name: "Department of Labor and Workforce Development", url: "https://www.tn.gov/workforce.html"}
+    official_domains:
+      - "tn.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: UT
+    name_en: "Utah"
+    name_zh: "犹他州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Utah State Tax Commission - Information for Utah Businesses", url: "https://tax.utah.gov/business"}
+      - {role: entity_registration, name: "Business Services", url: "https://www.utah.gov/business"}
+      - {role: labor_unemployment, name: "Department of Workforce Services", url: "https://jobs.utah.gov"}
+    official_domains:
+      - "tax.utah.gov"
+      - "utah.gov"
+      - "jobs.utah.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: VA
+    name_en: "Virginia"
+    name_zh: "弗吉尼亚州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Virginia Department of Taxation", url: "https://tax.virginia.gov"}
+      - {role: entity_registration, name: "Business in Virginia", url: "https://www.virginia.gov/services/business"}
+      - {role: labor_unemployment, name: "Department of Labor and Industry", url: "https://www.doli.virginia.gov"}
+    official_domains:
+      - "tax.virginia.gov"
+      - "virginia.gov"
+      - "doli.virginia.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: VT
+    name_en: "Vermont"
+    name_zh: "佛蒙特州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Vermont Department of Taxes", url: "https://tax.vermont.gov"}
+      - {role: entity_registration, name: "Business", url: "https://www.vermont.gov/work"}
+      - {role: labor_unemployment, name: "Department of Labor", url: "https://www.labor.vermont.gov"}
+    official_domains:
+      - "tax.vermont.gov"
+      - "vermont.gov"
+      - "labor.vermont.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: WI
+    name_en: "Wisconsin"
+    name_zh: "威斯康星州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Wisconsin Department of Revenue - Businesses", url: "https://www.revenue.wi.gov/Pages/Businesses/home.aspx"}
+      - {role: entity_registration, name: "Business", url: "https://www.wisconsin.gov/Pages/business.aspx"}
+      - {role: labor_unemployment, name: "Department of Workforce Development - Employer Resources", url: "https://dwd.wisconsin.gov/wc/employers"}
+    official_domains:
+      - "revenue.wi.gov"
+      - "wisconsin.gov"
+      - "dwd.wisconsin.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: WV
+    name_en: "West Virginia"
+    name_zh: "西弗吉尼亚州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "West Virginia Tax Division", url: "https://tax.wv.gov/Pages/default.aspx"}
+      - {role: entity_registration, name: "Doing business in West Virginia", url: "https://www.wv.gov/pages/business.aspx"}
+      - {role: labor_unemployment, name: "Division of Labor", url: "https://labor.wv.gov"}
+    official_domains:
+      - "tax.wv.gov"
+      - "wv.gov"
+      - "labor.wv.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"
+  - code: WY
+    name_en: "Wyoming"
+    name_zh: "怀俄明州"
+    coverage: none
+    pack_path: ""
+    agencies:
+      - {role: tax, name: "Wyoming Department of Revenue", url: "https://revenue.wyo.gov"}
+      - {role: entity_registration, name: "Business Council", url: "https://www.wyomingbusiness.org/ "}
+      - {role: labor_unemployment, name: "Wyoming Department of Workforce Services", url: "https://dws.wyo.gov"}
+    official_domains:
+      - "revenue.wyo.gov"
+      - "wyomingbusiness.org"
+      - "dws.wyo.gov"
+    local_layer: []
+    exclusive_regimes: []
+    last_verified: "2026-12-11"

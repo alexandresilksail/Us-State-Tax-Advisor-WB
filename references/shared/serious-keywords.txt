@@ -1,0 +1,95 @@
+# 严肃模式关键词表（唯一来源）
+#
+# `references/shared/style-guide.md` 与 `evals/scripts/validate_output.py --serious`
+# 都读本文件，不得各自维护词表。
+#
+# 语义：命中任一关键词 → 自动进入"零笑点"模式（回答中不得出现任何玩笑、段子、梗、
+# 表情符号式调侃；不得用拟人化俏皮话描述当事人处境）。
+#
+# 规则：
+#   - 一行一个关键词；`#` 开头为注释；空行忽略。
+#   - 中英文都列，匹配时大小写不敏感、按整词/子串命中均算（中文按子串）。
+#   - 宁宽勿窄：打不准是否严肃时，默认关掉玩笑。
+#
+# --- 执法与处罚 ---
+审计
+稽查
+补税
+追缴
+传票
+罚款
+处罚
+滞纳金
+利息罚
+刑事
+起诉
+诉讼时效
+追诉期
+欺诈
+虚假申报
+逃税
+漏税
+被查
+冻结
+查封
+扣押
+破产
+清算
+# --- 人身与家庭重大事件 ---
+去世
+死亡
+身故
+遗产
+继承
+遗嘱
+临终
+丧偶
+离婚
+抚养
+赡养
+医疗
+重病
+残疾
+# --- 财务困境 ---
+财务困难
+还不上
+欠款
+无力支付
+断供
+失业
+裁员
+欠薪
+资金链
+# --- 移民与身份 ---
+移民
+签证
+绿卡
+身份失效
+驱逐
+出境
+入境限制
+# --- 英文同义 ---
+audit
+penalty
+penalties
+fraud
+subpoena
+levy
+garnishment
+lien
+foreclosure
+bankruptcy
+criminal
+indictment
+deceased
+death
+estate of
+inheritance
+divorce
+disability
+terminal illness
+layoff
+insolvent
+immigration
+visa
+deportation
