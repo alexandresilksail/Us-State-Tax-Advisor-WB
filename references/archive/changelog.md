@@ -85,3 +85,38 @@ watch: "历史存档，仅追溯时参考，不再主动维护"
   "Philadelphia Allegheny local sales tax" 重复出现两次）——重复行会互相抢独占文件，必须先清。
 - NJ 表述与 `facts.md` A6/C1 对齐：NJ **无自有** convenience of employer 规则，
   P.L.2023 c.125 起按**居民州**规则适用（原 catalog 写"为 NJ 官方规则"，自相矛盾）。
+
+## 第二批 10 州（2026-12-11，精简包 basic）
+
+**为什么是精简包**：9 个标准包是 17 主题 + 4 辅助 = 21 文件/州。再抄 10 遍等于 +210 个文件的
+同构膨胀，结构会漂。故本批改用**精简包**：固定 10 个文件、单一模板、单一数据源
+（`evals/scripts/data/batch2.yaml`），新增州只增加数据行，不增加结构。
+
+**新增辖区（coverage: basic）**
+NC / SC / AL / OK / IA / MS / DE / NV / MD / CO —— 注册表 51 个辖区变为 9 full + 10 basic + 32 none。
+
+选这 10 个是因为结构互异，能覆盖真实咨询里最容易踩的四种地方层：
+- CO：home-rule 城市**自征自缴**销售税（SUTS 分两条线）
+- MD：州个税之外另有**县/市地方所得税**（local_layer: county_income）
+- NV：**无州个税**，但有 Commerce Tax（总收入）与 Modified Business Tax（工资）
+- DE：**无消费者销售税**，改对营业总收入征 Gross Receipts Tax（由卖方承担）
+- AL：Business Privilege Tax + ONE SPOT 统一申报地方销售税
+- NC：Company Income 与 Franchise 并存 + Privilege License Tax
+- SC / OK / IA / MS：地方销售税的不同征收口径（选民批准 / 县市叠加 / local option / 市县级）
+
+**机制新增**
+- `evals/scripts/gen_batch_pack.py`：从 `data/batch2.yaml` 生成 10 文件精简包 + 用例文件；
+  目录已存在时默认拒绝写入（不动既有 9 个标准包）。
+- `evals/scripts/data/batch2.yaml`：本批唯一数据源，含每州 `numbers`（只进 facts.md）与 `unverified`
+  （落成 tier D 待核实）。
+- `state-pack-template.md` 新增第 5 节两档包型规格（标准包 17 主题 / 精简包 9 主题 + 目录）与四条硬约束。
+
+**事实口径**
+- 全部断言分 A（官方页面直述）/ B（官方页面可推断）/ D（待核实）；本轮真正打开过的官方页面
+  记在每州 `sources.md` 的"本次实际命中"。
+- 主题文件**不写任何数值**：`scan_hardcoded.py` 扫描 277 个文件命中 0 处。
+- 未取得页面的断言一律 D 类（例：MD 县/市地方所得税的官方页面本轮 404、若干州务卿站点 403），
+  回答时只能以"仍需核实"出现。
+
+**机检结果**：catalog 613 行、专题级 104（新增 50 条，每州 5 条各占一个独占文件）；
+staleness 304 文件全绿；validate_output 自测通过。

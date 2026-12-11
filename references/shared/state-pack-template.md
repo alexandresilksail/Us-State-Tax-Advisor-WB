@@ -114,6 +114,41 @@ file_variants:
 
 ## 5. 主题文件清单
 
+**两档包型，按 `coverage` 选其一，不得混用：**
+
+| 档位 | 文件数 | 适用 | 生成方式 |
+|---|---|---|---|
+| **标准包 `full`** | 17 主题 + 4 辅助 | 主力辖区，证据链完整、专题粒度细 | `scaffold_state.py` 建骨架后手写 |
+| **精简包 `basic`** | 9 主题 + 1 目录 | 扩展辖区，覆盖结构与地方层骨架，深度如实披露 | `gen_batch_pack.py` 从 `evals/scripts/data/batch2.yaml` 生成 |
+
+**精简包（basic）结构**——固定 10 个文件，多一个都不加：
+
+```
+states/<st>/
+├── profile.md            # 州情配置：coverage=basic / local_layer / exclusive_regimes
+├── overview.md           # 三层框架与州情要点
+├── income-tax.md         # 个税（含"本州不征"的写法）
+├── sales-use-tax.md      # 销售与使用税（含"无销售税"的写法）
+├── business-entity.md    # 企业层税 + 实体注册（注册与税务两条线）
+├── local-overview.md     # 地方层（地方销售税 / 地方所得税 / 房产税）
+├── employer-payroll.md   # 预扣与劳动税
+├── facts.md              # 断言清单（A/B/C/D），唯一允许写数值的地方
+├── sources.md            # 官方白名单 + 本次命中记录（含 inventory 职能，不另建 inventory-log）
+└── catalog.md            # 目录：5 行专题级（每行独占一个文件）+ 2 行导航级
+```
+
+精简包的四条硬约束：
+
+1. **不写数值**：金额、税率、门槛、表格编号只允许进 `facts.md` 的 B 类行；主题文件一律写"按官方现查"。
+2. **5 行专题级封顶**：每行引用一个独占文件（个税 / 销售税 / 企业实体 / 地方层 / 预扣），
+   正好满足判据 v3 的"独占文件"，不需要也不允许把目录切得更细。
+3. **未核验项写进 `facts.md` 的 D 类**（待核实），并在回答中以"仍需核实"呈现，不得当作结论。
+4. **升级路径**：精简包要升 `full` 时，按标准包清单补齐缺失主题文件（credits / audit / special-taxes /
+   real-estate-transfer / property-tax / licenses-permits 等），再在 catalog 里逐条过机检；不升级就保持 `basic`。
+
+---
+
+
 **基础 16 + 1 个地方层文件 = 每州 17 个主题文件**：
 
 ```

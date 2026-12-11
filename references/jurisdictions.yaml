@@ -271,18 +271,23 @@ jurisdictions:
   - code: AL
     name_en: "Alabama"
     name_zh: "阿拉巴马州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/al"
     agencies:
-      - {role: tax, name: "Alabama Department of Revenue - Businesses", url: "https://www.revenue.alabama.gov/businesses"}
-      - {role: entity_registration, name: "Office of the Secretary of State", url: "https://www.sos.alabama.gov"}
+      - {role: tax, name: "Alabama Department of Revenue", url: "https://www.revenue.alabama.gov"}
+      - {role: entity_registration, name: "Alabama Secretary of State", url: "https://www.sos.alabama.gov"}
       - {role: labor_unemployment, name: "State of Alabama Department of Labor", url: "https://www.labor.alabama.gov"}
     official_domains:
       - "revenue.alabama.gov"
       - "sos.alabama.gov"
       - "labor.alabama.gov"
-    local_layer: []
-    exclusive_regimes: []
+      - "www.revenue.alabama.gov"
+      - "www.sos.alabama.gov"
+    local_layer:
+      - local_sales
+    exclusive_regimes:
+      - "Business Privilege Tax"
+      - "ONE SPOT"
     last_verified: "2026-12-11"
   - code: AR
     name_en: "Arkansas"
@@ -319,18 +324,24 @@ jurisdictions:
   - code: CO
     name_en: "Colorado"
     name_zh: "科罗拉多州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/co"
     agencies:
-      - {role: tax, name: "Colorado Department of Revenue", url: "https://cdor.colorado.gov"}
-      - {role: entity_registration, name: "MyBizColorado", url: "https://mybiz.colorado.gov/intro"}
+      - {role: tax, name: "Colorado Department of Revenue", url: "https://tax.colorado.gov"}
+      - {role: entity_registration, name: "Colorado Secretary of State", url: "https://www.colorado.gov/sos"}
       - {role: labor_unemployment, name: "Colorado Department of Labor and Employment - Businesses and Employers", url: "https://cdle.colorado.gov/businesses-employers"}
     official_domains:
       - "cdor.colorado.gov"
       - "mybiz.colorado.gov"
       - "cdle.colorado.gov"
-    local_layer: []
-    exclusive_regimes: []
+      - "tax.colorado.gov"
+      - "www.colorado.gov"
+    local_layer:
+      - local_sales
+      - local_property
+    exclusive_regimes:
+      - "Home rule city self-collected sales tax"
+      - "Retail Delivery Fee"
     last_verified: "2026-12-11"
   - code: CT
     name_en: "Connecticut"
@@ -365,18 +376,21 @@ jurisdictions:
   - code: DE
     name_en: "Delaware"
     name_zh: "特拉华州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/de"
     agencies:
-      - {role: tax, name: "Department of Finance - Division of Revenue", url: "https://revenue.delaware.gov"}
-      - {role: entity_registration, name: "Delaware - Business", url: "https://delaware.gov/guides/business"}
+      - {role: tax, name: "Delaware Division of Revenue", url: "https://revenue.delaware.gov"}
+      - {role: entity_registration, name: "Delaware Division of Corporations", url: "https://corp.delaware.gov"}
       - {role: labor_unemployment, name: "Department of Labor", url: "https://labor.delaware.gov"}
     official_domains:
       - "revenue.delaware.gov"
       - "delaware.gov"
       - "labor.delaware.gov"
-    local_layer: []
-    exclusive_regimes: []
+      - "corp.delaware.gov"
+    local_layer:
+      - local_property
+    exclusive_regimes:
+      - "Gross Receipts Tax"
     last_verified: "2026-12-11"
   - code: GA
     name_en: "Georgia"
@@ -412,18 +426,20 @@ jurisdictions:
   - code: IA
     name_en: "Iowa"
     name_zh: "艾奥瓦州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/ia"
     agencies:
       - {role: tax, name: "Iowa Department of Revenue", url: "https://tax.iowa.gov"}
-      - {role: entity_registration, name: "For Businesses", url: "https://sos.iowa.gov/business-services"}
+      - {role: entity_registration, name: "Iowa Secretary of State", url: "https://sos.iowa.gov"}
       - {role: labor_unemployment, name: "Iowa Department of Labor", url: "https://www.iowadivisionoflabor.gov"}
     official_domains:
       - "tax.iowa.gov"
       - "sos.iowa.gov"
       - "iowadivisionoflabor.gov"
-    local_layer: []
-    exclusive_regimes: []
+    local_layer:
+      - local_sales
+    exclusive_regimes:
+      - "Local Option Sales Tax"
     last_verified: "2026-12-11"
   - code: ID
     name_en: "Idaho"
@@ -506,18 +522,22 @@ jurisdictions:
   - code: MD
     name_en: "Maryland"
     name_zh: "马里兰州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/md"
     agencies:
-      - {role: tax, name: "Comptroller of Maryland - Information for Business Taxpayers", url: "https://www.marylandtaxes.gov"}
-      - {role: entity_registration, name: "Maryland Business Resources", url: "https://www.maryland.gov/pages/business.aspx"}
+      - {role: tax, name: "Comptroller of Maryland", url: "https://www.marylandtaxes.gov"}
+      - {role: entity_registration, name: "Maryland State Department of Assessments and Taxation (SDAT)", url: "https://dat.maryland.gov"}
       - {role: labor_unemployment, name: "Maryland Department of Labor", url: "https://www.dllr.state.md.us"}
     official_domains:
       - "marylandtaxes.gov"
       - "maryland.gov"
       - "dllr.state.md.us"
-    local_layer: []
-    exclusive_regimes: []
+      - "www.marylandtaxes.gov"
+      - "dat.maryland.gov"
+    local_layer:
+      - county_income
+    exclusive_regimes:
+      - "Pass-Through Entity (PTE) election"
     last_verified: "2026-12-11"
   - code: ME
     name_en: "Maine"
@@ -582,17 +602,20 @@ jurisdictions:
   - code: MS
     name_en: "Mississippi"
     name_zh: "密西西比州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/ms"
     agencies:
-      - {role: tax, name: "Department of Revenue", url: "https://www.dor.ms.gov/Pages/default.aspx"}
-      - {role: entity_registration, name: "Business in Mississippi", url: "https://www.ms.gov/sos/onestopshop"}
+      - {role: tax, name: "Mississippi Department of Revenue", url: "https://www.dor.ms.gov"}
+      - {role: entity_registration, name: "Mississippi Secretary of State", url: "https://www.sos.ms.gov"}
       - {role: labor_unemployment, name: "Mississippi Department of Employment Security", url: "https://www.mdes.ms.gov"}
     official_domains:
       - "dor.ms.gov"
       - "ms.gov"
       - "mdes.ms.gov"
-    local_layer: []
+      - "www.dor.ms.gov"
+      - "www.sos.ms.gov"
+    local_layer:
+      - local_sales
     exclusive_regimes: []
     last_verified: "2026-12-11"
   - code: MT
@@ -614,18 +637,22 @@ jurisdictions:
   - code: NC
     name_en: "North Carolina"
     name_zh: "北卡罗来纳州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/nc"
     agencies:
       - {role: tax, name: "North Carolina Department of Revenue", url: "https://www.ncdor.gov"}
-      - {role: entity_registration, name: "Business Services and Information", url: "https://edpnc.com/start-or-grow-a-business/grow-a-business/resources"}
+      - {role: entity_registration, name: "NC Secretary of State", url: "https://www.sosnc.gov"}
       - {role: labor_unemployment, name: "Department of Labor", url: "https://www.labor.nc.gov"}
     official_domains:
       - "ncdor.gov"
       - "edpnc.com"
       - "labor.nc.gov"
-    local_layer: []
-    exclusive_regimes: []
+      - "www.ncdor.gov"
+      - "www.sosnc.gov"
+    local_layer:
+      - local_sales
+    exclusive_regimes:
+      - "Privilege License Tax"
     last_verified: "2026-12-11"
   - code: ND
     name_en: "North Dakota"
@@ -692,18 +719,23 @@ jurisdictions:
   - code: NV
     name_en: "Nevada"
     name_zh: "内华达州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/nv"
     agencies:
-      - {role: tax, name: "Department of Taxation", url: "https://tax.nv.gov"}
-      - {role: entity_registration, name: "Business", url: "https://nv.gov/business"}
+      - {role: tax, name: "Nevada Department of Taxation", url: "https://tax.nv.gov"}
+      - {role: entity_registration, name: "Nevada Secretary of State", url: "https://www.nvsos.gov"}
       - {role: labor_unemployment, name: "Department of Employment, Training, and Rehabilitation", url: "https://detr.nv.gov"}
     official_domains:
       - "tax.nv.gov"
       - "nv.gov"
       - "detr.nv.gov"
-    local_layer: []
-    exclusive_regimes: []
+      - "www.nvsos.gov"
+    local_layer:
+      - local_sales
+      - local_property
+    exclusive_regimes:
+      - "Commerce Tax"
+      - "Modified Business Tax"
     last_verified: "2026-12-11"
   - code: OH
     name_en: "Ohio"
@@ -724,17 +756,21 @@ jurisdictions:
   - code: OK
     name_en: "Oklahoma"
     name_zh: "俄克拉何马州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/ok"
     agencies:
-      - {role: tax, name: "Oklahoma Tax Commission", url: "https://www.ok.gov/tax"}
-      - {role: entity_registration, name: "Business", url: "https://www.okcommerce.gov"}
+      - {role: tax, name: "Oklahoma Tax Commission", url: "https://oklahoma.gov/tax.html"}
+      - {role: entity_registration, name: "Oklahoma Secretary of State", url: "https://www.sos.ok.gov"}
       - {role: labor_unemployment, name: "Employment Security Commission", url: "https://ok.gov/oesc"}
     official_domains:
       - "ok.gov"
       - "okcommerce.gov"
-    local_layer: []
-    exclusive_regimes: []
+      - "oklahoma.gov"
+      - "www.sos.ok.gov"
+    local_layer:
+      - local_sales
+    exclusive_regimes:
+      - "Gross Production Tax"
     last_verified: "2026-12-11"
   - code: OR
     name_en: "Oregon"
@@ -769,17 +805,19 @@ jurisdictions:
   - code: SC
     name_en: "South Carolina"
     name_zh: "南卡罗来纳州"
-    coverage: none
-    pack_path: ""
+    coverage: basic
+    pack_path: "states/sc"
     agencies:
       - {role: tax, name: "South Carolina Department of Revenue", url: "https://dor.sc.gov"}
-      - {role: entity_registration, name: "Business", url: "https://sc.gov/business"}
+      - {role: entity_registration, name: "SC Secretary of State", url: "https://sos.sc.gov"}
       - {role: labor_unemployment, name: "Department of Labor, Licensing and Regulation", url: "https://www.llr.sc.gov"}
     official_domains:
       - "dor.sc.gov"
       - "sc.gov"
       - "llr.sc.gov"
-    local_layer: []
+      - "sos.sc.gov"
+    local_layer:
+      - local_sales
     exclusive_regimes: []
     last_verified: "2026-12-11"
   - code: SD

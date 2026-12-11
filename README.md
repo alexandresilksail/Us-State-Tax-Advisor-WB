@@ -18,7 +18,7 @@
 SKILL.md                      入口：scope gate、四步流程、隔离与时效规则
 README.md                     本文件
 references/
-  jurisdictions.yaml          唯一辖区注册表（51 个辖区：9 个 full，42 个 none）
+  jurisdictions.yaml          唯一辖区注册表（51 个辖区：9 个 full、10 个 basic、32 个 none）
   shared/                     跨辖区共享层
     intake-checklists.md      分主题澄清清单
     answer-template.md        七段回答骨架
@@ -46,7 +46,7 @@ references/
     <topic>.md                分主题文件
   archive/                    历史存档（含 changelog）
 evals/
-  states/<st>-test-cases.md   9 州评测用例
+  states/<st>-test-cases.md   19 州评测用例（9 标准包 + 10 精简包）
   regression-cases.md         历史错误的回归检验（阶段 1 修正）
   humor-cases.md              幽默位置、禁区、严肃归零
   generated/                  跨州生成用例（脚本产出，勿手改）
@@ -64,7 +64,8 @@ evals/
 | `basic` | 有州包但深度有限，回答须披露 |
 | `none` | 只登记机关、官方域名与 `local_layer`，**无任何规则内容**；回答只做澄清与指路 |
 
-注册表里 42 个 `none` 辖区是**有意留空**，不是缺漏：它们是可扩展位，扩展顺序见 `state-pack-template.md`。
+注册表里 32 个 `none` 辖区是**有意留空**，不是缺漏：它们是可扩展位，扩展顺序见 `state-pack-template.md`。
+`basic` 档为**精简包**（10 个文件/州），`full` 档为**标准包**（17 个主题文件），两档模板见同一文件。
 
 ## 机检脚本
 

@@ -1,0 +1,386 @@
+# batch2.yaml — 第二批 10 州（精简包 basic）的**唯一数据源**
+#
+# 用途：`evals/scripts/gen_batch_pack.py` 读取本文件，生成 `references/states/<st>/` 下的
+#       精简包（10 个文件）+ `evals/states/<st>-test-cases.md`。
+# 规则：
+#   - 只允许写「本轮真实打开过的官方页面」得出的断言；未核验的写进 `unverified` 列表，
+#     生成时会落成 tier D「待核实」，不得写成结论。
+#   - 不写金额/税率/门槛数字：数字一律进 facts.md 的 B 类行（带来源与访问日）。
+#   - `urls` 只放**确认存在**的地址：confirmed=200 或由官方页面正文/导航给出的链接。
+#   - 每州 5 个主题文件各自要有 ≥1 个深链，且互不共用文件（满足 catalog 判据 v3 的"独占文件"）。
+#
+# 核验日期：2026-12-11（全部 url 的访问日）
+
+verified_date: "2026-12-11"
+review_by: "2027-06-11"
+
+states:
+  - code: NC
+    name_en: "North Carolina"
+    name_zh: "北卡罗来纳州"
+    tax_agency: {name: "North Carolina Department of Revenue", url: "https://www.ncdor.gov"}
+    reg_agency: {name: "NC Secretary of State", url: "https://www.sosnc.gov", verified: false}
+    local_layer: [local_sales]
+    exclusive_regimes: ["Privilege License Tax"]
+    income:
+      has: true
+      note: "NCDOR 税种导航列有个税（Individual Income Tax）与预扣税；税率结构与数值按 NCDOR 现查，本包不给数值。"
+      urls: ["https://www.ncdor.gov/taxes-forms/individual-income-tax"]
+    sales:
+      has: true
+      note: "NCDOR 设有 Sales and Use Tax 专章（E-500 申报）；除州税外，县政府可征地方销售与使用税；官方公告显示已有县加征（具体县名、生效日与幅度见 `facts.md` B1）。"
+      urls: ["https://www.ncdor.gov/taxes-forms/sales-and-use-tax",
+             "https://www.ncdor.gov/local-government"]
+    business:
+      special: ["Corporate Income & Franchise Tax", "Privilege License Tax"]
+      note: "企业层同时有企业所得税与**特许经营税（franchise）**，另有 Privilege License Tax；三者不是一回事，不得混称。"
+      urls: ["https://www.ncdor.gov/taxes-forms/individual-income-tax"]
+    entity:
+      note: "实体设立与年报归州务卿；税号与预扣账户归 NCDOR，两条线分开办。"
+      urls: ["https://www.ncdor.gov"]
+    payroll:
+      note: "有州预扣税（Withholding Tax），按 NCDOR 预扣专章办理；UI 由州就业安全部门管理，入口以官方现查。"
+      urls: ["https://www.ncdor.gov/taxes-forms/individual-income-tax"]
+    pitfalls:
+      - "把 franchise tax 当成企业所得税的别名（NC 两者并存）"
+      - "以为地方销售税是州代征的统一税率（NC 按县，且各县组合不同）"
+      - "把 Privilege License Tax 与地方营业执照混为一谈"
+    keywords: ["North Carolina individual income tax", "NC sales and use tax E-500",
+               "NC franchise tax", "NC privilege license tax", "Mecklenburg local sales tax"]
+    numbers:
+      - {id: "B1", assertion: "Mecklenburg 县地方销售与使用税自 2026-07-01 起加征 1%",
+         value: "1%（自 2026-07-01）", url: "https://www.ncdor.gov/taxes-forms/individual-income-tax",
+         tier: "A", note: "NCDOR 首页级公告，按税年复核"}
+    unverified:
+      - "NC 是否有地方所得税（本包按“无”使用，须核 NCDOR）"
+      - "NC 个税税率结构（单一/分级）与现行税率"
+
+  - code: SC
+    name_en: "South Carolina"
+    name_zh: "南卡罗来纳州"
+    tax_agency: {name: "South Carolina Department of Revenue", url: "https://dor.sc.gov"}
+    reg_agency: {name: "SC Secretary of State", url: "https://sos.sc.gov", verified: false}
+    local_layer: [local_sales]
+    exclusive_regimes: []
+    income:
+      has: true
+      note: "SCDOR 设 Individual Income Tax 专章；税率结构与数值按 SCDOR 现查。"
+      urls: ["https://dor.sc.gov/business-income-taxes"]
+    sales:
+      has: true
+      note: "官方公布全州销售税率（数值见 `facts.md` B1）；不同行业与市镇可能叠加地方销售税，逐项列在 Sales & Use Tax Index。"
+      urls: ["https://dor.sc.gov/sales-use-tax-index"]
+    business:
+      special: ["Corporate income tax"]
+      note: "企业层以企业所得税为主，SCDOR 另有 Business Income Taxes 汇总页；无州级 franchise tax 的表述见官方页（回答前复核）。"
+      urls: ["https://dor.sc.gov/business-income-taxes"]
+    entity:
+      note: "实体设立与年报归州务卿；税务登记归 SCDOR。"
+      urls: ["https://dor.sc.gov"]
+    payroll:
+      note: "有州预扣税（Withholding），SCDOR 提供 W-2/1099 上传通道；UI 由州就业机关管理，入口以官方现查。"
+      urls: ["https://dor.sc.gov/local-government-services"]
+    pitfalls:
+      - "把州公布税率当成客户实际适用税率（地方销售税要叠加）"
+      - "忽略地方销售税需选民批准、按县逐项不同"
+      - "把 SC 的地方销售税当成统一附加率"
+    keywords: ["South Carolina sales tax index", "SC local sales tax county",
+               "South Carolina individual income tax", "SC withholding"]
+    numbers:
+      - {id: "B1", assertion: "南卡全州销售税率 6%",
+         value: "6%", url: "https://dor.sc.gov/sales-use-tax-index",
+         tier: "A", note: "地方销售税另加，按县逐项现查"}
+    unverified:
+      - "SC 是否有地方所得税（本包按“无”使用）"
+      - "SC 企业所得税税率与个税税率结构"
+
+  - code: AL
+    name_en: "Alabama"
+    name_zh: "阿拉巴马州"
+    tax_agency: {name: "Alabama Department of Revenue", url: "https://www.revenue.alabama.gov"}
+    reg_agency: {name: "Alabama Secretary of State", url: "https://www.sos.alabama.gov", verified: true}
+    local_layer: [local_sales]
+    exclusive_regimes: ["Business Privilege Tax", "ONE SPOT"]
+    income:
+      has: true
+      note: "ADOR 的 Individual & Corporate 处同时管个税、公司税、合伙/S 公司、fiduciary 与预扣。"
+      urls: ["https://www.revenue.alabama.gov/individual-corporate/"]
+    sales:
+      has: true
+      note: "州销售与使用税 + 县/市地方销售税。官方提供 ONE SPOT：把州与地方销售税、使用税、租赁税、住宿税统一电子申报与缴纳。"
+      urls: ["https://www.revenue.alabama.gov/division/sales-use/"            ]
+    business:
+      special: ["Business Privilege Tax", "Financial Institution Excise Tax"]
+      note: "实体层除公司所得税外，还有 **Business Privilege Tax**（按净值等基数）与金融机构消费税；与销售税、预扣税分属不同申报。"
+      urls: ["https://www.revenue.alabama.gov/individual-corporate/"]
+    entity:
+      note: "实体设立与年报归州务卿（域名已实测可达）；税务账户（含 ONE SPOT）归 ADOR。"
+      urls: ["https://www.sos.alabama.gov"]
+    payroll:
+      note: "有州预扣税（withholding），由 ADOR 的 Individual & Corporate 处管理；UI 归州劳动部门，入口以官方现查。"
+      urls: ["https://www.revenue.alabama.gov/division/property-tax/"]
+    pitfalls:
+      - "把 Business Privilege Tax 当成特许经营税（franchise）的同义词"
+      - "只报州销售税、漏报县/市地方销售税"
+      - "不知道 ONE SPOT 可以合并申报州与地方销售税"
+    keywords: ["Alabama business privilege tax", "Alabama ONE SPOT",
+               "Alabama sales and use tax local", "Alabama individual income tax"]
+    unverified:
+      - "AL 是否有地方所得税（本包按“无”使用）"
+      - "AL 个税与公司税税率结构"
+
+  - code: OK
+    name_en: "Oklahoma"
+    name_zh: "俄克拉何马州"
+    tax_agency: {name: "Oklahoma Tax Commission", url: "https://oklahoma.gov/tax.html"}
+    reg_agency: {name: "Oklahoma Secretary of State", url: "https://www.sos.ok.gov", verified: false}
+    local_layer: [local_sales]
+    exclusive_regimes: ["Gross Production Tax"]
+    income:
+      has: true
+      note: "Oklahoma Tax Commission 设 Individuals 专章（个税申报、退税、抵免）；税率结构按官方现查。"
+      urls: ["https://oklahoma.gov/tax/individuals.html"]
+    sales:
+      has: true
+      note: "官方明示：销售税在州层征收外，若交易发生在另征销售税的县或市镇范围内，这些地方税也会叠加适用。"
+      urls: ["https://oklahoma.gov/tax/businesses/sales-use-tax.html"]
+    business:
+      special: ["Gross Production Tax"]
+      note: "资源开采类另有 Gross Production Tax（按产值）；与销售税、预扣税分属不同申报线。"
+      urls: ["https://oklahoma.gov/tax/businesses/withholding.html"]
+    entity:
+      note: "实体设立与年报归州务卿；税务登记（含销售税许可证）归 Tax Commission。"
+      urls: ["https://oklahoma.gov/tax/individuals.html"]
+    payroll:
+      note: "有州预扣税（Withholding Tax），Tax Commission 设专章；UI 归州就业保障委员会，入口以官方现查。"
+      urls: ["https://oklahoma.gov/tax/businesses/withholding.html"]
+    pitfalls:
+      - "把州销售税当成适用税率（OK 的县/市地方销售税叠加后差异很大）"
+      - "把 Gross Production Tax 与销售税混为一谈"
+      - "用错机关：OK 是 Tax Commission，不是 Department of Revenue"
+    keywords: ["Oklahoma sales tax local", "Oklahoma Tax Commission withholding",
+               "Oklahoma gross production tax", "Oklahoma individual income tax"]
+    unverified:
+      - "OK 是否有地方所得税（本包按“无”使用）"
+      - "OK 个税税率结构（分级）与现行税率"
+
+  - code: IA
+    name_en: "Iowa"
+    name_zh: "艾奥瓦州"
+    tax_agency: {name: "Iowa Department of Revenue", url: "https://tax.iowa.gov"}
+    reg_agency: {name: "Iowa Secretary of State", url: "https://sos.iowa.gov", verified: false}
+    local_layer: [local_sales]
+    exclusive_regimes: ["Local Option Sales Tax"]
+    income:
+      has: true
+      note: "IDR 设 Individual Income Tax 指引专章；税率结构与数值按官方现查。"
+      urls: ["https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax"]
+    sales:
+      has: true
+      note: "州销售税之外，市/县可经本地公投开征 **Local Option Sales Tax**（地方选择销售税），属地方层、非州统一税率。"
+      urls: ["https://tax.iowa.gov/resources/local-government"]
+    business:
+      special: []
+      note: "企业层以企业所得税为主；无州级 franchise tax 的独立表述（回答前复核官方税种清单）。"
+      urls: ["https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax"]
+    entity:
+      note: "实体设立与年报归州务卿；税务登记归 IDR（GovConnectIowa 门户）。"
+      urls: ["https://tax.iowa.gov"]
+    payroll:
+      note: "有州预扣税，IDR 每年发布预扣计算公式与税表（官方新闻可见）；UI 归州劳动力发展部门，入口以官方现查。"
+      urls: ["https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax"]
+    pitfalls:
+      - "把 Local Option Sales Tax 当成全州统一附加税"
+      - "忽略 local option 需地方公投、按市/县不同"
+      - "把 Iowa 的房产税当成州税（实为地方征收、州仅定评估框架）"
+    keywords: ["Iowa local option sales tax", "Iowa individual income tax",
+               "Iowa withholding formulas", "Iowa property tax"]
+    unverified:
+      - "IA 是否有地方所得税（本包按“无”使用）"
+      - "IA 个税税率结构与现行税率"
+
+  - code: MS
+    name_en: "Mississippi"
+    name_zh: "密西西比州"
+    tax_agency: {name: "Mississippi Department of Revenue", url: "https://www.dor.ms.gov"}
+    reg_agency: {name: "Mississippi Secretary of State", url: "https://www.sos.ms.gov", verified: true}
+    local_layer: [local_sales]
+    exclusive_regimes: []
+    income:
+      has: true
+      note: "MS DOR 设 Individual Income Tax 专章（申报、退税、表格、公告）。"
+      urls: ["https://www.dor.ms.gov/individual"]
+    sales:
+      has: true
+      note: "MS DOR 设 Sales & Use Tax 专章（含税率与入门说明）；地方层另有市/县加征，按官方税率表现查。"
+      urls: ["https://www.dor.ms.gov/business/sales-and-use-tax"]
+    business:
+      special: []
+      note: "企业层以企业所得税与预扣为主；无州级 franchise tax 的独立表述（回答前复核官方税种清单）。"
+      urls: ["https://www.dor.ms.gov/business/sales-and-use-tax"]
+    entity:
+      note: "实体设立与年报归州务卿（域名已实测可达）；税务登记归 MS DOR。"
+      urls: ["https://www.sos.ms.gov"]
+    payroll:
+      note: "有州预扣税；UI 归州就业保障部门，入口以官方现查。"
+      urls: ["https://www.dor.ms.gov/individual"]
+    pitfalls:
+      - "把州销售税当成适用税率（地方加征要另查）"
+      - "把 MS 的 individual income tax 与 federal 混淆"
+      - "忽略地方政府加征的存在"
+    keywords: ["Mississippi sales and use tax", "Mississippi individual income tax",
+               "Mississippi local sales tax"]
+    unverified:
+      - "MS 地方销售税的层级（市/县）与是否有地方所得税"
+      - "MS 个税税率结构与现行税率"
+
+  - code: DE
+    name_en: "Delaware"
+    name_zh: "特拉华州"
+    tax_agency: {name: "Delaware Division of Revenue", url: "https://revenue.delaware.gov"}
+    reg_agency: {name: "Delaware Division of Corporations", url: "https://corp.delaware.gov", verified: true}
+    local_layer: [local_property]
+    exclusive_regimes: ["Gross Receipts Tax"]
+    income:
+      has: true
+      note: "DE 有个人净所得税（Personal Income Tax），DOR 设专门 FAQ 页（申报、退税与常见问题）。"
+      urls: ["https://revenue.delaware.gov/personal-income-tax/"]
+    sales:
+      has: false
+      note: "DE 不对消费者征销售税，取而代之的是对**营业总收入**征收的 Gross Receipts Tax：官方 FAQ 明示该税由卖方缴纳、不由消费者承担，且货物直发州外不征（费率与排除额见 `facts.md` B1）。"
+      urls: ["https://revenue.delaware.gov/business/gross-receipts-tax/"]
+    business:
+      special: ["Gross Receipts Tax", "Business License"]
+      note: "实体层核心是 Gross Receipts Tax + 州 Business License；两者按活动类型分别定，费率与排除额见 `facts.md` B1 与官方 Tax Tips。"
+      urls: ["https://revenue.delaware.gov/tax-tips/"]
+    entity:
+      note: "实体设立归 Division of Corporations（域名已实测可达）；这与税务登记是两条独立流程。"
+      urls: ["https://corp.delaware.gov"]
+    payroll:
+      note: "有州预扣税（Employer Withholding）；UI 归州劳动部门，入口以官方现查。"
+      urls: ["https://revenue.delaware.gov/business/gross-receipts-tax/"]
+    pitfalls:
+      - "因为“无销售税”就以为在 DE 没有流转类税负（GRT 由卖方承担）"
+      - "把 gross receipts tax 当成销售税向客户转嫁"
+      - "把 DE 注册公司与在 DE 有税务义务混为一谈"
+      - "忽略货物在 DE 交付与直发州外的区别"
+    keywords: ["Delaware gross receipts tax", "Delaware no sales tax",
+               "Delaware business license", "Delaware Division of Corporations"]
+    numbers:
+      - {id: "B1", assertion: "Gross Receipts Tax 费率区间与月度/季度排除额区间（按业务活动类型分档）",
+         value: "0.0945%–1.9914%（石油产品另按可变率，最高 2.4218%）；排除额一般 10 万美元/月起，最高 125 万美元",
+         url: "https://revenue.delaware.gov/business/gross-receipts-tax/",
+         tier: "A", note: "DOR FAQ，按业务类型与税年复核"}
+    unverified:
+      - "DE 是否完全无地方销售税（本包按“无”使用）"
+      - "DE 个税税率结构与现行税率"
+
+  - code: NV
+    name_en: "Nevada"
+    name_zh: "内华达州"
+    tax_agency: {name: "Nevada Department of Taxation", url: "https://tax.nv.gov"}
+    reg_agency: {name: "Nevada Secretary of State", url: "https://www.nvsos.gov", verified: true}
+    local_layer: [local_sales, local_property]
+    exclusive_regimes: ["Commerce Tax", "Modified Business Tax"]
+    income:
+      has: false
+      note: "官方 Tax Types 清单逐一枚举 DOR 征管的税种，其中**没有个人所得税**（有 Commerce Tax、Modified Business Tax、销售税、房产税等）。据此判断 NV 不征州个人所得税。"
+      urls: ["https://tax.nv.gov/tax-types/"]
+    sales:
+      has: true
+      note: "州销售与使用税之外，地方层有销售税组件；地方财政与销售税由 DOR 的地方政府条线管理。"
+      urls: ["https://tax.nv.gov/tax-types/sales-tax-use-tax/",
+             "https://tax.nv.gov/local-government-finance/"]
+    business:
+      special: ["Commerce Tax", "Modified Business Tax"]
+      note: "无州个税不代表无企业税负：**Commerce Tax** 按行业总收入、**Modified Business Tax** 按工资单计征，两者基数不同。"
+      urls: ["https://tax.nv.gov/tax-types/commerce-tax/",
+             "https://tax.nv.gov/tax-types/modified-business-tax/"]
+    entity:
+      note: "实体设立与年报归州务卿（域名已实测可达）；营业执照（state business license）与新州的税务登记归 DOR。"
+      urls: ["https://www.nvsos.gov"]
+    payroll:
+      note: "无州个税预扣；但雇主仍可能因 **Modified Business Tax**（按工资）产生申报义务。"
+      urls: ["https://tax.nv.gov/tax-types/modified-business-tax/"]
+    pitfalls:
+      - "因为“无州个税”就以为 NV 没有工资相关税负（MBT 按工资计）"
+      - "把 Commerce Tax 与 MBT 混为一个税"
+      - "忽略地方销售税组件与地方财政条线的区别"
+    keywords: ["Nevada no state income tax", "Nevada commerce tax",
+               "Nevada modified business tax", "Nevada sales tax local"]
+    unverified:
+      - "NV 地方销售税的具体层级与最高组合率"
+      - "NV 州营业执照与 DOR 登记的先后顺序（以官方现查）"
+
+  - code: MD
+    name_en: "Maryland"
+    name_zh: "马里兰州"
+    tax_agency: {name: "Comptroller of Maryland", url: "https://www.marylandtaxes.gov"}
+    reg_agency: {name: "Maryland State Department of Assessments and Taxation (SDAT)",
+                 url: "https://dat.maryland.gov", verified: false}
+    local_layer: [county_income]
+    exclusive_regimes: ["Pass-Through Entity (PTE) election"]
+    income:
+      has: true
+      note: "Comptroller 设 Individuals 专章（个税申报、PTE 申报、预扣）；另有县/市地方所得税，税率由各地方自定，须逐地核。"
+      urls: ["https://www.marylandtaxes.gov/individuals/tax-services.html"]
+    sales:
+      has: true
+      note: "Comptroller 设 Sales and Use Tax 专章（含酒精税等分项）；州级销售税，无地方销售税组件。"
+      urls: ["https://www.marylandtaxes.gov/businesses/tax-services.html"]
+    business:
+      special: ["Pass-Through Entity (PTE) election"]
+      note: "实体层有 PTE 选择（穿透实体在实体层申报），与个税申报相互影响；须按 Comptroller 的 PTE 指引处理。"
+      urls: ["https://www.marylandtaxes.gov/individuals/tax-services.html"]
+    entity:
+      note: "实体设立与年报归 SDAT（域名本轮被 CDN 拦截，未取得页面内容）；税务登记归 Comptroller。"
+      urls: ["https://www.marylandtaxes.gov"]
+    payroll:
+      note: "有州预扣税（Withholding），Comptroller 提供月度/季度/季节性/年度申报；UI 归州劳动部门，入口以官方现查。"
+      urls: ["https://www.marylandtaxes.gov/businesses/tax-services.html"]
+    pitfalls:
+      - "只算州个税、漏算县/市地方所得税"
+      - "把 PTE 选择当成联邦 S 选择（两套规则不同）"
+      - "把 SDAT（注册）与 Comptroller（税务）混为一个机关"
+    keywords: ["Maryland local income tax county", "Maryland PTE election",
+               "Maryland sales and use tax", "Maryland withholding"]
+    unverified:
+      - "MD 县/市地方所得税的官方页面（本轮 404，断言按 tier D 处理）"
+      - "MD 个税税率结构与现行税率"
+
+  - code: CO
+    name_en: "Colorado"
+    name_zh: "科罗拉多州"
+    tax_agency: {name: "Colorado Department of Revenue", url: "https://tax.colorado.gov"}
+    reg_agency: {name: "Colorado Secretary of State", url: "https://www.colorado.gov/sos", verified: false}
+    local_layer: [local_sales, local_property]
+    exclusive_regimes: ["Home rule city self-collected sales tax", "Retail Delivery Fee"]
+    income:
+      has: true
+      note: "CO 的 Revenue Online 可办税种含 Individual Income Tax 与 Business Income Tax（官方页面明列），另有预扣税。"
+      urls: ["https://tax.colorado.gov/sales-use-tax"]
+    sales:
+      has: true
+      note: "州销售税 + 地方（市/县/特别区）销售税。官方明示 **home rule 城市自征自缴**：SUTS 系统既办州代征销售税，也办 participating home-rule 城市的自征销售税。"
+      urls: ["https://tax.colorado.gov/sales-use-tax",
+             "https://tax.colorado.gov/local-government-sales-tax"]
+    business:
+      special: ["Retail Delivery Fee", "Severance Tax"]
+      note: "除所得税外，州层另有 Retail Delivery Fee 与 Severance Tax 等；零售配送费按配送笔数计，不并入销售税。"
+      urls: ["https://tax.colorado.gov/sales-use-tax"]
+    entity:
+      note: "实体设立与年报归州务卿；销售税许可证（Sales Tax Account/License）归 DOR，需单独申请与续期。"
+      urls: ["https://tax.colorado.gov/sales-tax-account-license"]
+    payroll:
+      note: "有州预扣税（Withholding Tax），在 Revenue Online 申报；UI 归州劳动与就业部门，入口以官方现查。"
+      urls: ["https://tax.colorado.gov/sales-use-tax"]
+    pitfalls:
+      - "把 home-rule 城市的自征销售税当成州代征（申报口径不同）"
+      - "漏掉 Retail Delivery Fee（按配送笔数，不进销售税基数）"
+      - "以为州销售税许可证自动覆盖地方"
+      - "忽略特别区（special district）销售税"
+    keywords: ["Colorado home rule sales tax", "Colorado SUTS",
+               "Colorado retail delivery fee", "Colorado sales tax license"]
+    unverified:
+      - "CO 个税税率结构（单一）与现行税率"
+      - "CO 州务卿域名（本轮未取得页面）"

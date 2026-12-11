@@ -1,0 +1,39 @@
+---
+last_verified: "2026-12-11"
+review_by: "2027-06-11"
+watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符"
+---
+# 马里兰州（MD）主题目录
+
+本文件是**马里兰州的分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。表格内“文件”列路径（如 `md/xxx.md`）相对 `references/` 目录。
+
+> 三档状态判据与机检命令以全局索引为准。判据 v3：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。
+
+| 主题 | 机关 | 文件 | 级别 |
+|---|---|---|---|
+| 州情总览与三层框架 | — | md/overview.md | 导航级 |
+| 个人所得税（有） | Comptroller of Maryland | md/income-tax.md | 专题级 |
+| 销售与使用税（含地方组件） | Comptroller of Maryland | md/sales-use-tax.md | 专题级 |
+| 企业层税与实体注册 | 税务 / 注册机关 | md/business-entity.md | 专题级 |
+| 地方税层 | 地方 | md/local-overview.md | 专题级 |
+| 雇主预扣与劳动税 | Comptroller of Maryland | md/employer-payroll.md | 专题级 |
+| 断言清单与来源白名单 | — | md/facts.md, md/sources.md | 导航级 |
+
+## 包内文件（精简包 10 个）
+
+| 文件 | 作用 |
+|---|---|
+| md/profile.md | 州情配置（coverage / local_layer / exclusive_regimes） |
+| md/overview.md | 三层框架与州情要点 |
+| md/income-tax.md | 个税 |
+| md/sales-use-tax.md | 销售与使用税 |
+| md/business-entity.md | 企业层税与注册 |
+| md/local-overview.md | 地方层 |
+| md/employer-payroll.md | 预扣与劳动税 |
+| md/facts.md | 断言清单（唯一允许数值） |
+| md/sources.md | 官方白名单与命中记录 |
+| md/catalog.md | 本文件 |
+
+## 未覆盖（按 Step 1 澄清后指官方）
+
+- credits/incentives 专章、税务稽查与申诉、特殊税种（烟酒/燃油/保险等）、不动产转让税：本包不设专章，遇到时只给官方入口，不给实质结论。

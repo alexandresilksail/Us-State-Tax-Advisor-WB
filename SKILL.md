@@ -31,7 +31,8 @@ agent_created: true
 1. **纯联邦问题** → 可用联邦白名单来源回答（见 `references/federal/agencies.md`），标注「联邦层 / federal layer — not a state rule」。若实质是州际交互，转州分支。
 2. **混合/多辖区** → 逐辖区拆开：`full` 部分走完整流程；`none` 部分只做澄清与指路后停止；比较只在 `full`/`basic` 之间做，且须两侧各有官方来源。
 3. **未给辖区** → 先问，不得默认任何州（纯联邦问题除外）。
-4. **州与地方必须分层**：州层结论不得替代地方层。地方层是否存在、有哪些税种类型，读注册表 `local_layer`（多值特征：`city_income` / `county_income` / `municipal_income_multi` / `local_sales` / `local_gross_receipts` / `local_transfer` / `occupational_license` / `local_property`）。
+4. **包型不同，深度不同**：`full` 为标准包（17 个主题文件），`basic` 为精简包（10 个文件，无 credits/audit/special-taxes 等专章）；读 `pack_path` 下的文件，缺章节就按 Step 1 澄清并指官方，不得用别州规则填补（两档结构见 `references/shared/state-pack-template.md`）。
+5. **州与地方必须分层**：州层结论不得替代地方层。地方层是否存在、有哪些税种类型，读注册表 `local_layer`（多值特征：`city_income` / `county_income` / `municipal_income_multi` / `local_sales` / `local_gross_receipts` / `local_transfer` / `occupational_license` / `local_property`）。
 
 ## 2. 来源与隔离（正向溯源，不用词表黑名单）
 
@@ -130,11 +131,11 @@ agent_created: true
 | `evals/scripts/gen_cross_cases.py` | 生成跨州评测用例到 `evals/generated/` |
 | `evals/scripts/scaffold_state.py` | 生成新州包骨架（**只建骨架，不写规则内容**） |
 
-评测集：`evals/states/<st>-test-cases.md`（9 州）、`evals/generated/`（跨州生成用例，脚本产出）、`evals/regression-cases.md`（历史错误的回归检验）、`evals/humor-cases.md`（幽默位置与严肃归零）、`evals/BLIND_REVIEW.md`（人工盲审流程，静态 PASS 不能替代语义 PASS）。
+评测集：`evals/states/<st>-test-cases.md`（19 州：9 标准包 + 10 精简包）、`evals/generated/`（跨州生成用例，脚本产出）、`evals/regression-cases.md`（历史错误的回归检验）、`evals/humor-cases.md`（幽默位置与严肃归零）、`evals/BLIND_REVIEW.md`（人工盲审流程，静态 PASS 不能替代语义 PASS）。
 
 ## 8. 维护约定
 
 - 改任何一个州的规则 → 同时更新该州 `facts.md`（断言+来源+tier+日期）与 `last_verified`；跨州事实改 `interstate/`。
-- 新增辖区顺序：注册表登记 → `scaffold_state.py` 建骨架 → 写内容 → 建 `facts.md` → 跑三个脚本 → 定 `coverage` 档。
+- 新增辖区顺序：注册表登记 → 建骨架（标准包用 `scaffold_state.py`，精简包用 `gen_batch_pack.py` 从 `evals/scripts/data/batch2.yaml` 生成）→ 写内容 → 建 `facts.md` → 跑三个脚本 → 定 `coverage` 档。
 - 不为了过脚本而堆链接或堆关键词；机检不过时先怀疑内容，再怀疑阈值。
 - `inventory-log.md` 是历史证据，只追加、不改写。

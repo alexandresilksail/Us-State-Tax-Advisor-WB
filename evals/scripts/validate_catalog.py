@@ -53,7 +53,7 @@ from urllib.parse import urlparse
 
 ROW = re.compile(r"^\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*(.*?)\s*\|\s*(专题级|导航级|未覆盖)\s*\|")
 FILE_REF = re.compile(r"\b([a-z]{2,3})/([\w-]+\.md)")
-URL_RE = re.compile(r"https?://[^\s)<>\]|]+")
+URL_RE = re.compile(r"https?://[^\s)<>\]|`\"\u4e00-\u9fff\uff00-\uffef\u3000-\u303f]+")
 
 MIN_DEEP_LINKS = 1                       # 判据 (d)
 REQUIRE_EXCLUSIVE = True                 # 判据 (f) 默认强制
