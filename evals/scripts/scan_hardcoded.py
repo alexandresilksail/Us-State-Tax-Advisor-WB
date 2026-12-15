@@ -25,7 +25,8 @@ import os
 import re
 import sys
 
-EXEMPT_FILENAMES = {"facts.md", "inventory-log.md"}
+EXEMPT_FILENAMES = {"facts.md", "inventory-log.md",
+                    "pack-data.yaml"}  # 阶段 B：每州 pack-data.yaml 是 facts B 类数值的唯一数据源，允许存数值
 EXEMPT_DIRS = {"archive", "evals", ".git", "__pycache__"}
 
 # --- 1) 税率 / 百分比 -------------------------------------------------------

@@ -1,0 +1,58 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: MD
+  name_en: Maryland
+  name_zh: 马里兰州
+  tax_agency:
+    name: Comptroller of Maryland
+    url: https://www.marylandtaxes.gov
+  reg_agency:
+    name: Maryland State Department of Assessments and Taxation (SDAT)
+    url: https://dat.maryland.gov
+    verified: false
+  local_layer:
+  - county_income
+  exclusive_regimes:
+  - Pass-Through Entity (PTE) election
+  income:
+    has: true
+    note: Comptroller 设 Individuals 专章（个税申报、PTE 申报、预扣）；另有县/市地方所得税，税率由各地方自定，须逐地核。
+    urls:
+    - https://www.marylandtaxes.gov/individuals/tax-services.html
+  sales:
+    has: true
+    note: Comptroller 设 Sales and Use Tax 专章（含酒精税等分项）；州级销售税，无地方销售税组件。
+    urls:
+    - https://www.marylandtaxes.gov/businesses/tax-services.html
+  business:
+    special:
+    - Pass-Through Entity (PTE) election
+    note: 实体层有 PTE 选择（穿透实体在实体层申报），与个税申报相互影响；须按 Comptroller 的 PTE 指引处理。
+    urls:
+    - https://www.marylandtaxes.gov/individuals/tax-services.html
+  entity:
+    note: 实体设立与年报归 SDAT（域名本轮被 CDN 拦截，未取得页面内容）；税务登记归 Comptroller。
+    urls:
+    - https://www.marylandtaxes.gov
+  payroll:
+    note: 有州预扣税（Withholding），Comptroller 提供月度/季度/季节性/年度申报；UI 归州劳动部门，入口以官方现查。
+    urls:
+    - https://www.marylandtaxes.gov/businesses/tax-services.html
+  pitfalls:
+  - 只算州个税、漏算县/市地方所得税
+  - 把 PTE 选择当成联邦 S 选择（两套规则不同）
+  - 把 SDAT（注册）与 Comptroller（税务）混为一个机关
+  keywords:
+  - Maryland local income tax county
+  - Maryland PTE election
+  - Maryland sales and use tax
+  - Maryland withholding
+  unverified:
+  - MD 县/市地方所得税的官方页面（本轮 404，断言按 tier D 处理）
+  - MD 个税税率结构与现行税率

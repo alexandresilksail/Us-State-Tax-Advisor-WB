@@ -1,0 +1,68 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: NC
+  name_en: North Carolina
+  name_zh: 北卡罗来纳州
+  tax_agency:
+    name: North Carolina Department of Revenue
+    url: https://www.ncdor.gov
+  reg_agency:
+    name: NC Secretary of State
+    url: https://www.sosnc.gov
+    verified: false
+  local_layer:
+  - local_sales
+  exclusive_regimes:
+  - Privilege License Tax
+  income:
+    has: true
+    note: NCDOR 税种导航列有个税（Individual Income Tax）与预扣税；税率结构与数值按 NCDOR 现查，本包不给数值。
+    urls:
+    - https://www.ncdor.gov/taxes-forms/individual-income-tax
+  sales:
+    has: true
+    note: NCDOR 设有 Sales and Use Tax 专章（E-500 申报）；除州税外，县政府可征地方销售与使用税；官方公告显示已有县加征（具体县名、生效日与幅度见 `facts.md` B1）。
+    urls:
+    - https://www.ncdor.gov/taxes-forms/sales-and-use-tax
+    - https://www.ncdor.gov/local-government
+  business:
+    special:
+    - Corporate Income & Franchise Tax
+    - Privilege License Tax
+    note: 企业层同时有企业所得税与**特许经营税（franchise）**，另有 Privilege License Tax；三者不是一回事，不得混称。
+    urls:
+    - https://www.ncdor.gov/taxes-forms/individual-income-tax
+  entity:
+    note: 实体设立与年报归州务卿；税号与预扣账户归 NCDOR，两条线分开办。
+    urls:
+    - https://www.ncdor.gov
+  payroll:
+    note: 有州预扣税（Withholding Tax），按 NCDOR 预扣专章办理；UI 由州就业安全部门管理，入口以官方现查。
+    urls:
+    - https://www.ncdor.gov/taxes-forms/individual-income-tax
+  pitfalls:
+  - 把 franchise tax 当成企业所得税的别名（NC 两者并存）
+  - 以为地方销售税是州代征的统一税率（NC 按县，且各县组合不同）
+  - 把 Privilege License Tax 与地方营业执照混为一谈
+  keywords:
+  - North Carolina individual income tax
+  - NC sales and use tax E-500
+  - NC franchise tax
+  - NC privilege license tax
+  - Mecklenburg local sales tax
+  numbers:
+  - id: B1
+    assertion: Mecklenburg 县地方销售与使用税自 2026-07-01 起加征 1%
+    value: 1%（自 2026-07-01）
+    url: https://www.ncdor.gov/taxes-forms/individual-income-tax
+    tier: A
+    note: NCDOR 首页级公告，按税年复核
+  unverified:
+  - NC 是否有地方所得税（本包按“无”使用，须核 NCDOR）
+  - NC 个税税率结构（单一/分级）与现行税率

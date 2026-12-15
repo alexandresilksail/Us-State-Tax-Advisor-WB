@@ -1,0 +1,55 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: MS
+  name_en: Mississippi
+  name_zh: 密西西比州
+  tax_agency:
+    name: Mississippi Department of Revenue
+    url: https://www.dor.ms.gov
+  reg_agency:
+    name: Mississippi Secretary of State
+    url: https://www.sos.ms.gov
+    verified: true
+  local_layer:
+  - local_sales
+  exclusive_regimes: []
+  income:
+    has: true
+    note: MS DOR 设 Individual Income Tax 专章（申报、退税、表格、公告）。
+    urls:
+    - https://www.dor.ms.gov/individual
+  sales:
+    has: true
+    note: MS DOR 设 Sales & Use Tax 专章（含税率与入门说明）；地方层另有市/县加征，按官方税率表现查。
+    urls:
+    - https://www.dor.ms.gov/business/sales-and-use-tax
+  business:
+    special: []
+    note: 企业层以企业所得税与预扣为主；无州级 franchise tax 的独立表述（回答前复核官方税种清单）。
+    urls:
+    - https://www.dor.ms.gov/business/sales-and-use-tax
+  entity:
+    note: 实体设立与年报归州务卿（域名已实测可达）；税务登记归 MS DOR。
+    urls:
+    - https://www.sos.ms.gov
+  payroll:
+    note: 有州预扣税；UI 归州就业保障部门，入口以官方现查。
+    urls:
+    - https://www.dor.ms.gov/individual
+  pitfalls:
+  - 把州销售税当成适用税率（地方加征要另查）
+  - 把 MS 的 individual income tax 与 federal 混淆
+  - 忽略地方政府加征的存在
+  keywords:
+  - Mississippi sales and use tax
+  - Mississippi individual income tax
+  - Mississippi local sales tax
+  unverified:
+  - MS 地方销售税的层级（市/县）与是否有地方所得税
+  - MS 个税税率结构与现行税率

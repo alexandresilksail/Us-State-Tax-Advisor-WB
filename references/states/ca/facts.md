@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "FTB 税率与 PTE elective tax 规则；CDTFA 地方/区税率与数字产品规则；SOS 年报（Statement of Information）周期；AB 系列新法"
 ---
 
@@ -16,16 +16,16 @@ watch: "FTB 税率与 PTE elective tax 规则；CDTFA 地方/区税率与数字�
 
 | # | 断言 | 来源 | tier | 核验 | 复核 |
 |---|---|---|---|---|---|
-| A1 | 加州设**州个人所得税**（FTB 主管），居民按全球所得、非居民按 CA 来源所得申报 | https://ftb.ca.gov/ | A | 2026-12-11 | 2027-06 |
-| A2 | 加州个人所得税为**分档累进税率**（与 IL/PA 的单一税率不同，回答不得套用 flat 表述） | https://ftb.ca.gov/ | A | 2026-12-11 | 2027-06 |
-| A3 | 加州设 **PTE elective tax（实体层可选择税）**，由 FTB 主管，与个人层抵免衔接 | https://ftb.ca.gov/ | A | 2026-12-11 | 2027-06 |
-| A4 | 加州设**公司税（franchise / income tax）**，并对 LLC 另征**年度 LLC 税（annual LLC tax / fee）**，两者不可混同 | https://ftb.ca.gov/ | A | 2026-12-11 | 2027-06 |
-| A5 | 加州设**销售与使用税**，由 CDTFA 主管；税率为**州率 + 地方/区（district）附加率**，按地址不同 | https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm | A | 2026-12-11 | 2027-06 |
-| A6 | 加州对**数字产品（digital products）** 的销售/使用税适用有专门规则，不等于有形商品 | https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products/ | A | 2026-12-11 | 2027-06 |
-| A7 | 加州**不设州遗产税/继承税**（遗产层仅联邦） | https://ftb.ca.gov/ | B | 2026-12-11 | 2027-06 |
+| A1 | 加州设**州个人所得税**（FTB 主管），居民按全球所得、非居民按 CA 来源所得申报 [首页来源，待核正文] | https://ftb.ca.gov/ | C | 2026-12-11 | 2027-06 |
+| A2 | 加州个人所得税为**分档累进税率**（与 IL/PA 的单一税率不同，回答不得套用 flat 表述） [首页来源，待核正文] | https://ftb.ca.gov/ | C | 2026-12-11 | 2027-06 |
+| A3 | 加州设 **PTE elective tax（实体层可选择税）**，由 FTB 主管，与个人层抵免衔接 [首页来源，待核正文] | https://ftb.ca.gov/ | C | 2026-12-11 | 2027-06 |
+| A4 | 加州设**公司税（franchise / income tax）**，并对 LLC 另征**年度 LLC 税（annual LLC tax / fee）**，两者不可混同 [首页来源，待核正文] | https://ftb.ca.gov/ | C | 2026-12-11 | 2027-06 |
+| A5 | 加州设**销售与使用税**，由 CDTFA 主管；税率为**州率 + 地方/区（district）附加率**，按地址不同 | https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm | C | 2026-12-11 | 2027-06 |
+| A6 | 加州对**数字产品（digital products）** 的销售/使用税适用有专门规则，不等于有形商品 | https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products/ | C | 2026-12-11 | 2027-06 |
+| A7 | 加州**不设州遗产税/继承税**（遗产层仅联邦） [首页来源，待核正文] | https://ftb.ca.gov/ | C | 2026-12-11 | 2027-06 |
 | A8 | 加州 UI / ETT / SDI / PFL 由 EDD 主管，雇主按季度申报并预扣 PIT | https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages | A | 2026-12-11 | 2027-06 |
 | A9 | 加州实体设立、Statement of Information、UCC 由 SOS 主管，**与税务申报是两条独立义务** | https://sos.ca.gov/business-programs/business-entities | A | 2026-12-11 | 2027-06 |
-| A10 | 加州慈善募捐登记由 Attorney General（Registry of Charities and Fundraisers）主管，与 FTB 免税资格是**两套独立程序** | https://oag.ca.gov/charities | A | 2026-12-11 | 2027-06 |
+| A10 | 加州慈善募捐登记由 Attorney General（Registry of Charities and Fundraisers）主管，与 FTB 免税资格是**两套独立程序** | https://oag.ca.gov/charities | C | 2026-12-11 | 2027-06 |
 | A11 | 加州**无州级统一定义的城市所得税**；地方层主要是销售税附加、房产税与营业执照费（按城市查） | https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm | B | 2026-12-11 | 2027-06 |
 
 ## B. 数值型断言
@@ -34,7 +34,7 @@ watch: "FTB 税率与 PTE elective tax 规则；CDTFA 地方/区税率与数字�
 
 | # | 断言 | 来源 | tier | 核验 | 复核 | 备注 |
 |---|---|---|---|---|---|---|
-| B1-1 | 加州销售税为州率 + 地方/区附加率的组合，**总率按地址查表**，本包不固化任何具体百分数 | https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm | A | 2026-12-11 | 2027-06 | 按地址现查 |
+| B1-1 | 加州销售税为州率 + 地方/区附加率的组合，**总率按地址查表**，本包不固化任何具体百分数 | https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm | C | 2026-12-11 | 2027-06 | 按地址现查 |
 
 ### B2 不固化（须现查，禁止凭记忆）
 

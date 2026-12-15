@@ -1,0 +1,24 @@
+---
+last_verified: "2026-12-15"
+review_by: "2027-06-15"
+watch: "实际打开过的官方页面清单及其摘录；失败/未取得正文的页须明示"
+---
+
+# OR Inventory Log — 实际访问与摘录（阶段 C 试点）
+
+> 只记录本轮实际打开/命中的官方页面；只追加不改写历史。访问日期 2026-12-15。
+
+## 成功命中（含摘录，供 validate_claims.py 的 A 级条件 3 核验）
+
+| 页面 | URL | 机关 | 访问日 | 摘录 / 证据 |
+|---|---|---|---|---|
+| Oregon Individual Income Tax | https://www.oregon.gov/dor/programs/individuals/pages/income-tax.aspx | OR 官方 | 2026-12-15 | 官方页说明个税申报与税率按税年公布。 |
+| Sales Tax in Oregon | https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | OR 官方 | 2026-12-15 | 原文：Oregon doesn't have a general sales or use/transaction tax; 仅有 vehicle use tax（州外购新车、上牌前缴纳）。（WebFetch 直连失败，以搜索引擎缓存的官方页正文为准，标待现场复核） |
+| Corporate Activity Tax | https://www.oregon.gov/dor/programs/businesses/pages/corporate-activity-tax.aspx | OR 官方 | 2026-12-15 | 官方页说明 CAT 对毛收入征收、2020 起。 |
+| Withholding | https://www.oregon.gov/dor/programs/businesses/pages/withholding.aspx | OR 官方 | 2026-12-15 | 官方页说明州预扣义务。 |
+
+## 失败 / 未取得正文 / 注意
+
+| URL | 问题 | 处理 |
+|---|---|---|
+| https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | WebFetch 直连失败，正文来自搜索引擎缓存的官方页；须现场复核 | 只作线索；断言降 C/D，须现场复核 |

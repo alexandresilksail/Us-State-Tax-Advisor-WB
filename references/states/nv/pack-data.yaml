@@ -1,0 +1,63 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: NV
+  name_en: Nevada
+  name_zh: 内华达州
+  tax_agency:
+    name: Nevada Department of Taxation
+    url: https://tax.nv.gov
+  reg_agency:
+    name: Nevada Secretary of State
+    url: https://www.nvsos.gov
+    verified: true
+  local_layer:
+  - local_sales
+  - local_property
+  exclusive_regimes:
+  - Commerce Tax
+  - Modified Business Tax
+  income:
+    has: false
+    note: 官方 Tax Types 清单逐一枚举 DOR 征管的税种，其中**没有个人所得税**（有 Commerce Tax、Modified Business Tax、销售税、房产税等）。据此判断 NV 不征州个人所得税。
+    urls:
+    - https://tax.nv.gov/tax-types/
+  sales:
+    has: true
+    note: 州销售与使用税之外，地方层有销售税组件；地方财政与销售税由 DOR 的地方政府条线管理。
+    urls:
+    - https://tax.nv.gov/tax-types/sales-tax-use-tax/
+    - https://tax.nv.gov/local-government-finance/
+  business:
+    special:
+    - Commerce Tax
+    - Modified Business Tax
+    note: 无州个税不代表无企业税负：**Commerce Tax** 按行业总收入、**Modified Business Tax** 按工资单计征，两者基数不同。
+    urls:
+    - https://tax.nv.gov/tax-types/commerce-tax/
+    - https://tax.nv.gov/tax-types/modified-business-tax/
+  entity:
+    note: 实体设立与年报归州务卿（域名已实测可达）；营业执照（state business license）与新州的税务登记归 DOR。
+    urls:
+    - https://www.nvsos.gov
+  payroll:
+    note: 无州个税预扣；但雇主仍可能因 **Modified Business Tax**（按工资）产生申报义务。
+    urls:
+    - https://tax.nv.gov/tax-types/modified-business-tax/
+  pitfalls:
+  - 因为“无州个税”就以为 NV 没有工资相关税负（MBT 按工资计）
+  - 把 Commerce Tax 与 MBT 混为一个税
+  - 忽略地方销售税组件与地方财政条线的区别
+  keywords:
+  - Nevada no state income tax
+  - Nevada commerce tax
+  - Nevada modified business tax
+  - Nevada sales tax local
+  unverified:
+  - NV 地方销售税的具体层级与最高组合率
+  - NV 州营业执照与 DOR 登记的先后顺序（以官方现查）

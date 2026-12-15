@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符"
 ---
 
@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**宾州分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../pa/inventory-log.md`）。表格内“文件”列路径相对 `references/` 目录。
 
-> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。地方层见 `pa/profile.md`（`local_layer: [city_income, occupational_license, local_sales, local_property, local_transfer]`）。宾州**有 flat PIT + inheritance/estate tax + realty transfer tax + CNIT**，地方有 earned income tax（Act 32）与 Philly/Allegheny 地方销售税。
+> 三档状态判据与机检命令以全局索引为准；本分区沿用同一套判据。判据 v4：主题标签只表示"有无专文"——引用文件存在 + frontmatter 完整 + 至少 1 篇主题专文；质量在断言层由 validate_claims.py 评定，覆盖档位由 jurisdictions.yaml 登记。地方层见 `pa/profile.md`（`local_layer: [city_income, occupational_license, local_sales, local_property, local_transfer]`）。宾州**有 flat PIT + inheritance/estate tax + realty transfer tax + CNIT**，地方有 earned income tax（Act 32）与 Philly/Allegheny 地方销售税。
 
 ---
 

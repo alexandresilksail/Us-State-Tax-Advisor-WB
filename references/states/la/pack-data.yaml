@@ -1,0 +1,63 @@
+meta:
+  schema_version: 1
+  pack_type: pilot_basic
+  verified_date: '2026-12-15'
+  review_by: '2027-06-15'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 试点辖区；来源均为 2026-12-15 实际打开的官方页。
+state:
+  code: LA
+  name_en: Louisiana
+  name_zh: 路易斯安那州
+  tax_agency:
+    name: Louisiana Department of Revenue
+    url: https://revenue.louisiana.gov
+  reg_agency:
+    name: Louisiana Secretary of State
+    url: https://www.sos.la.gov
+    verified: false
+  local_layer:
+  - local_sales
+  - local_property
+  exclusive_regimes:
+  - parish-level local sales tax
+  income:
+    has: true
+    note: LA 有个税（含州与部分 parish 的地方层结构须按纳税人所在地核）；本包核心差异在教区（parish）层级的销售税叠加。
+    urls:
+    - https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax
+  sales:
+    has: true
+    note: LA 州销售税率（数值见 facts.md B 类）；**政治分区（含 parish）在州税之外另征销售税并叠加**——官方明示地方税是附加的，具体组合按地址与 LATA 查询。
+    urls:
+    - https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana
+  business:
+    special: []
+    note: LA 企业层有公司所得税与 franchise tax；销售税由州与 parish 分层征收，须分别申报。
+    urls:
+    - https://revenue.louisiana.gov/businesses
+  entity:
+    note: 实体注册归 Secretary of State；税务归 Department of Revenue，两条线分开。
+    urls:
+    - https://www.sos.la.gov
+  payroll:
+    note: 有州预扣；UI 归 Louisiana Workforce Commission。
+    urls:
+    - https://revenue.louisiana.gov/tax-education-and-faqs/faqs/withholding
+  pitfalls:
+  - 把 parish 当成普通 county 而忽略其销售税自征与叠加
+  - 用州税率直接回答客户适用税率（地方 parish 组件必须叠加）
+  - 忽略州与地方销售税在免税与暂停上的差异
+  keywords:
+  - Louisiana parish sales tax
+  - Louisiana state sales tax rate
+  - Louisiana LATA local rate
+  numbers:
+  - id: B1-1
+    assertion: LA 州销售税率
+    value: 5.00%
+    url: https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana
+    tier: A
+  unverified:
+  - 各 parish 的地方销售税率与组合（按 LATA 现查）
+  - LA franchise tax 的税基与废止状态（本包不作结论，待官方清单）

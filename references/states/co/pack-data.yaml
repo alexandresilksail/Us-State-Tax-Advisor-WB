@@ -1,0 +1,63 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: CO
+  name_en: Colorado
+  name_zh: 科罗拉多州
+  tax_agency:
+    name: Colorado Department of Revenue
+    url: https://tax.colorado.gov
+  reg_agency:
+    name: Colorado Secretary of State
+    url: https://www.colorado.gov/sos
+    verified: false
+  local_layer:
+  - local_sales
+  - local_property
+  exclusive_regimes:
+  - Home rule city self-collected sales tax
+  - Retail Delivery Fee
+  income:
+    has: true
+    note: CO 的 Revenue Online 可办税种含 Individual Income Tax 与 Business Income Tax（官方页面明列），另有预扣税。
+    urls:
+    - https://tax.colorado.gov/sales-use-tax
+  sales:
+    has: true
+    note: 州销售税 + 地方（市/县/特别区）销售税。官方明示 **home rule 城市自征自缴**：SUTS 系统既办州代征销售税，也办 participating home-rule 城市的自征销售税。
+    urls:
+    - https://tax.colorado.gov/sales-use-tax
+    - https://tax.colorado.gov/local-government-sales-tax
+  business:
+    special:
+    - Retail Delivery Fee
+    - Severance Tax
+    note: 除所得税外，州层另有 Retail Delivery Fee 与 Severance Tax 等；零售配送费按配送笔数计，不并入销售税。
+    urls:
+    - https://tax.colorado.gov/sales-use-tax
+  entity:
+    note: 实体设立与年报归州务卿；销售税许可证（Sales Tax Account/License）归 DOR，需单独申请与续期。
+    urls:
+    - https://tax.colorado.gov/sales-tax-account-license
+  payroll:
+    note: 有州预扣税（Withholding Tax），在 Revenue Online 申报；UI 归州劳动与就业部门，入口以官方现查。
+    urls:
+    - https://tax.colorado.gov/sales-use-tax
+  pitfalls:
+  - 把 home-rule 城市的自征销售税当成州代征（申报口径不同）
+  - 漏掉 Retail Delivery Fee（按配送笔数，不进销售税基数）
+  - 以为州销售税许可证自动覆盖地方
+  - 忽略特别区（special district）销售税
+  keywords:
+  - Colorado home rule sales tax
+  - Colorado SUTS
+  - Colorado retail delivery fee
+  - Colorado sales tax license
+  unverified:
+  - CO 个税税率结构（单一）与现行税率
+  - CO 州务卿域名（本轮未取得页面）

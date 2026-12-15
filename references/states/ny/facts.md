@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-09
-review_by: 2027-06-09
+review_by: "2027-09-15"
 watch: "LLCTA 期限口径冲突（DOS 指南 PDF 与 FAQ、法规）与 FinCEN BOI 最终规则变动；DTF 申报表版本与地方税（NYC/Yonkers/MCTMT）规则"
 ---
 
@@ -27,8 +27,8 @@ watch: "LLCTA 期限口径冲突（DOS 指南 PDF 与 FAQ、法规）与 FinCEN 
 | A8 | LLCTA 与联邦 FinCEN BOI 是**两套独立制度**，申报对象、机关、豁免不同，不可合并表述 | https://dos.ny.gov/beneficial-owner-disclosure · https://www.fincen.gov/boi | A | 2026-12-09 | 2027-06 |
 | A9 | 联邦 BOI 最终规则下 **U.S. companies 豁免 BOI 申报**；报告公司无须申报 U.S. person 的受益人/申请人信息 | https://www.fincen.gov/boi | A | 2026-12-09 | 2027-06 |
 | A10 | NY 双年报（biennial statement）由 DOS 主管，与税务申报是两条独立义务 | https://dos.ny.gov/biennial-statements-business-corporations-and-limited-liability-companies | A | 2026-12-09 | 2027-06 |
-| A11 | NY 设州销售与使用税，并有地方（county/city）附加税率，由 DTF 统一公布与征管 | https://www.tax.ny.gov/bus/st/stidx.htm | A | 2026-12-09 | 2027-06 |
-| A12 | 纽约州宪法要求对所得按统一税率征税的判例传统，使州级"分级所得税"长期不可行（回答涉及累进提案时须说明该约束） | https://www.tax.ny.gov/ | B | 2026-12-09 | 2027-06 |
+| A11 | NY 设州销售与使用税，并有地方（county/city）附加税率，由 DTF 统一公布与征管 | https://www.tax.ny.gov/bus/st/stidx.htm | C | 2026-12-09 | 2027-06 |
+| A12 | 纽约州宪法要求对所得按统一税率征税的判例传统，使州级"分级所得税"长期不可行（回答涉及累进提案时须说明该约束） [首页来源，待核正文] | https://www.tax.ny.gov/ | C | 2026-12-09 | 2027-06 |
 
 ## B. 数值型断言
 

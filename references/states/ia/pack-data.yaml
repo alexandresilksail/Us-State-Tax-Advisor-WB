@@ -1,0 +1,57 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: IA
+  name_en: Iowa
+  name_zh: 艾奥瓦州
+  tax_agency:
+    name: Iowa Department of Revenue
+    url: https://tax.iowa.gov
+  reg_agency:
+    name: Iowa Secretary of State
+    url: https://sos.iowa.gov
+    verified: false
+  local_layer:
+  - local_sales
+  exclusive_regimes:
+  - Local Option Sales Tax
+  income:
+    has: true
+    note: IDR 设 Individual Income Tax 指引专章；税率结构与数值按官方现查。
+    urls:
+    - https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax
+  sales:
+    has: true
+    note: 州销售税之外，市/县可经本地公投开征 **Local Option Sales Tax**（地方选择销售税），属地方层、非州统一税率。
+    urls:
+    - https://tax.iowa.gov/resources/local-government
+  business:
+    special: []
+    note: 企业层以企业所得税为主；无州级 franchise tax 的独立表述（回答前复核官方税种清单）。
+    urls:
+    - https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax
+  entity:
+    note: 实体设立与年报归州务卿；税务登记归 IDR（GovConnectIowa 门户）。
+    urls:
+    - https://tax.iowa.gov
+  payroll:
+    note: 有州预扣税，IDR 每年发布预扣计算公式与税表（官方新闻可见）；UI 归州劳动力发展部门，入口以官方现查。
+    urls:
+    - https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax
+  pitfalls:
+  - 把 Local Option Sales Tax 当成全州统一附加税
+  - 忽略 local option 需地方公投、按市/县不同
+  - 把 Iowa 的房产税当成州税（实为地方征收、州仅定评估框架）
+  keywords:
+  - Iowa local option sales tax
+  - Iowa individual income tax
+  - Iowa withholding formulas
+  - Iowa property tax
+  unverified:
+  - IA 是否有地方所得税（本包按“无”使用）
+  - IA 个税税率结构与现行税率

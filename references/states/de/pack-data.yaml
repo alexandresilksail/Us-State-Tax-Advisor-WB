@@ -1,0 +1,67 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: DE
+  name_en: Delaware
+  name_zh: 特拉华州
+  tax_agency:
+    name: Delaware Division of Revenue
+    url: https://revenue.delaware.gov
+  reg_agency:
+    name: Delaware Division of Corporations
+    url: https://corp.delaware.gov
+    verified: true
+  local_layer:
+  - local_property
+  exclusive_regimes:
+  - Gross Receipts Tax
+  income:
+    has: true
+    note: DE 有个人净所得税（Personal Income Tax），DOR 设专门 FAQ 页（申报、退税与常见问题）。
+    urls:
+    - https://revenue.delaware.gov/personal-income-tax/
+  sales:
+    has: false
+    note: DE 不对消费者征销售税，取而代之的是对**营业总收入**征收的 Gross Receipts Tax：官方 FAQ 明示该税由卖方缴纳、不由消费者承担，且货物直发州外不征（费率与排除额见 `facts.md` B1）。
+    urls:
+    - https://revenue.delaware.gov/business/gross-receipts-tax/
+  business:
+    special:
+    - Gross Receipts Tax
+    - Business License
+    note: 实体层核心是 Gross Receipts Tax + 州 Business License；两者按活动类型分别定，费率与排除额见 `facts.md` B1 与官方 Tax Tips。
+    urls:
+    - https://revenue.delaware.gov/tax-tips/
+  entity:
+    note: 实体设立归 Division of Corporations（域名已实测可达）；这与税务登记是两条独立流程。
+    urls:
+    - https://corp.delaware.gov
+  payroll:
+    note: 有州预扣税（Employer Withholding）；UI 归州劳动部门，入口以官方现查。
+    urls:
+    - https://revenue.delaware.gov/business/gross-receipts-tax/
+  pitfalls:
+  - 因为“无销售税”就以为在 DE 没有流转类税负（GRT 由卖方承担）
+  - 把 gross receipts tax 当成销售税向客户转嫁
+  - 把 DE 注册公司与在 DE 有税务义务混为一谈
+  - 忽略货物在 DE 交付与直发州外的区别
+  keywords:
+  - Delaware gross receipts tax
+  - Delaware no sales tax
+  - Delaware business license
+  - Delaware Division of Corporations
+  numbers:
+  - id: B1
+    assertion: Gross Receipts Tax 费率区间与月度/季度排除额区间（按业务活动类型分档）
+    value: 0.0945%–1.9914%（石油产品另按可变率，最高 2.4218%）；排除额一般 10 万美元/月起，最高 125 万美元
+    url: https://revenue.delaware.gov/business/gross-receipts-tax/
+    tier: A
+    note: DOR FAQ，按业务类型与税年复核
+  unverified:
+  - DE 是否完全无地方销售税（本包按“无”使用）
+  - DE 个税税率结构与现行税率

@@ -1,0 +1,71 @@
+meta:
+  schema_version: 1
+  pack_type: pilot_basic
+  verified_date: '2026-12-15'
+  review_by: '2027-06-15'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 试点辖区；来源均为 2026-12-15 实际打开的官方页。
+state:
+  code: OH
+  name_en: Ohio
+  name_zh: 俄亥俄州
+  tax_agency:
+    name: Ohio Department of Taxation
+    url: https://tax.ohio.gov
+  reg_agency:
+    name: Ohio Secretary of State
+    url: https://ohio.gov/business
+    verified: false
+  local_layer:
+  - municipal_income_multi
+  - local_sales
+  - local_property
+  exclusive_regimes:
+  - Commercial Activity Tax (CAT)
+  - municipal income tax
+  income:
+    has: true
+    note: OH 征州个人所得税，并按 Municipal Income Tax 由 600+ 市/村另征市级所得税（ORC 718）；市级税基与申报与州层分开。
+    urls:
+    - https://tax.ohio.gov/individual/income-and-withholding/ohio-individual-income-tax
+  sales:
+    has: true
+    note: OH 有州销售与使用税，市/县可另征地方销售税（组合按地址查）；CAT 是对营业总收入征收的另一税种，不是销售税。
+    urls:
+    - https://tax.ohio.gov/business/sales-and-use-tax
+  business:
+    special:
+    - Commercial Activity Tax (CAT)
+    note: OH 企业层核心是 CAT（对 Ohio Taxable Gross Receipts 征收，门槛与税率见 facts.md B 类（按税年现查）），并叠加公司所得税（CTHT）与市级所得税。CAT 不是销售税、不可向客户单独转嫁。
+    urls:
+    - https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities
+  entity:
+    note: 实体设立与年报归 Secretary of State；税务登记与 CAT/CTHT 归 Department of Taxation，两条线分开。
+    urls:
+    - https://ohio.gov/business
+  payroll:
+    note: 有州预扣与市级所得税预扣；UI 归 Ohio Department of Job and Family Services 的 Office of Unemployment Insurance Operations。
+    urls:
+    - https://tax.ohio.gov/individual/income-and-withholding/withholding
+  pitfalls:
+  - 把 CAT 当成销售税或公司所得税的别名（三者并存、税基不同）
+  - 忽略市级所得税（600+ 市/村征收，费率与规则按市）
+  - 把 CAT 门槛当固定值（门槛逐年调整，见 facts.md B 类）
+  keywords:
+  - Ohio Commercial Activity Tax CAT
+  - Ohio municipal income tax ORC 718
+  - Ohio individual income tax
+  numbers:
+  - id: B1-1
+    assertion: CAT 税率按 Ohio Taxable Gross Receipts 计
+    value: 0.26% (.0026)
+    url: https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities
+    tier: A
+  - id: B1-2
+    assertion: CAT 起征门槛（Ohio TGR）
+    value: 2024 起 300 万美元；2025 及以后 600 万美元
+    url: https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities
+    tier: A
+  unverified:
+  - 市级所得税的具体市镇清单与费率（按 thefinder.tax.ohio.gov 现查）
+  - CAT 的 2025 HB 96 立法细节（免税额/最低税变化，本包只登记门槛与税率）

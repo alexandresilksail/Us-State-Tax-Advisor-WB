@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-09
-review_by: 2027-06-09
+review_by: "2027-09-15"
 watch: "慈善登记/年报、非法人实体备案等非税合规义务的存废与期限；慈善登记（AG Charities Bureau）登记类型与年报表格版本"
 ---
 

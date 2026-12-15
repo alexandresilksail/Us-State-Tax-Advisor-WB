@@ -1,6 +1,6 @@
 ---
 last_verified: "2026-12-11"
-review_by: "2027-06-11"
+review_by: "2027-09-15"
 watch: "州情配置（coverage / local_layer / exclusive_regimes）是否仍与官方一致"
 ---
 # 马里兰州（MD）州情配置

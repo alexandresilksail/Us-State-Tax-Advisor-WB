@@ -24,6 +24,11 @@ import shutil
 import sys
 import tempfile
 
+try:
+    import yaml
+except ImportError:
+    yaml = None
+
 TOPICS = [
     ("overview", "税制与机关总览"),
     ("income-tax", "个人所得税（含居民认定）"),
@@ -216,7 +221,7 @@ state: {code}
 state_name: {name_en}
 coverage: none
 pack_path: states/{low}
-local_layer: []          # <待填：按注册表填多值特征>
+local_layer: {ll_repr}   # 三态：unknown / none / 列表（来自注册表，未核实不要写 []）
 exclusive_regimes: []    # <待填：仅官方确认的专属制度名>
 file_variants:
   local_layer: local-overview.md
@@ -267,15 +272,52 @@ def write(path, text, force):
         f.write(text)
 
 
-def scaffold(code, name_en, name_zh, out, force, today):
+SPECIAL_TMPL = """---
+last_verified: {today}
+review_by: {review_by}
+watch: "<待填：本专项税在哪些立法/税年变动后需重核>"
+---
+
+# {code} Special Tax — <待填：专项税名，如 special-motor-fuel.md>
+
+> **扩展槽文件**：本辖区特有的专项税（烟酒 / 燃油 / 保险 / 博彩 / 码头等）一个税一个文件，
+> 文件名用 `special-<name>.md`。默认不建具体税种，等核实官方来源后再重命名并填内容。
+> 不得把别州的专项税搬来填数；数值只进 `facts.md`。
+
+## 概述
+`<待填：该专项税的纳税人 / 税基 / 征收机关>`
+
+## 负责机关
+`<待填：官方英文机关名 + 官方域名 + 访问日期>`
+
+## 关键概念（回答时逐项核实）
+- `<待填>`
+
+## 官方入口（经实际打开验证的深链，≥2）
+| 页面 | URL | 访问日 |
+|---|---|---|
+| `<待填>` | `<待填>` | `<待填>` |
+
+## 已知易错点
+1. `<待填>`
+
+## 建议交叉核对的第二来源
+- `<待填>`
+"""
+
+
+def scaffold(code, name_en, name_zh, out, force, today, local_layer=None):
     code = code.upper()
     low = code.lower()
     review_by = f"{int(today[:4]) + 1}{today[4:]}"
     root = os.path.join(out, low)
+    local_layer = local_layer or []
 
+    ll_repr = repr(local_layer) if isinstance(local_layer, str) else (
+              "[" + ", ".join(str(x) for x in local_layer) + "]" if local_layer else "unknown")
     write(os.path.join(root, "profile.md"),
           PROFILE_TMPL.format(code=code, name_en=name_en, name_zh=name_zh, zh=name_zh,
-                              low=low, today=today, review_by=review_by), force)
+                              low=low, today=today, review_by=review_by, ll_repr=ll_repr), force)
     write(os.path.join(root, "facts.md"),
           FACTS_TMPL.format(code=code, today=today, review_by=review_by), force)
     write(os.path.join(root, "catalog.md"),
@@ -290,7 +332,10 @@ def scaffold(code, name_en, name_zh, out, force, today):
         write(os.path.join(root, f"{slug}.md"),
               FM_TMPL.format(today=today, review_by=review_by)
               + BODY_TMPL.format(code=code, title=slug, zh=zh), force)
-    n = len(TOPICS) + 6
+    # special-<name>.md 扩展槽：一个占位文件，说明命名与填法（核实后按需复制成多个专项税文件）
+    write(os.path.join(root, "special-template.md"),
+          SPECIAL_TMPL.format(code=code, today=today, review_by=review_by), force)
+    n = len(TOPICS) + 7
     print(f"已生成骨架 {n} 个文件 → {root}")
     print("提醒：骨架不含任何规则内容；下一步 → 人工登记 jurisdictions.yaml（coverage: none）→ 填内容 → 建 facts 断言 → 跑三个脚本 → 定档")
     return 0
@@ -331,6 +376,8 @@ def main():
     ap.add_argument("--code")
     ap.add_argument("--name-en")
     ap.add_argument("--name-zh")
+    ap.add_argument("--from-registry", metavar="CODE",
+                    help="从 references/jurisdictions.yaml 读取该辖区的 code/name/local_layer，免手填参数")
     ap.add_argument("--out", default=os.path.join(os.getcwd(), "scaffold-out"))
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--allow-in-skill", action="store_true",
@@ -340,6 +387,27 @@ def main():
 
     if args.self_test:
         return self_test()
+
+    # --from-registry：从注册表取名称与 local_layer（阶段 B）
+    from_code = args.from_registry.upper() if args.from_registry else None
+    local_layer = None
+    if from_code:
+        if yaml is None:
+            print("需要 pyyaml 才能使用 --from-registry：python -m pip install pyyaml")
+            return 1
+        skill_root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        reg = os.path.join(skill_root, "references", "jurisdictions.yaml")
+        data = yaml.safe_load(open(reg, encoding="utf-8"))
+        j = next((x for x in (data.get("jurisdictions") or [])
+                  if str(x.get("code", "")).upper() == from_code), None)
+        if not j:
+            print(f"注册表中无辖区 {from_code}；请先在 jurisdictions.yaml 登记。")
+            return 1
+        args.code = from_code
+        args.name_en = j.get("name_en")
+        args.name_zh = j.get("name_zh")
+        local_layer = j.get("local_layer")
+
     if not (args.code and args.name_en and args.name_zh):
         ap.print_help()
         return 1
@@ -359,7 +427,7 @@ def main():
             return 1
 
     return scaffold(args.code, args.name_en, args.name_zh, out, args.force,
-                    dt.date.today().isoformat())
+                    dt.date.today().isoformat(), local_layer=local_layer)
 
 
 if __name__ == "__main__":

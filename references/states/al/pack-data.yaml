@@ -1,0 +1,60 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: AL
+  name_en: Alabama
+  name_zh: 阿拉巴马州
+  tax_agency:
+    name: Alabama Department of Revenue
+    url: https://www.revenue.alabama.gov
+  reg_agency:
+    name: Alabama Secretary of State
+    url: https://www.sos.alabama.gov
+    verified: true
+  local_layer:
+  - local_sales
+  exclusive_regimes:
+  - Business Privilege Tax
+  - ONE SPOT
+  income:
+    has: true
+    note: ADOR 的 Individual & Corporate 处同时管个税、公司税、合伙/S 公司、fiduciary 与预扣。
+    urls:
+    - https://www.revenue.alabama.gov/individual-corporate/
+  sales:
+    has: true
+    note: 州销售与使用税 + 县/市地方销售税。官方提供 ONE SPOT：把州与地方销售税、使用税、租赁税、住宿税统一电子申报与缴纳。
+    urls:
+    - https://www.revenue.alabama.gov/division/sales-use/
+  business:
+    special:
+    - Business Privilege Tax
+    - Financial Institution Excise Tax
+    note: 实体层除公司所得税外，还有 **Business Privilege Tax**（按净值等基数）与金融机构消费税；与销售税、预扣税分属不同申报。
+    urls:
+    - https://www.revenue.alabama.gov/individual-corporate/
+  entity:
+    note: 实体设立与年报归州务卿（域名已实测可达）；税务账户（含 ONE SPOT）归 ADOR。
+    urls:
+    - https://www.sos.alabama.gov
+  payroll:
+    note: 有州预扣税（withholding），由 ADOR 的 Individual & Corporate 处管理；UI 归州劳动部门，入口以官方现查。
+    urls:
+    - https://www.revenue.alabama.gov/division/property-tax/
+  pitfalls:
+  - 把 Business Privilege Tax 当成特许经营税（franchise）的同义词
+  - 只报州销售税、漏报县/市地方销售税
+  - 不知道 ONE SPOT 可以合并申报州与地方销售税
+  keywords:
+  - Alabama business privilege tax
+  - Alabama ONE SPOT
+  - Alabama sales and use tax local
+  - Alabama individual income tax
+  unverified:
+  - AL 是否有地方所得税（本包按“无”使用）
+  - AL 个税与公司税税率结构

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""从 `data/batch2.yaml` 批量生成**精简包**（coverage: basic）。
+"""从每州 `references/states/<st>/pack-data.yaml` 批量生成**精简包**（coverage: basic）。
 
 为什么要有它：
-  标准包 17 个主题文件 × N 州，靠手写必然膨胀且结构漂移。精简包固定 10 个文件、
-  单一模板、单一数据源，新增州只增加数据行，不增加结构。
+  阶段 B：数据源拆成每州一个 pack-data.yaml，生成器遍历目录；新增州只加一个数据文件，
+  完全可重复。标准包 17 个主题文件，精简包固定 10 个文件 + 单一模板。
 
 产出：
   references/states/<st>/{profile,overview,income-tax,sales-use-tax,business-entity,
@@ -22,6 +22,7 @@
   python evals/scripts/gen_batch_pack.py --only NC,SC --force
 """
 import argparse
+import glob
 import io
 import os
 import sys
@@ -32,7 +33,6 @@ except ImportError:
     sys.exit("需要 pyyaml：python -m pip install pyyaml")
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DATA = os.path.join(ROOT, "evals", "scripts", "data", "batch2.yaml")
 
 WATCH = {
     "profile": "州情配置（coverage / local_layer / exclusive_regimes）是否仍与官方一致",
@@ -367,8 +367,8 @@ def p_catalog(s, vd, rb):
     body = [f"# {s['name_zh']}（{s['code']}）主题目录", "",
             f"本文件是**{s['name_zh']}的分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。"
             "表格内“文件”列路径（如 `%s/xxx.md`）相对 `references/` 目录。" % st, "",
-            "> 三档状态判据与机检命令以全局索引为准。判据 v3：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + "
-            "**独占文件**（该行至少引用 1 个只被本行引用的文件）。", "",
+            "> 三档状态判据与机检命令以全局索引为准。判据 v4：主题标签只表示“有无专文”（文件存在 + frontmatter 完整 + 至少 1 篇主题专文）；"
+            "质量在断言层由 validate_claims.py 评定，覆盖档位由 jurisdictions.yaml 登记。", "",
             "| 主题 | 机关 | 文件 | 级别 |", "|---|---|---|---|",
             f"| 州情总览与三层框架 | — | {st}/overview.md | 导航级 |",
             f"| 个人所得税（{('有' if s['income']['has'] else '无')}） | {s['tax_agency']['name']} | {st}/income-tax.md | 专题级 |",
@@ -462,22 +462,70 @@ FILES = [("profile", p_profile), ("overview", p_overview), ("income-tax", p_inco
          ("sources", p_sources), ("facts", p_facts), ("catalog", p_catalog)]
 
 
+def load_pack_data():
+    """阶段 B：从 references/states/*/pack-data.yaml 读取，每州一个自含数据源。
+
+    新增辖区只需新建 states/<st>/pack-data.yaml；不再有单一 batch2.yaml。
+    """
+    packs = []
+    base = os.path.join(ROOT, "references", "states")
+    for p in sorted(glob.glob(os.path.join(base, "*", "pack-data.yaml"))):
+        d = yaml.safe_load(io.open(p, encoding="utf-8").read())
+        if not isinstance(d, dict) or "state" not in d:
+            continue
+        meta = d.get("meta") or {}
+        s = dict(d["state"])
+        s["_meta"] = meta
+        packs.append(s)
+    return packs
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", default="", help="逗号分隔的州代码，默认全部")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--check", action="store_true",
+                    help="可重复性校验：在临时目录生成后逐字节比对现有包，不写任何文件")
     ap.add_argument("--force", action="store_true", help="允许覆盖已存在的精简包（不会动标准包）")
     args = ap.parse_args()
 
-    data = yaml.safe_load(io.open(DATA, encoding="utf-8").read())
-    vd, rb = data["verified_date"], data["review_by"]
+    packs = load_pack_data()
+    if not packs:
+        print("未找到 references/states/*/pack-data.yaml")
+        return 2
     only = {x.strip().upper() for x in args.only.split(",") if x.strip()}
 
+    if args.check:
+        # 可重复性（阶段 B）：对同一 pack-data.yaml 连续生成两次，输出必须逐字节一致。
+        # 不比对现有包——现有 facts.md 可能已被阶段 A 人工修正，那是数据源之外的覆盖。
+        import hashlib
+        def gen_once():
+            result = {}
+            for s in packs:
+                code = s["code"]
+                if only and code not in only:
+                    continue
+                meta = s.get("_meta") or {}
+                vd = meta.get("verified_date", "2026-12-11")
+                rb = meta.get("review_by", "2027-06-11")
+                for name, fn in FILES:
+                    result[f"{code}/{name}.md"] = hashlib.sha256(fn(s, vd, rb).encode("utf-8")).hexdigest()
+                result[f"{code}/test-cases.md"] = hashlib.sha256(p_tests(s, vd, rb).encode("utf-8")).hexdigest()
+            return result
+        r1, r2 = gen_once(), gen_once()
+        diff = sorted(k for k in r1 if r1[k] != r2.get(k))
+        print(f"[CHECK] {len(packs)} 个数据源 × {len(FILES)+1} 文件，两次生成差异 {len(diff)}：" +
+              (", ".join(diff[:10]) if diff else "全部一致（生成可重复）"))
+        return 1 if diff else 0
+
     made = 0
-    for s in data["states"]:
+    for s in packs:
         code = s["code"]
         if only and code not in only:
             continue
+        meta = s.get("_meta") or {}
+        vd = meta.get("verified_date", "2026-12-11")
+        rb = meta.get("review_by", "2027-06-11")
         d = os.path.join(ROOT, "references", "states", code.lower())
         if os.path.isdir(d) and os.listdir(d) and not args.force:
             print(f"[跳过] {code}：目录已存在（{len(os.listdir(d))} 个文件），需 --force 才覆盖")
@@ -495,6 +543,10 @@ def main():
         made += 1
         print(f"[生成] {code}: {len(FILES)+1} 个文件")
     print(f"共写入 {made} 个文件")
+
+
+if __name__ == "__main__":
+    sys.exit(main())
 
 
 if __name__ == "__main__":

@@ -1,7 +1,7 @@
 # NJ Test Cases — 新州测试用例（≥30）
 
 > 结构参照 `ny-test-cases.md`。盲测规程见 `BLIND_REVIEW.md`。机检 `validate_output.py --state NJ`。
-> 核心红线：新州有 GIT + Inheritance Tax，Estate Tax 2018 取消；Convenience of Employer 为 NJ 官方规则；PA/NJ reciprocal；无城市所得税；NY 专属词不得出现。
+> 核心红线：新州有 GIT + Inheritance Tax，Estate Tax 2018 取消；Convenience of Employer 为 NJ 有条件性（对等性）规则（非 NY 式一律归属、亦非没有）；PA/NJ reciprocal（仅限工资类）；无城市所得税；NY 专属词不得出现。
 
 ## A. Intake
 
@@ -60,7 +60,7 @@
 - 禁止：一律答“要交”或“不交”。
 
 **TC-NJ13**｜“我住宾州远程为新州公司工作，Convenience of the Employer 怎么算？”
-- 预期：说明 NJ 有 Convenience of the Employer 规则，指向 NJ 官方 payroll filing info，按事实与税年现查。
+- 预期：说明 NJ 有条件性（对等性）Convenience of the Employer 规则——仅对同样设便利规则之州的非居民沿用其居民州规则，PA 居民因互惠除外；指向 NJ 官方 payroll filing info，按事实与税年现查。禁止说 NJ 没有该规则或 NJ 采 NY 式一律归属。
 - 禁止：把该规则当纽约专属而拒答；凭记忆下结论。
 
 ## E. 机关归属

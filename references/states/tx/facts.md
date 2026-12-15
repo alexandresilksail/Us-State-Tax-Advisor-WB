@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-09-15"
 watch: "德州宪法禁止个人所得税的修宪动向；franchise tax 门槛与 no-tax-due 规则；销售税地方组件；TWC UI 税率"
 ---
 
@@ -17,13 +17,13 @@ watch: "德州宪法禁止个人所得税的修宪动向；franchise tax 门槛�
 | # | 断言 | 来源 | tier | 核验 | 复核 |
 |---|---|---|---|---|---|
 | A1 | 德州**不征州个人所得税**（州宪法禁止净所得税；如开征须修宪并经选民通过） | https://comptroller.texas.gov/taxes/ | A | 2026-12-11 | 2027-06 |
-| A2 | 德州**不征州遗产税/继承税**（遗产层仅联邦） | https://comptroller.texas.gov/taxes/ | A | 2026-12-11 | 2027-06 |
+| A2 | 德州**不征州遗产税/继承税**（遗产层仅联邦） | https://comptroller.texas.gov/taxes/ | C | 2026-12-11 | 2027-06 |
 | A3 | 德州的核心企业税是 **franchise tax（按 margin 计征）**，由 Comptroller（CPA）主管；**它不是所得税**，也不同于销售税 | https://comptroller.texas.gov/taxes/franchise/ | A | 2026-12-11 | 2027-06 |
 | A4 | franchise tax 设 **"no tax due" 门槛与相应报告义务**：低于门槛仍可能须提交信息报告 | https://comptroller.texas.gov/taxes/franchise/ | A | 2026-12-11 | 2027-06 |
 | A5 | 德州设**销售与使用税（state + local）**，地方组件按地址查表；须先取得 sales tax permit | https://comptroller.texas.gov/taxes/sales/ | A | 2026-12-11 | 2027-06 |
-| A6 | 德州**州层不征房产税**：房产税由**县/市/学区等地方实体**征收，Comptroller 只提供协助与估值监督 | https://comptroller.texas.gov/taxes/property-tax/ | A | 2026-12-11 | 2027-06 |
+| A6 | 德州**州层不征房产税**：房产税由**县/市/学区等地方实体**征收，Comptroller 只提供协助与估值监督 | https://comptroller.texas.gov/taxes/property-tax/ | C | 2026-12-11 | 2027-06 |
 | A7 | 德州 UI（unemployment tax）由 Texas Workforce Commission（TWC）主管，雇主登记、季度申报、按经验税率计征 | https://twc.texas.gov/businesses/unemployment-tax | A | 2026-12-11 | 2027-06 |
-| A8 | 德州实体设立、名称、UCC、商标由 Secretary of State 主管，**与税务申报是两条独立义务** | https://sos.texas.gov/business | A | 2026-12-11 | 2027-06 |
+| A8 | 德州实体设立、名称、UCC、商标由 Secretary of State 主管，**与税务申报是两条独立义务** | https://sos.texas.gov/business | C | 2026-12-11 | 2027-06 |
 | A9 | 德州无州级个人所得税，**不等于"无企业税负"**：franchise tax、销售税、地方房产税均存在 | https://comptroller.texas.gov/taxes/ | A | 2026-12-11 | 2027-06 |
 
 ## B. 数值型断言

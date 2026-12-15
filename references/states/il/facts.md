@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-09-15"
 watch: "伊利诺伊州宪法单一税率约束下任何'富人附加税'修宪提案的进展；IDOR 现行税率页；Chicago/Cook County home-rule 地方税变动"
 ---
 
@@ -16,14 +16,14 @@ watch: "伊利诺伊州宪法单一税率约束下任何'富人附加税'修宪�
 
 | # | 断言 | 来源 | tier | 核验 | 复核 |
 |---|---|---|---|---|---|
-| A1 | 伊州宪法第 IX 条第 3 款要求州所得税为**单一税率（non-graduated / flat rate）**，故伊州**不设分级税率、不设高收入附加税层** | https://www.illinois.gov/ | A | 2026-12-11 | 2027-06 |
-| A2 | 伊州设**州个人所得税**（对个人、信托、遗产）与**州企业所得税**，由 IDOR 征管，个人用 IL-1040 申报 | https://tax.illinois.gov/ | A | 2026-12-11 | 2027-06 |
-| A3 | 伊州设**州遗产税（estate tax）**，由 IDOR 主管，与联邦遗产税分离——与 TX/FL/WA 不同，回答须分层 | https://tax.illinois.gov/ | A | 2026-12-11 | 2027-06 |
-| A4 | 伊州设 **Real Estate Transfer Tax（RETT）**，以 PTAX-203 系列转让声明申报，MyDec 电子提交；**另设县（county）层印花税与 home rule 地方转让税**，与州税分开 | https://tax.illinois.gov/research/taxinformation/property/rett.html | A | 2026-12-11 | 2027-06 |
-| A5 | 伊州设州销售与使用税；地方（Chicago / Cook County / home rule）另征地方税，**地方税率不得当作州税率** | https://tax.illinois.gov/ | A | 2026-12-11 | 2027-06 |
-| A6 | 伊州 UI 由 IDES 主管，雇主按季度提交工资/缴费报告（UI-3/40 系列） | https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/UI-340.pdf | A | 2026-12-11 | 2027-06 |
+| A1 | 伊州宪法第 IX 条第 3 款要求州所得税为**单一税率（non-graduated / flat rate）**，故伊州**不设分级税率、不设高收入附加税层** [首页来源，待核正文] | https://www.illinois.gov/ | C | 2026-12-11 | 2027-06 |
+| A2 | 伊州设**州个人所得税**（对个人、信托、遗产）与**州企业所得税**，由 IDOR 征管，个人用 IL-1040 申报 [首页来源，待核正文] | https://tax.illinois.gov/ | C | 2026-12-11 | 2027-06 |
+| A3 | 伊州设**州遗产税（estate tax）**，由 IDOR 主管，与联邦遗产税分离——与 TX/FL/WA 不同，回答须分层 [首页来源，待核正文] | https://tax.illinois.gov/ | C | 2026-12-11 | 2027-06 |
+| A4 | 伊州设 **Real Estate Transfer Tax（RETT）**，以 PTAX-203 系列转让声明申报，MyDec 电子提交；**另设县（county）层印花税与 home rule 地方转让税**，与州税分开 | https://tax.illinois.gov/research/taxinformation/property/rett.html | C | 2026-12-11 | 2027-06 |
+| A5 | 伊州设州销售与使用税；地方（Chicago / Cook County / home rule）另征地方税，**地方税率不得当作州税率** [首页来源，待核正文] | https://tax.illinois.gov/ | C | 2026-12-11 | 2027-06 |
+| A6 | 伊州 UI 由 IDES 主管，雇主按季度提交工资/缴费报告（UI-3/40 系列） | https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/UI-340.pdf | C | 2026-12-11 | 2027-06 |
 | A7 | 伊州实体设立、年报、UCC、good standing 由 Secretary of State（Business Services）主管，**与税务申报是两条独立义务** | https://ilsos.gov/departments/business_services/home.html | A | 2026-12-11 | 2027-06 |
-| A8 | 伊州**不设**"百万富翁附加税"现行法；相关修宪提案（如 HJRCA0008、HJRCA0026、SC0004）**均为提案，未成为现行法** | https://www.illinois.gov/ | A | 2026-12-11 | 2027-06 |
+| A8 | 伊州**不设**"百万富翁附加税"现行法；相关修宪提案（如 HJRCA0008、HJRCA0026、SC0004）**均为提案，未成为现行法** [首页来源，待核正文] | https://www.illinois.gov/ | C | 2026-12-11 | 2027-06 |
 
 ## B. 数值型断言
 
@@ -31,8 +31,8 @@ watch: "伊利诺伊州宪法单一税率约束下任何'富人附加税'修宪�
 
 | # | 断言 | 来源 | tier | 核验 | 复核 | 备注 |
 |---|---|---|---|---|---|---|
-| B1-1 | 伊州个人所得税为**单一税率**，IDOR 在收入税率页公布现行数值（本包不在主题文件固化具体百分数） | https://tax.illinois.gov/ | A | 2026-12-11 | 2027-06 | 结构固定、数值按税年现查 |
-| B1-2 | 伊州企业所得税为单一税率，与个人税率并列公布 | https://tax.illinois.gov/ | A | 2026-12-11 | 2027-06 | 同上 |
+| B1-1 | 伊州个人所得税为**单一税率**，IDOR 在收入税率页公布现行数值（本包不在主题文件固化具体百分数） [首页来源，待核正文] | https://tax.illinois.gov/ | C | 2026-12-11 | 2027-06 | 结构固定、数值按税年现查 |
+| B1-2 | 伊州企业所得税为单一税率，与个人税率并列公布 [首页来源，待核正文] | https://tax.illinois.gov/ | C | 2026-12-11 | 2027-06 | 同上 |
 
 ### B2 不固化（须现查，禁止凭记忆）
 

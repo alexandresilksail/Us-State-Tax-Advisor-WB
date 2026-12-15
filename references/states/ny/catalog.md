@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-09
-review_by: 2027-06-09
+review_by: "2027-09-15"
 watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符"
 ---
 
@@ -10,7 +10,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 > 三档状态的可机检定义与机检命令以全局索引 `../../jurisdictions.yaml` 为准；本分区沿用同一套判据。
 >
-> 判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件）。
+> 判据 v4：主题标签只表示"有无专文"——引用文件存在 + frontmatter 完整 + 至少 1 篇主题专文；质量在断言层由 validate_claims.py 评定，覆盖档位由 jurisdictions.yaml 登记。
 
 **构建方法（已执行）**：
 1. DOS 公司司核心服务页（inventory-log A1）：实体设立 / 授权 / 实体数据库 / assumed name / certificate of status / 文件副本 / 诉讼文书 / 商标与 games of chance / UCC / 联邦税留置权。

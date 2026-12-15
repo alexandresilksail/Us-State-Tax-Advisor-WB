@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "州/地方税率、经济关联门槛（含 Wayfair 后续立法与 SST 成员状态）、市场代收代缴规则"
 ---
 

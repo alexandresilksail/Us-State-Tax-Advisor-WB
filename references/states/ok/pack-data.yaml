@@ -1,0 +1,58 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: OK
+  name_en: Oklahoma
+  name_zh: 俄克拉何马州
+  tax_agency:
+    name: Oklahoma Tax Commission
+    url: https://oklahoma.gov/tax.html
+  reg_agency:
+    name: Oklahoma Secretary of State
+    url: https://www.sos.ok.gov
+    verified: false
+  local_layer:
+  - local_sales
+  exclusive_regimes:
+  - Gross Production Tax
+  income:
+    has: true
+    note: Oklahoma Tax Commission 设 Individuals 专章（个税申报、退税、抵免）；税率结构按官方现查。
+    urls:
+    - https://oklahoma.gov/tax/individuals.html
+  sales:
+    has: true
+    note: 官方明示：销售税在州层征收外，若交易发生在另征销售税的县或市镇范围内，这些地方税也会叠加适用。
+    urls:
+    - https://oklahoma.gov/tax/businesses/sales-use-tax.html
+  business:
+    special:
+    - Gross Production Tax
+    note: 资源开采类另有 Gross Production Tax（按产值）；与销售税、预扣税分属不同申报线。
+    urls:
+    - https://oklahoma.gov/tax/businesses/withholding.html
+  entity:
+    note: 实体设立与年报归州务卿；税务登记（含销售税许可证）归 Tax Commission。
+    urls:
+    - https://oklahoma.gov/tax/individuals.html
+  payroll:
+    note: 有州预扣税（Withholding Tax），Tax Commission 设专章；UI 归州就业保障委员会，入口以官方现查。
+    urls:
+    - https://oklahoma.gov/tax/businesses/withholding.html
+  pitfalls:
+  - 把州销售税当成适用税率（OK 的县/市地方销售税叠加后差异很大）
+  - 把 Gross Production Tax 与销售税混为一谈
+  - 用错机关：OK 是 Tax Commission，不是 Department of Revenue
+  keywords:
+  - Oklahoma sales tax local
+  - Oklahoma Tax Commission withholding
+  - Oklahoma gross production tax
+  - Oklahoma individual income tax
+  unverified:
+  - OK 是否有地方所得税（本包按“无”使用）
+  - OK 个税税率结构（分级）与现行税率

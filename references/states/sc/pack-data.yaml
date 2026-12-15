@@ -1,0 +1,64 @@
+meta:
+  schema_version: 1
+  pack_type: basic
+  verified_date: '2026-12-11'
+  review_by: '2027-06-11'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 本文件是该精简包的唯一数据源；重跑生成器产出确定性一致。
+state:
+  code: SC
+  name_en: South Carolina
+  name_zh: 南卡罗来纳州
+  tax_agency:
+    name: South Carolina Department of Revenue
+    url: https://dor.sc.gov
+  reg_agency:
+    name: SC Secretary of State
+    url: https://sos.sc.gov
+    verified: false
+  local_layer:
+  - local_sales
+  exclusive_regimes: []
+  income:
+    has: true
+    note: SCDOR 设 Individual Income Tax 专章；税率结构与数值按 SCDOR 现查。
+    urls:
+    - https://dor.sc.gov/business-income-taxes
+  sales:
+    has: true
+    note: 官方公布全州销售税率（数值见 `facts.md` B1）；不同行业与市镇可能叠加地方销售税，逐项列在 Sales & Use Tax Index。
+    urls:
+    - https://dor.sc.gov/sales-use-tax-index
+  business:
+    special:
+    - Corporate income tax
+    note: 企业层以企业所得税为主，SCDOR 另有 Business Income Taxes 汇总页；无州级 franchise tax 的表述见官方页（回答前复核）。
+    urls:
+    - https://dor.sc.gov/business-income-taxes
+  entity:
+    note: 实体设立与年报归州务卿；税务登记归 SCDOR。
+    urls:
+    - https://dor.sc.gov
+  payroll:
+    note: 有州预扣税（Withholding），SCDOR 提供 W-2/1099 上传通道；UI 由州就业机关管理，入口以官方现查。
+    urls:
+    - https://dor.sc.gov/local-government-services
+  pitfalls:
+  - 把州公布税率当成客户实际适用税率（地方销售税要叠加）
+  - 忽略地方销售税需选民批准、按县逐项不同
+  - 把 SC 的地方销售税当成统一附加率
+  keywords:
+  - South Carolina sales tax index
+  - SC local sales tax county
+  - South Carolina individual income tax
+  - SC withholding
+  numbers:
+  - id: B1
+    assertion: 南卡全州销售税率 6%
+    value: 6%
+    url: https://dor.sc.gov/sales-use-tax-index
+    tier: A
+    note: 地方销售税另加，按县逐项现查
+  unverified:
+  - SC 是否有地方所得税（本包按“无”使用）
+  - SC 企业所得税税率与个税税率结构

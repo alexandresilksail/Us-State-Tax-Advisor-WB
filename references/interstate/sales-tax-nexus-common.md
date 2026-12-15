@@ -1,7 +1,7 @@
 ---
 last_verified: 2026-12-11
 review_by: 2027-12-11
-watch: "跨州规则（互惠、抵免、来源认定、关联门槛、分摊）的上位法变动"
+watch: "跨州规则（互惠、抵免、来源认定、关联门槛、分摊）的上位法变动；SST 2027 Voluntary Disclosure Program（SSTVD）自 2027-01-01 窗口开启——细节待官方细则发布后写入，本版只登记存在性"
 ---
 
 # Interstate — Sales-Tax Nexus（销售税经济联结通用框架）
@@ -17,10 +17,18 @@ watch: "跨州规则（互惠、抵免、来源认定、关联门槛、分摊）
 ## 2. Streamlined Sales Tax（SST）成员资格查询
 
 - SST 是各州自愿统一销售税定义与登记的机制；成员州可通过 **SSTRS**（Streamlined Sales Tax Registration System）一站式登记。
-- **完整成员州（Full Member States，官方名单）**：Arkansas、Georgia、Indiana、Iowa、Kansas、Kentucky、Michigan、Minnesota、Nebraska、Nevada、New Jersey、North Carolina、North Dakota、Ohio、Oklahoma、Rhode Island、South Dakota、Utah、Vermont、Washington、West Virginia、Wisconsin、Wyoming。
-- **准成员州（Associate Member）**：Tennessee。
-- 本 Skill 的已覆盖州中：**NJ、WA 为 SST 完整成员**；NY、CA、TX、FL、IL、MA、PA **不在** SST 完整名单内。
-- 查询入口：https://streamlinedsalestax.org/home （Member State Map）；远程卖家门槛总表：https://streamlinedsalestax.org/for-businesses/remote-seller-faqs
+- **成员资格不在此手写名单**。唯一数据源是 `references/jurisdictions.yaml` 每个辖区的 `sst_status`（`full` / `associate` / `none`，附官方来源与 `verified`）。回答某辖区是否 SST 成员时：
+  1. 读该辖区 `sst_status`；
+  2. 输出时写明"据 SST 官方名单（访问日）"，并给出 `sst_status.source`；
+  3. `verified: false` 的项须标"待核实"，只作线索不作结论。
+- 生成口径：按注册表 `sst_status` 汇总即可——full 名单、associate 名单、none 名单都由注册表生成，新增辖区登记后自动纳入，无需改本文件。
+- 查询入口：https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs （Full / Associate Member States 官方列表）；远程卖家门槛总表：https://streamlinedsalestax.org/for-businesses/remote-seller-faqs
+
+### 2027 SST Voluntary Disclosure Program（SSTVD）— 观察项
+
+- SST 理事会已公告 **2027 Voluntary Disclosure Program for Remote Sellers**，官方称 2027 窗口开启；公告见 https://www.streamlinedsalestax.org/ （News / Public Notices，访问 2026-12-15）。
+- **本版只登记存在性与大致时点（2027-01-01 起）**。参与州名单、回溯年限、豁免条件、申请窗口等细节**尚未取得官方细则正文**，不得据此给结论；回答涉及 VDA 时按"待官方细则"处理并指向 SST 官网。
+- 细节核实后须同步更新本段 `watch` 与注册表相关辖区条目。
 
 ## 3. 市场平台法（marketplace facilitator laws）通用概念
 

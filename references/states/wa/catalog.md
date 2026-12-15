@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符"
 ---
 
@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**华盛顿州的分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../wa/inventory-log.md`），再补充商业服务机构常见主题。表格内"文件"列路径（如 `wa/xxx.md`）相对 `references/` 目录。
 
-> 三档状态的可机检定义与机检命令以全局索引为准；判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件；机制见 `evals/scripts/validate_catalog.py`）。地方层见 `wa/profile.md`（`local_layer: [local_sales, local_property, local_gross_receipts]`）。华州核心州情：**现行工资所得不征州个税，但 ESSB 6346 自 2028 税年起对高收入征个税（起征额/税率按 DOR 现查）且正面临合宪性诉讼**，另有 B&O 总收入税、capital gains tax、state estate tax（2025 调整见 ESSB 5813）、WA Cares/Paid Leave。
+> 三档状态的可机检定义与机检命令以全局索引为准；判据 v4：主题标签只表示"有无专文"——引用文件存在 + frontmatter 完整 + 至少 1 篇主题专文；质量在断言层由 validate_claims.py 评定，覆盖档位由 jurisdictions.yaml 登记。地方层见 `wa/profile.md`（`local_layer: [local_sales, local_property, local_gross_receipts]`）。华州核心州情：**现行工资所得不征州个税，但 ESSB 6346 自 2028 税年起对高收入征个税（起征额/税率按 DOR 现查）且正面临合宪性诉讼**，另有 B&O 总收入税、capital gains tax、state estate tax（按死亡日期三段：2025 ESSB 5813 提高、2026-07-01 起 ESSB 6347 回调）、WA Cares/Paid Leave。
 
 ---
 
@@ -63,7 +63,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 ### A6. 遗产税（州层有）、赠与税与信托
 | 主题 | 主管机关 | 文件 | 状态 |
 |---|---|---|---|
-| 华州州遗产税（estate tax，2025 调整见 ESSB 5813） | DOR | wa/estate-tax.md | 专题级 |
+| 华州州遗产税（estate tax，按死亡日期三段：2025 ESSB 5813 / 2026 ESSB 6347） | DOR | wa/estate-tax.md | 专题级 |
 | 联邦遗产税（联邦层） | IRS | wa/estate-tax.md | 导航级 |
 | Fiduciary / 信托与遗产所得税 | IRS / DOR | wa/estate-tax.md | 导航级 |
 | 赠与税（联邦补充） | IRS | wa/estate-tax.md | 导航级 |

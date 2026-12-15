@@ -1,0 +1,515 @@
+meta:
+  schema_version: 1
+  verified_date: '2026-12-15'
+  review_by: '2027-06-15'
+  source_of_truth: references/jurisdictions.yaml
+  rule: 覆盖注册表全部辖区；status=unknown 表示未核实，不等于“无互惠”。否定性存在断言必须有官方税种/协定清单作证据，否则只能标 unknown 或降 D 级。
+pairs:
+- id: PA-NJ
+  states:
+  - PA
+  - NJ
+  scope: 仅限工资类报酬（compensation，subject to employer withholding）；不含自雇、投资、不动产出售等其他所得类别
+  forms:
+    PA: REV-419 / REV-419EX（居民声明，提交给雇主）
+    NJ: NJ-165（Employee's Certificate of Nonresidence in New Jersey）
+  sources:
+    PA: https://revenue-pa.custhelp.com/app/answers/detail/a_id/851/kw/reciprocal+agreement
+    NJ: https://nj.gov/treasury/taxation/njit25.shtml
+  verified: true
+  note: 州层互惠不豁免宾州地方工资税（含费城 Wage Tax）；地方层另按所在地规则判定。
+- id: PA-MD
+  states:
+  - PA
+  - MD
+  scope: 仅限工资类报酬（employer withholding 范围内的 compensation）
+  forms:
+    PA: REV-419（勾选 MARYLAND）
+    MD: MW507（Maryland Resident Nonwithholding Certificate）
+  sources:
+    PA: https://revenue-pa.custhelp.com/app/answers/detail/a_id/3357/related/1
+    MD: https://www.marylandtaxes.gov/forms/current_forms/mw507.pdf
+  verified: true
+  note: PA 官方问答列出 MD 为互惠州并给出对方表格号；MD 官方表格经核验。
+- id: PA-IN
+  states:
+  - PA
+  - IN
+  scope: 仅限工资类报酬
+  forms:
+    PA: REV-419（勾选 INDIANA）
+    IN: WH-47
+  sources:
+    PA: https://revenue-pa.custhelp.com/app/answers/detail/a_id/3357/related/1
+    IN: https://www.in.gov/dor/forms-and-publications/
+  verified: false
+  note: PA 侧官方确认；IN 侧表格号由 PA 官方列出，IN 官方页本轮未取得正文，标待核实。
+- id: PA-OH
+  states:
+  - PA
+  - OH
+  scope: 仅限工资类报酬
+  forms:
+    PA: REV-419（勾选 OHIO）
+    OH: IT 4NR
+  sources:
+    PA: https://revenue-pa.custhelp.com/app/answers/detail/a_id/3357/related/1
+    OH: https://tax.ohio.gov/individual/income-and-withholding
+  verified: false
+  note: PA 侧官方确认；OH 侧官方页本轮未取得正文，标待核实。OH 另有 municipal income tax，互惠不豁免地方层。
+- id: PA-VA
+  states:
+  - PA
+  - VA
+  scope: 仅限工资类报酬
+  forms:
+    PA: REV-419（勾选 VIRGINIA）
+    VA: VA-4
+  sources:
+    PA: https://revenue-pa.custhelp.com/app/answers/detail/a_id/3357/related/1
+    VA: https://www.tax.virginia.gov/forms
+  verified: false
+  note: PA 侧官方确认；VA 侧官方页本轮未取得正文，标待核实。
+- id: PA-WV
+  states:
+  - PA
+  - WV
+  scope: 仅限工资类报酬
+  forms:
+    PA: REV-419（勾选 WEST VIRGINIA）
+    WV: WV/IT-104
+  sources:
+    PA: https://revenue-pa.custhelp.com/app/answers/detail/a_id/3357/related/1
+    WV: https://tax.wv.gov/business/withholding
+  verified: false
+  note: PA 侧官方确认；WV 侧官方页本轮未取得正文，标待核实。
+- id: IL-IA
+  states:
+  - IL
+  - IA
+  scope: 仅限工资、薪金（wages/salaries）；不含赌博奖金、失业补偿等其他来源所得
+  forms:
+    IL: IL-W-5-NR（Employee's Statement of Nonresidence in Illinois）
+    IA: 44-016（Employee's Statement of Nonresidence in Iowa）
+  sources:
+    IL: https://tax.illinois.gov/individuals/filingrequirements.html
+    IA: https://tax.iowa.gov/iowa-illinois-reciprocal-agreement
+  verified: true
+  note: 两州官方页均明确：IA 唯一互惠协定对象为 IL；IL 官方列 IA/KY/MI/WI 四个互惠州。
+- id: IL-KY
+  states:
+  - IL
+  - KY
+  scope: 仅限工资、薪金
+  forms:
+    IL: IL-W-5-NR
+    KY: 按 KY 官方现行表格现查
+  sources:
+    IL: https://tax.illinois.gov/individuals/filingrequirements.html
+    KY: https://revenue.ky.gov/
+  verified: false
+  note: IL 侧官方确认；KY 侧官方页本轮未取得正文，标待核实。
+- id: IL-MI
+  states:
+  - IL
+  - MI
+  scope: 仅限工资、薪金
+  forms:
+    IL: IL-W-5-NR
+    MI: 按 MI 官方现行表格现查
+  sources:
+    IL: https://tax.illinois.gov/individuals/filingrequirements.html
+    MI: https://www.michigan.gov/taxes
+  verified: false
+  note: IL 侧官方确认；MI 侧官方页本轮未取得正文，标待核实。
+- id: IL-WI
+  states:
+  - IL
+  - WI
+  scope: 仅限工资、薪金
+  forms:
+    IL: IL-W-5-NR
+    WI: 按 WI 官方现行表格现查
+  sources:
+    IL: https://tax.illinois.gov/individuals/filingrequirements.html
+    WI: https://www.revenue.wi.gov/
+  verified: false
+  note: IL 侧官方确认；WI 侧官方页本轮未取得正文，标待核实。
+- id: NJ-CT-convenience-reciprocity
+  states:
+  - NJ
+  - CT
+  scope: 非工资互惠协定；NJ 依 P.L.2023 c.125 对等适用 CT 的便利规则（CT 对采便利规则州的居民按其母州规则处理）
+  forms: {}
+  sources:
+    NJ: https://www.nj.gov/treasury/taxation/conveniencerule.shtml
+    CT: https://portal.ct.gov/drs
+  verified: false
+  note: 属于便利规则的对等性互动，不是工资互惠协定；CT 侧官方页本轮未取得正文。不得据此对 CT 作规则结论。
+jurisdictions:
+  NY:
+    status: unknown
+    pairs: []
+    source: https://www.tax.ny.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  CA:
+    status: unknown
+    pairs: []
+    source: https://www.cdtfa.ca.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  TX:
+    status: unknown
+    pairs: []
+    source: https://comptroller.texas.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  FL:
+    status: unknown
+    pairs: []
+    source: https://floridarevenue.com
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  WA:
+    status: unknown
+    pairs: []
+    source: https://dor.wa.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  IL:
+    status: known_pairs
+    pairs:
+    - IL-IA
+    - IL-KY
+    - IL-MI
+    - IL-WI
+    source: https://tax.illinois.gov
+    verified: false
+    accessed: '2026-12-15'
+  MA:
+    status: unknown
+    pairs: []
+    source: https://www.mass.gov/orgs/massachusetts-department-of-revenue
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  NJ:
+    status: known_pairs
+    pairs:
+    - PA-NJ
+    - NJ-CT-convenience-reciprocity
+    source: https://www.nj.gov/treasury/taxation/
+    verified: false
+    accessed: '2026-12-15'
+  PA:
+    status: known_pairs
+    pairs:
+    - PA-NJ
+    - PA-MD
+    - PA-IN
+    - PA-OH
+    - PA-VA
+    - PA-WV
+    source: https://www.pa.gov/agencies/revenue
+    verified: false
+    accessed: '2026-12-15'
+  AK:
+    status: unknown
+    pairs: []
+    source: https://tax.alaska.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  AL:
+    status: unknown
+    pairs: []
+    source: https://www.revenue.alabama.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  AR:
+    status: unknown
+    pairs: []
+    source: https://atap.arkansas.gov/_
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  AZ:
+    status: unknown
+    pairs: []
+    source: https://www.azdor.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  CO:
+    status: unknown
+    pairs: []
+    source: https://tax.colorado.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  CT:
+    status: known_pairs
+    pairs:
+    - NJ-CT-convenience-reciprocity
+    source: https://portal.ct.gov/drs
+    verified: false
+    accessed: '2026-12-15'
+  DC:
+    status: unknown
+    pairs: []
+    source: https://otr.cfo.dc.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  DE:
+    status: unknown
+    pairs: []
+    source: https://revenue.delaware.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  GA:
+    status: unknown
+    pairs: []
+    source: https://dor.georgia.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  HI:
+    status: unknown
+    pairs: []
+    source: https://tax.hawaii.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  IA:
+    status: known_pairs
+    pairs:
+    - IL-IA
+    source: https://tax.iowa.gov
+    verified: true
+    accessed: '2026-12-15'
+  ID:
+    status: unknown
+    pairs: []
+    source: https://tax.idaho.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  IN:
+    status: known_pairs
+    pairs:
+    - PA-IN
+    source: https://www.in.gov/dor
+    verified: false
+    accessed: '2026-12-15'
+  KS:
+    status: unknown
+    pairs: []
+    source: https://www.ksrevenue.org
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  KY:
+    status: known_pairs
+    pairs:
+    - IL-KY
+    source: https://revenue.ky.gov/Pages/index.aspx
+    verified: false
+    accessed: '2026-12-15'
+  LA:
+    status: unknown
+    pairs: []
+    source: https://revenue.louisiana.gov/businesses
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  MD:
+    status: known_pairs
+    pairs:
+    - PA-MD
+    source: https://www.marylandtaxes.gov
+    verified: true
+    accessed: '2026-12-15'
+  ME:
+    status: unknown
+    pairs: []
+    source: https://www.maine.gov/revenue
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  MI:
+    status: known_pairs
+    pairs:
+    - IL-MI
+    source: https://www.michigan.gov/taxes/0,4676,7-238-43519---,00.html
+    verified: false
+    accessed: '2026-12-15'
+  MN:
+    status: unknown
+    pairs: []
+    source: https://www.revenue.state.mn.us/minnesota-department-revenue-divisions
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  MO:
+    status: unknown
+    pairs: []
+    source: https://dor.mo.gov/taxation/business
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  MS:
+    status: unknown
+    pairs: []
+    source: https://www.dor.ms.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  MT:
+    status: unknown
+    pairs: []
+    source: https://mtrevenue.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  NC:
+    status: unknown
+    pairs: []
+    source: https://www.ncdor.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  ND:
+    status: unknown
+    pairs: []
+    source: https://www.nd.gov/tax
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  NE:
+    status: unknown
+    pairs: []
+    source: https://revenue.nebraska.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  NH:
+    status: unknown
+    pairs: []
+    source: https://www.revenue.nh.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  NM:
+    status: unknown
+    pairs: []
+    source: https://www.tax.newmexico.gov/Default.aspx
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  NV:
+    status: unknown
+    pairs: []
+    source: https://tax.nv.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  OH:
+    status: known_pairs
+    pairs:
+    - PA-OH
+    source: https://tax.ohio.gov
+    verified: false
+    accessed: '2026-12-15'
+  OK:
+    status: unknown
+    pairs: []
+    source: https://oklahoma.gov/tax.html
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  OR:
+    status: unknown
+    pairs: []
+    source: https://www.oregon.gov/DOR/pages/index.aspx
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  RI:
+    status: unknown
+    pairs: []
+    source: https://www.tax.ri.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  SC:
+    status: unknown
+    pairs: []
+    source: https://dor.sc.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  SD:
+    status: unknown
+    pairs: []
+    source: https://dor.sd.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  TN:
+    status: unknown
+    pairs: []
+    source: https://www.tn.gov/revenue
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  UT:
+    status: unknown
+    pairs: []
+    source: https://tax.utah.gov/business
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  VA:
+    status: known_pairs
+    pairs:
+    - PA-VA
+    source: https://tax.virginia.gov
+    verified: false
+    accessed: '2026-12-15'
+  VT:
+    status: unknown
+    pairs: []
+    source: https://tax.vermont.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。
+  WI:
+    status: known_pairs
+    pairs:
+    - IL-WI
+    source: https://www.revenue.wi.gov/Pages/Businesses/home.aspx
+    verified: false
+    accessed: '2026-12-15'
+  WV:
+    status: known_pairs
+    pairs:
+    - PA-WV
+    source: https://tax.wv.gov/Pages/default.aspx
+    verified: false
+    accessed: '2026-12-15'
+  WY:
+    status: unknown
+    pairs: []
+    source: https://revenue.wyo.gov
+    verified: false
+    accessed: '2026-12-15'
+    note: 本轮未取得该辖区官方互惠清单/税种清单正文；不得写成“无互惠”。回答按“未核实”处理并指向官方机关。

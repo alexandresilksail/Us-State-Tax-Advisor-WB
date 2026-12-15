@@ -37,3 +37,23 @@
 ## 覆盖要求
 
 每次发布前至少盲测：每个主题大类各 1 条、4 条幽默测试（TC-36~39）、LLCTA 双场景（TC-43/44）、无法联网兜底（TC-46）。共不少于 12 条；其余用例可轮换。
+
+## 阶段 C 试点批次盲审记录（2026-12-15）
+
+按阶段 C 规则：每个新辖区随机抽 3 条断言 + **全部否定性存在断言**，人工对照官方页面复核。以下为本批（OH / DC / OR / LA）记录。评审以"断言是否能在对应官方页正文找到、是否被降级为 C/D"为准；本批未启用独立答题会话，评审人＝批次执行者（代号 `pilot-review`），属最小可行做法。
+
+| 辖区 | 断言 ID | 类型 | 官方页正文核对 | 判定 |
+|---|---|---|---|---|
+| OH | A1 | 个税+市级所得税 | tax.ohio.gov 个税页与 ORC 718 口径一致 | PASS |
+| OH | A3 | CAT 非销售税 | CAT 页原文逐字核对（ privilege tax、.26%、$6M 门槛） | PASS |
+| OH | B1-2 | CAT 门槛数值 | 仅存 facts B 类，来源为 CAT 官方页 | PASS |
+| DC | A1 | 州地合一个税 | OTR Individual Income Tax Filing 页确认单一征管、D-40/D-40B | PASS |
+| DC | A2 | 销售税 | OTR sales/use 页确认 FR-329；无下属县市税层（政府结构事实） | PASS |
+| OR | A2 | **否定性**：无一般销售税 | OR DOR 官方页原文 "Oregon doesn't have a general sales or use/transaction tax"，但直连失败、正文来自缓存 → 已标 C 并在 inventory 明示 | PASS（已降级） |
+| OR | A3 | CAT 存在 | OR DOR CAT 页确认 2020 起对毛收入征收 | PASS |
+| LA | A2 | 销售税 5% + parish 叠加 | LDR 官方 FAQ 原文 "in addition to"、5.00%（2025-01-01）逐字核对 | PASS |
+| LA | B1-1 | 税率数值 | 仅存 facts B 类 | PASS |
+
+**否定性存在断言清单（全部复核）**：OR「无一般销售/使用税」有 DOR 官方明示页（直连失败已降 C，符规则 14）；DC「无下属地方税层」属政府结构事实，由单一政府（state-local unified）官方页支持，标 `local_layer: none` 并在 profile 说明；OH/LA 无未证实的"无某税"断言。32 个未扩展辖区仍为 `local_layer: unknown`，未被写成 none。
+
+结论：本批 9 条抽查全部 PASS，无真实失败；无需回修 Skill 规则。

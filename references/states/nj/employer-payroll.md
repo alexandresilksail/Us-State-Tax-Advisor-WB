@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "预扣税率表、UI 工资基数与税率、工资报告频率、地方工资税/附加税"
 ---
 
@@ -15,7 +15,7 @@ New Jersey Division of Taxation（withholding）；NJ Department of Labor and Wo
 ## 关键概念（回答时逐项核实）
 - 雇主代扣 New Jersey Income Tax，作为州的 trustee（Form NJ-W3 / NJ-W4）
 - Unemployment / Disability 保险费率按税年现查（归 DOL）
-- 跨州远程雇员的工资来源认定（P.L.2023 c.125 起按居民州规则）影响非居民预扣；NJ 无自有 convenience 规则
+- 跨州远程雇员的工资来源认定（P.L.2023 c.125）：NJ 实行有条件性（对等性）便利规则——仅对居住在同样设便利规则之州的非居民沿用其居民州规则；PA 居民因互惠除外
 - New Jersey Secure Choice Savings Program（按现行规则现查）
 - Health Insurance Mandate 与 EITC 通知义务
 - 联邦 FICA/FUTA 属联邦层，单列
@@ -29,7 +29,7 @@ New Jersey Division of Taxation（withholding）；NJ Department of Labor and Wo
 ## 已知易错点（Known pitfalls）
 1. 凭记忆写 withholding rate 或 UI rate
 2. 把 UI/DISABILITY 归给 Division of Taxation（归 DOL）
-3. 把 NJ 当作“有自有 convenience 规则”的州来处理跨州远程预扣
+3. 把 NJ 说成完全没有便利规则或 NY 式无差别便利规则——正确表述是有条件性/对等性
 4. 套用他州 SUI 机关
 
 ## 建议交叉核对的第二来源（Recommended second source）

@@ -16,25 +16,25 @@ watch: "共享层：通用方法论与模板，随州包结构变化同步更新
 
 ## 通用映射骨架（占位符 = 需按州填充）
 
-| 主题大类 | 典型主管机关（通用角色） | 常见表格 / 入口类型 |  NY 对应文件 |
+| 主题大类 | 典型主管机关（通用角色） | 常见表格 / 入口类型 |  <st> 对应文件（按辖区 catalog 现查） |
 |---|---|---|---|
-| 个人所得税 | 州税务机关（Dept. of Revenue / Taxation）+ 地方税务机关 | 居民申报表、非居民申报表、预估税表、地方税附表 | ny/income-tax.md |
-| 企业所得税 / 特许经营税 | 州税务机关 + 地方税务机关 | 公司所得税表、S corp 表、合伙表、分摊附表、PTET 表 | ny/business-tax.md |
-| 销售与使用税 | 州税务机关 | 登记申请（Certificate of Authority）、销售税申报表、免税证明 | ny/sales-use-tax.md |
-| 雇主预扣与工资税 | 州税务机关 + 劳工机关 + 工伤 / 保险机关 | 预扣申报、UI 登记、PFL / DBL、工伤覆盖证明、季度合并表 | ny/employer-payroll.md |
-| 房产税 | 地方评估机关 + 州监督机关 | 评估申诉表、减免 / 免税申请表 | ny/property-tax.md |
-| 遗产 / 赠与 / 信托 | 州税务机关 | 遗产税申报、赠与表、fiduciary 申报、留置解除 | ny/estate-tax.md |
-| 房地产转让 | 州税务机关 + 地方登记机关 | 转让税表、地方转让税表、抵押登记表 | ny/real-estate-transfer.md |
-| 特殊税种 | 州税务机关 + 行业监管机关 | 各税种登记与申报表、许可申请 | ny/special-taxes.md |
-| 税务行政 | 州税务机关 | 审计回复、分期协议、VDA 申请、异议 / 上诉表、POA | ny/tax-administration.md |
-| 税收优惠 | 州税务机关 + 经济发展机关 | 抵免申请表、激励申请 | ny/credits-incentives.md |
-| 实体设立 | 州务卿 / 公司司（SOS / DOS） | 章程、组织章程、名称预留、DBA 表、代理人表 | ny/entity-registration.md |
-| 持续实体合规 | 州务卿 / 公司司 | 年报 / 双年报、修订、合并、解散、存续证明、apostille | ny/entity-registration.md |
-| UCC / 商标 | 州务卿 / 公司司 | UCC 融资声明、修订、商标 / 服务标记注册 | ny/other-compliance.md |
-| 许可与执照 | 州专业许可机关 + 行业机关 + 地方政府 | 各类许可证申请与续期表 | ny/licenses-permits.md |
-| 慈善 / 非营利 | 州总检察长 / 慈善监管 + 税务机关 | 慈善登记、年度财务报表、免税申请 | ny/other-compliance.md |
-| 无人认领财产 | 州财政长 / 国库机关 | 未兑付财产申报表 | ny/other-compliance.md |
-| 联邦衔接 | 联邦机关（IRS / FinCEN / SSA / DOL） | EIN、S 选择、BOI（状态多变）、W-2 / 1099 | ny/entity-registration.md |
+| 个人所得税 | 州税务机关（Dept. of Revenue / Taxation）+ 地方税务机关 | 居民申报表、非居民申报表、预估税表、地方税附表 | <st>/income-tax.md |
+| 企业所得税 / 特许经营税 | 州税务机关 + 地方税务机关 | 公司所得税表、S corp 表、合伙表、分摊附表、PTET 表 | <st>/business-tax.md |
+| 销售与使用税 | 州税务机关 | 登记申请（Certificate of Authority）、销售税申报表、免税证明 | <st>/sales-use-tax.md |
+| 雇主预扣与工资税 | 州税务机关 + 劳工机关 + 工伤 / 保险机关 | 预扣申报、UI 登记、PFL / DBL、工伤覆盖证明、季度合并表 | <st>/employer-payroll.md |
+| 房产税 | 地方评估机关 + 州监督机关 | 评估申诉表、减免 / 免税申请表 | <st>/property-tax.md |
+| 遗产 / 赠与 / 信托 | 州税务机关 | 遗产税申报、赠与表、fiduciary 申报、留置解除 | <st>/estate-tax.md |
+| 房地产转让 | 州税务机关 + 地方登记机关 | 转让税表、地方转让税表、抵押登记表 | <st>/real-estate-transfer.md |
+| 特殊税种 | 州税务机关 + 行业监管机关 | 各税种登记与申报表、许可申请 | <st>/special-taxes.md |
+| 税务行政 | 州税务机关 | 审计回复、分期协议、VDA 申请、异议 / 上诉表、POA | <st>/tax-administration.md |
+| 税收优惠 | 州税务机关 + 经济发展机关 | 抵免申请表、激励申请 | <st>/credits-incentives.md |
+| 实体设立 | 州务卿 / 公司司（SOS / DOS） | 章程、组织章程、名称预留、DBA 表、代理人表 | <st>/entity-registration.md |
+| 持续实体合规 | 州务卿 / 公司司 | 年报 / 双年报、修订、合并、解散、存续证明、apostille | <st>/entity-registration.md |
+| UCC / 商标 | 州务卿 / 公司司 | UCC 融资声明、修订、商标 / 服务标记注册 | <st>/other-compliance.md |
+| 许可与执照 | 州专业许可机关 + 行业机关 + 地方政府 | 各类许可证申请与续期表 | <st>/licenses-permits.md |
+| 慈善 / 非营利 | 州总检察长 / 慈善监管 + 税务机关 | 慈善登记、年度财务报表、免税申请 | <st>/other-compliance.md |
+| 无人认领财产 | 州财政长 / 国库机关 | 未兑付财产申报表 | <st>/other-compliance.md |
+| 联邦衔接 | 联邦机关（IRS / FinCEN / SSA / DOL） | EIN、S 选择、BOI（状态多变）、W-2 / 1099 | <st>/entity-registration.md |
 
 ## 已填好的机关角色示例（仅方向，具体入口见目标辖区 `states/<st>/sources.md`）
 

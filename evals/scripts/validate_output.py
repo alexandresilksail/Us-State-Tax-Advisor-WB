@@ -29,7 +29,6 @@
 用法：
   python evals/scripts/validate_output.py <answer.md> [--serious] [--state NY[,NJ]]
   python evals/scripts/validate_output.py --self-test
-  python evals/scripts/validate_output.py --non-ny        # 兼容旧别名 = --state NY
 
 退出码：0 全通过；1 有 FAIL；2 用法错误。
 """
@@ -81,7 +80,11 @@ def _load_yaml(path):
 
 
 def load_registry():
-    """返回 {code: {'domains': [...], 'regimes': [...]}}，失败的州为空表。"""
+    """返回 {code: {'domains': [...], 'unverified': [...], 'regimes': [...]}}。
+
+    verified 语义（阶段 B）：domain_status 里 verified:false 的域名仍在白名单内，
+    但单独记入 unverified——溯源命中它们时只发 WARN，不判 FAIL。
+    """
     p = os.path.join(REFS, "jurisdictions.yaml")
     data = _load_yaml(p)
     out = {}
@@ -89,8 +92,14 @@ def load_registry():
         return out
     for j in data.get("jurisdictions") or []:
         code = str(j.get("code", "")).upper()
+        domains = [d.lower().strip() for d in (j.get("official_domains") or []) if d]
+        unverified = []
+        for ds in (j.get("domain_status") or []):
+            if isinstance(ds, dict) and ds.get("verified") is False:
+                unverified.append(str(ds.get("domain", "")).lower().strip())
         out[code] = {
-            "domains": [d.lower().strip() for d in (j.get("official_domains") or []) if d],
+            "domains": domains,
+            "unverified": unverified,
             "regimes": [r for r in (j.get("exclusive_regimes") or []) if r],
             "coverage": j.get("coverage"),
         }
@@ -230,13 +239,14 @@ def check(text, serious=False, states=None, registry=None, verbose_notes=None):
     # ---- 11 正向来源溯源 -------------------------------------------------
     cited = cited_domains(text)
     if states:
-        allowed, missing = [], []
+        allowed, unverified, missing = [], [], []
         for st in states:
             info = registry.get(st)
             if not info or not info.get("domains"):
                 missing.append(st)
                 continue
             allowed.extend(info["domains"])
+            unverified.extend(info.get("unverified") or [])
         if missing:
             add("11 辖区来源溯源", True,
                 f"WARN: {missing} 未在注册表找到 official_domains，跳过其白名单", level="WARN")
@@ -248,6 +258,12 @@ def check(text, serious=False, states=None, registry=None, verbose_notes=None):
         if bad_dom:
             detail += f" 非本辖区/联邦/interstate 域名={sorted(set(bad_dom))[:6]}"
         add("11 辖区来源溯源", not bad_dom, detail)
+
+        # 11b 未核验域名只给 WARN（阶段 B：domain_status.verified=false）
+        hit_unver = sorted({d for d in cited if unverified and domain_allowed(d, unverified)})
+        add("11b 域名核验状态", True,
+            ("WARN: 引用未核验域名=" + ",".join(hit_unver[:6])) if hit_unver else "全部来源域名已核验",
+            level=("WARN" if hit_unver else "PASS"))
 
         # ---- 12 他州专有制度（仅 WARN） ---------------------------------
         others = []
@@ -352,7 +368,7 @@ def self_test():
                       "加州居民", "CA FTB")
     r = check(ca_bad, states=["CA"], registry=registry)
     fails = _has_fail(r)
-    print("\n=== 夹具 3：CA 回答引用 NY 域名（应 FAIL） ===")
+    print("\n=== 夹具 3：CA 回答引用 NY 域名 [EXPECTED-FAIL] ===")
     for n, s, d in r:
         print(f"  [{s}] {n} {d}")
     if "11 辖区来源溯源" not in fails:
@@ -380,7 +396,7 @@ def self_test():
                                   "## 3. 分析\n对比他州时提到 Gross Income Tax 一词，但来源仍为 NY 官方。")
     r = check(warn_case, states=["NY"], registry=registry)
     fails = _has_fail(r)
-    print("\n=== 夹具 5：他州制度名（应仅 WARN，不 FAIL） ===")
+    print("\n=== 夹具 5：他州制度名 [EXPECTED-WARN] ===")
     for n, s, d in r:
         print(f"  [{s}] {n} {d}")
     if fails:
@@ -393,7 +409,7 @@ def self_test():
     bad = (ny.replace("https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm", "")
              .replace("https://dos.ny.gov/beneficial-ownership-disclosure-frequently-asked-questions", ""))
     r = check(bad, states=["NY"], registry=registry)
-    print("\n=== 夹具 6：缺来源 URL（应 FAIL） ===")
+    print("\n=== 夹具 6：缺来源 URL [EXPECTED-FAIL] ===")
     for n, s, d in r:
         print(f"  [{s}] {n} {d}")
     if "4 来源含URL" not in _has_fail(r):
@@ -404,7 +420,7 @@ def self_test():
     ser = ny.replace("## 4. 下一步行动\n核对官方页并留存访问记录。",
                      "## 4. 下一步行动\n收到审计通知后先核对官方页，哈哈。")
     r = check(ser, states=["NY"], registry=registry)
-    print("\n=== 夹具 7：含“审计”+ 笑点（应 FAIL） ===")
+    print("\n=== 夹具 7：含“审计”+ 笑点 [EXPECTED-FAIL] ===")
     for n, s, d in r:
         print(f"  [{s}] {n} {d}")
     if "10 严肃模式零笑点" not in _has_fail(r):
@@ -427,8 +443,6 @@ def main():
         i = args.index("--state")
         if i + 1 < len(args):
             states = [s.strip() for s in args[i + 1].split(",") if s.strip()]
-    if "--non-ny" in args and not states:      # 兼容旧别名
-        states = ["NY"]
 
     files, skip = [], False
     for a in args:

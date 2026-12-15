@@ -124,18 +124,20 @@ agent_created: true
 
 | 脚本 | 作用 |
 |---|---|
-| `evals/scripts/validate_catalog.py [--apply] [--lenient]` | catalog 覆盖标签机检（判据 v3）：文件存在、`facts.md` 存在、frontmatter 完整、≥1 深链（排除首页/语言首页）、含"第二来源/交叉核对"段、**独占文件**（至少 1 个文件只被本行引用；不动点迭代求解）；`--apply` 就地同步标签并写 `evals/generated/label-history.tsv` 审计；`--lenient` 关闭独占条件（不推荐） |
-| `evals/scripts/validate_output.py <answer.md> [--serious] [--state X[,Y]] [--self-test]` | 答案静态硬约束 + **正向来源溯源**隔离检查 |
-| `evals/scripts/check_staleness.py [--soon N]` | `review_by` 过期 / 缺 frontmatter / 日期自相矛盾 / 注册表与州包日期错配 |
-| `evals/scripts/scan_hardcoded.py` | 全量扫描主题文件里不该写死的税率/金额/期限（`facts.md` 与 `inventory-log.md` 豁免） |
+| `evals/scripts/validate_catalog.py [--apply]` | catalog **主题标签**机检（判据 v4）：只判"标专题级的行有无主题专文 + 文件存在 + frontmatter 完整"。覆盖档位在包层、质量在断言层，本脚本都不判；`--apply` 把不合格的专题级降为导航级并写审计 |
+| `evals/scripts/validate_claims.py [--apply]` | **断言层质量**机检：A 级三条件（专属非首页 URL + 主题路径对应 + inventory-log 实际打开摘录）；不满足降 C；否定性存在断言无官方清单降 D；写 `evals/generated/claim-downgrades.tsv` |
+| `evals/scripts/validate_output.py <answer.md> [--serious] [--state X[,Y]] [--self-test]` | 答案静态硬约束 + **正向来源溯源**；`domain_status.verified=false` 的域名只给 WARN |
+| `evals/scripts/check_staleness.py [--soon N]` | `review_by` 过期 / 缺 frontmatter / 日期自相矛盾 / 注册表与州包日期错配（review_by 已按州波动程度错开） |
+| `evals/scripts/scan_hardcoded.py` | 全量扫描主题文件里不该写死的税率/金额/期限（`facts.md`、`inventory-log.md`、`pack-data.yaml` 豁免） |
 | `evals/scripts/gen_cross_cases.py` | 生成跨州评测用例到 `evals/generated/` |
-| `evals/scripts/scaffold_state.py` | 生成新州包骨架（**只建骨架，不写规则内容**） |
+| `evals/scripts/gen_batch_pack.py [--check]` | 从每州 `states/<st>/pack-data.yaml` 生成精简包；`--check` 校验生成可重复性 |
+| `evals/scripts/scaffold_state.py [--from-registry CODE]` | 生成新州包骨架（**只建骨架，不写规则内容**）；`--from-registry` 从注册表读名称与 local_layer；含 `special-<name>.md` 扩展槽 |
 
 评测集：`evals/states/<st>-test-cases.md`（19 州：9 标准包 + 10 精简包）、`evals/generated/`（跨州生成用例，脚本产出）、`evals/regression-cases.md`（历史错误的回归检验）、`evals/humor-cases.md`（幽默位置与严肃归零）、`evals/BLIND_REVIEW.md`（人工盲审流程，静态 PASS 不能替代语义 PASS）。
 
 ## 8. 维护约定
 
 - 改任何一个州的规则 → 同时更新该州 `facts.md`（断言+来源+tier+日期）与 `last_verified`；跨州事实改 `interstate/`。
-- 新增辖区顺序：注册表登记 → 建骨架（标准包用 `scaffold_state.py`，精简包用 `gen_batch_pack.py` 从 `evals/scripts/data/batch2.yaml` 生成）→ 写内容 → 建 `facts.md` → 跑三个脚本 → 定 `coverage` 档。
+- 新增辖区顺序：注册表登记（含 sst_status / income_tax_type / convenience_rule / domain_status / local_layer 三态）→ 建骨架（标准包用 `scaffold_state.py --from-registry <code>`，精简包新建 `states/<st>/pack-data.yaml` 再跑 `gen_batch_pack.py`）→ 写内容 → 建 `facts.md` → 跑机检（validate_catalog + validate_claims + validate_output + staleness + scan_hardcoded + gen --check）→ 定 `coverage` 档。跨州事实同步 `interstate/`。
 - 不为了过脚本而堆链接或堆关键词；机检不过时先怀疑内容，再怀疑阈值。
 - `inventory-log.md` 是历史证据，只追加、不改写。

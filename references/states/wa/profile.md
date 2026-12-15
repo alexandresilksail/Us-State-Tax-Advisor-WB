@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "州级税种结构、居民/非居民认定、地方层是否存在（与 jurisdictions.yaml 的 local_layer 对齐）；ESSB 6346（高收入个税 + 可选择 PTE 税）的诉讼进展；ESSB 5813 遗产税调整的实施细则"
 ---
 

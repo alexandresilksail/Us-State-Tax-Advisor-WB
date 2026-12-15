@@ -1,0 +1,61 @@
+meta:
+  schema_version: 1
+  pack_type: pilot_basic
+  verified_date: '2026-12-15'
+  review_by: '2027-06-15'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 试点辖区；来源均为 2026-12-15 实际打开的官方页。
+state:
+  code: OR
+  name_en: Oregon
+  name_zh: 俄勒冈州
+  tax_agency:
+    name: Oregon Department of Revenue
+    url: https://www.oregon.gov/dor
+  reg_agency:
+    name: Oregon Secretary of State
+    url: https://sos.oregon.gov
+    verified: false
+  local_layer:
+  - local_property
+  - local_gross_receipts
+  exclusive_regimes:
+  - Corporate Activity Tax (CAT, OR)
+  - no general sales tax
+  income:
+    has: true
+    note: OR 有个人所得税且与联邦税基紧密衔接；无一般销售税，故个税是州一般基金主要来源。
+    urls:
+    - https://www.oregon.gov/dor/programs/individuals/pages/income-tax.aspx
+  sales:
+    has: false
+    note: OR **无一般销售/使用/交易税**（官方明示）；仅对州外购买的新车征 vehicle use tax（上牌前缴纳）。替代性企业税为 Corporate Activity Tax（毛收入税）。
+    urls:
+    - https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx
+  business:
+    special:
+    - Corporate Activity Tax (CAT)
+    note: OR 有 Corporate Activity Tax（对毛收入征收，2020 起）与公司 excise/income tax；地方另有 Portland Business License、Multnomah County
+      BIT 等（见 local-overview）。
+    urls:
+    - https://www.oregon.gov/dor/programs/businesses/pages/corporate-activity-tax.aspx
+  entity:
+    note: 实体注册归 Secretary of State；税务归 Department of Revenue，两条线分开。
+    urls:
+    - https://sos.oregon.gov/business
+  payroll:
+    note: 有州预扣（withholding）；UI 归 Oregon Employment Department；另有 TriMet/Lane 等交通区 self-employment tax（地方层）。
+    urls:
+    - https://www.oregon.gov/dor/programs/businesses/pages/withholding.aspx
+  pitfalls:
+  - 因 OR 无销售税就断言无企业税负（有 CAT 与公司税）
+  - 把 vehicle use tax 当成一般销售税
+  - 忽略 Portland/Multnomah 等地方企业税
+  keywords:
+  - Oregon no sales tax
+  - Oregon Corporate Activity Tax
+  - Oregon vehicle use tax
+  numbers: []
+  unverified:
+  - OR CAT 门槛与税率（按 DOR 现查）
+  - 地方企业税（Portland Business License / Multnomah BIT）的具体规则

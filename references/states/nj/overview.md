@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-06-15"
 watch: "各税种是否仍在该州存在、州机关是否改组、税种归属层级"
 ---
 
@@ -14,7 +14,7 @@ New Jersey Division of Taxation；Division of Revenue and Enterprise Services（
 
 ## 关键概念（回答时逐项核实）
 - 新州有 Gross Income Tax（州个人所得税）
-- Convenience of the Employer sourcing rule 对非居民远程工作征税（新州官方规则）
+- 有条件性（对等性）Convenience of the Employer sourcing rule：对同样设便利规则之州的非居民沿用其居民州规则（P.L.2023 c.125）
 - 有 Inheritance Tax，但 Estate Tax 自 2018-01-01 起不再征收
 - 与 PA 有 Reciprocal Income Tax Agreement（跨州通勤）
 - 地方层为市/县房产税 + Property Tax Relief 项目（ANCHOR/Stay NJ/Senior Freeze）
@@ -29,7 +29,7 @@ New Jersey Division of Taxation；Division of Revenue and Enterprise Services（
 
 ## 已知易错点（Known pitfalls）
 1. 误以为新州有 estate tax——2018 起取消；但仍有 inheritance tax
-2. 把 Convenience of the Employer 当成纽约专属——新州有自己规则
+2. 把 NJ 便利规则说成 NY 式一律归属或说成完全没有——两种都错，须写有条件性/对等性
 3. 忽略 PA/NJ reciprocal agreement
 4. 把联邦 BOI 写成新州州法
 

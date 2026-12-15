@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-09
-review_by: 2027-06-09
+review_by: "2027-09-15"
 watch: "州级税种结构、居民/非居民认定、地方层是否存在（与 jurisdictions.yaml 的 local_layer 对齐）"
 ---
 

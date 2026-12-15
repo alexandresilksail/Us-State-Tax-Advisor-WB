@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-09-15"
 watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符"
 ---
 
@@ -8,7 +8,7 @@ watch: "专题条目与深链可用性、覆盖标签是否与内容深度相符
 
 本文件是**佛罗里达州的分区目录**，由全局索引 `../../jurisdictions.yaml` 链接至此。主干来自本次实际命中的官方服务清单（证据见 `../fl/inventory-log.md`），再补充商业服务机构常见主题。表格内"文件"列路径（如 `fl/xxx.md`）相对 `references/` 目录。
 
-> 三档状态的可机检定义与机检命令以全局索引 `../../jurisdictions.yaml` 为准；本分区沿用同一套判据。判据 v3（2026-12-11）：深链 ≥1 + 引用文件含“第二来源/交叉核对”段 + **独占文件**（该行至少引用 1 个只被本行引用的文件；机制见 `evals/scripts/validate_catalog.py`）。地方层见 `fl/profile.md`（`local_layer: [local_sales, local_property]`）。佛州无州个人所得税（no state individual income tax）为本州核心州情；reemployment tax 归 DOR。
+> 三档状态的可机检定义与机检命令以全局索引 `../../jurisdictions.yaml` 为准；本分区沿用同一套判据。判据 v4：主题标签只表示"有无专文"——引用文件存在 + frontmatter 完整 + 至少 1 篇主题专文；质量在断言层由 validate_claims.py 评定，覆盖档位由 jurisdictions.yaml 登记。地方层见 `fl/profile.md`（`local_layer: [local_sales, local_property]`）。佛州无州个人所得税（no state individual income tax）为本州核心州情；reemployment tax 归 DOR。
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 last_verified: 2026-12-11
-review_by: 2027-06-11
+review_by: "2027-09-15"
 watch: "麻州高收入附加税（surtax）门槛与税率、基准税率；遗产税免税额；deeds excise 计价单位；地方房产税（Proposition 2½）规则"
 ---
 
@@ -23,7 +23,7 @@ watch: "麻州高收入附加税（surtax）门槛与税率、基准税率；遗
 | A5 | 麻州地方层主要是**房产税**（按市镇征收，受 Proposition 2½ 约束）；**无地方个人所得税** | https://www.mass.gov/guides/massachusetts-property-taxes | B | 2026-12-11 | 2027-06 |
 | A6 | 麻州的带薪家事假（PFML）由**独立机关 Department of Family and Medical Leave** 主管，**不等于** UI 或工伤 | https://www.mass.gov/guides/employer-tax-obligations | A | 2026-12-11 | 2027-06 |
 | A7 | 麻州 UI 由 DUA 主管、工伤由 DIA 主管，**两者是不同机关、不同制度** | https://www.mass.gov/guides/employer-tax-obligations | A | 2026-12-11 | 2027-06 |
-| A8 | 麻州实体设立、年报由 Secretary of the Commonwealth（Corporations Division）主管，**与税务申报是两条独立义务** | https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts | A | 2026-12-11 | 2027-06 |
+| A8 | 麻州实体设立、年报由 Secretary of the Commonwealth（Corporations Division）主管，**与税务申报是两条独立义务** | https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts | C | 2026-12-11 | 2027-06 |
 | A9 | 麻州个人所得税的**宪法/法定依据**见 M.G.L. c.62（附加税见 c.62 相关修正条款），制度变更须经立法 | https://www.mass.gov/lists/mass-general-laws-c65c | B | 2026-12-11 | 2027-06 |
 
 ## B. 数值型断言
@@ -32,7 +32,7 @@ watch: "麻州高收入附加税（surtax）门槛与税率、基准税率；遗
 
 | # | 断言 | 来源 | tier | 核验 | 复核 | 备注 |
 |---|---|---|---|---|---|---|
-| B1-1 | 基准税率、附加税门槛与附加税率、遗产税免税额、deeds excise 计价单位与费率，**均在 DOR 的 Tax Rates 页按税年公布** | https://www.mass.gov/service-details/massachusetts-tax-rates | A | 2026-12-11 | 2027-06 | 本包不固化 |
+| B1-1 | 基准税率、附加税门槛与附加税率、遗产税免税额、deeds excise 计价单位与费率，**均在 DOR 的 Tax Rates 页按税年公布** | https://www.mass.gov/service-details/massachusetts-tax-rates | C | 2026-12-11 | 2027-06 | 本包不固化 |
 | B1-2 | 遗产税的门槛近年经立法多次调整，**须查当前税年**，历史数值不得沿用 | https://www.mass.gov/guides/estate-tax | A | 2026-12-11 | 2027-06 | 高频出错点 |
 
 ### B2 不固化（须现查，禁止凭记忆）

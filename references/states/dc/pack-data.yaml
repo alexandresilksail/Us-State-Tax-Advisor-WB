@@ -1,0 +1,56 @@
+meta:
+  schema_version: 1
+  pack_type: pilot_basic
+  verified_date: '2026-12-15'
+  review_by: '2027-06-15'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 试点辖区；来源均为 2026-12-15 实际打开的官方页。
+state:
+  code: DC
+  name_en: District of Columbia
+  name_zh: 哥伦比亚特区
+  tax_agency:
+    name: DC Office of Tax and Revenue (OTR)
+    url: https://otr.cfo.dc.gov
+  reg_agency:
+    name: DC Department of Licensing and Consumer Protection (DLCP)
+    url: https://dlcp.dc.gov
+    verified: false
+  local_layer: none
+  exclusive_regimes:
+  - state-local unified government
+  income:
+    has: true
+    note: DC 是州地合一的单一政府，个人所得税由 OTR 一级征管，无下属县/市的第二层地方所得税；居民按 D-40 申报，非居民按 D-40B 申请退税。
+    urls:
+    - https://otr.cfo.dc.gov/book/individual-income-tax-filing
+  sales:
+    has: true
+    note: DC 有销售与使用税（含对州外购物的 use tax，可报 FR-329）；地方层不另设市/县销售税（州地合一）。
+    urls:
+    - https://otr.cfo.dc.gov/page/sales-and-use-tax
+  business:
+    special: []
+    note: DC 企业层有公司所得税与 unincorporated business tax；因州地合一，不存在县/市级企业税叠加。
+    urls:
+    - https://otr.cfo.dc.gov/page/business-tax
+  entity:
+    note: 实体注册与执照归 DLCP（Basic Business License），税务归 OTR，两条线分开。
+    urls:
+    - https://dlcp.dc.gov
+  payroll:
+    note: 有预扣税，由 OTR 征管；UI 归 DC Department of Employment Services（DOES）。
+    urls:
+    - https://otr.cfo.dc.gov/page/employer-withholding
+  pitfalls:
+  - 按普通州的方式去找 DC 的县/市地方税层（DC 州地合一，无此层）
+  - 把联邦税当成 DC 税（OTR 与 IRS 分别标注）
+  - 忽略居住在 DC 但工作在 MD/VA 时的双边申报义务
+  keywords:
+  - DC individual income tax D-40
+  - DC Office of Tax and Revenue
+  - District Columbia state-local government tax
+  numbers: []
+  unverified:
+  - DC 个税具体税率表与标准扣除额（按年度 tax book 现查）
+  - unincorporated business tax 的适用门槛
