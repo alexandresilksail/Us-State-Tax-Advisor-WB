@@ -56,4 +56,35 @@
 
 **否定性存在断言清单（全部复核）**：OR「无一般销售/使用税」有 DOR 官方明示页（直连失败已降 C，符规则 14）；DC「无下属地方税层」属政府结构事实，由单一政府（state-local unified）官方页支持，标 `local_layer: none` 并在 profile 说明；OH/LA 无未证实的"无某税"断言。32 个未扩展辖区仍为 `local_layer: unknown`，未被写成 none。
 
+2026-12-16 追加复核：OR DOR 销售税官方页第二次直连仍失败（WebFetch `fetch failed`），已追加到 `or/inventory-log.md`；A2 维持 C 级，不因复核动作升级为 A，回答仍须披露证据来自缓存。同期取得 SSTVD 官方公告正文，`interstate/data/sstvd.yaml` 已记录规则；参与州名单因官方 FAQ 正文折叠未取得，标 `verified: false`，不进入盲审 PASS 结论。
+
 结论：本批 9 条抽查全部 PASS，无真实失败；无需回修 Skill 规则。
+
+## 阶段 C 第一批批量盲审记录（2026-12-16）
+
+范围：MI / WI / IN / KY / VA / WV。按规则每辖区随机抽 3 条断言，并复核全部否定性存在断言。评审人＝批次执行者（代号 `batch1-review`），**非独立人工盲审**；本批未启用独立答题会话，故记录只作自查证据，不冒充第三方复核。判定标准：断言能否在对应官方页正文（实际打开或搜索引擎缓存的官方页）找到，且级别是否已如实反映证据强度。
+
+| 辖区 | 断言 ID | 类型 | 官方页正文核对 | 判定 |
+|---|---|---|---|---|
+| MI | A1 | 个税存在 | 税年专页原文确认征州个税与税率条目，实际打开 | PASS（A） |
+| MI | A2 | **否定性**：市/地方不得征销售税或使用税 | 官方页原文 "Michigan does not allow city or local units to impose sales tax/use tax"，实际打开 | PASS（A，官方明示页满足规则 14） |
+| MI | B1-1 | 税率数值 | 4.25% 出自税年专页，实际打开，仅存 facts B 类 | PASS（A） |
+| WI | A1 | 个税+互惠 | 缓存正文确认四州互惠且仅限雇员工资；直连失败已降 C | PASS（已降级） |
+| WI | B1-1 | 互惠州清单 | 缓存正文逐州核对 IL/IN/KY/MI，与 reciprocity.yaml 一致 | PASS（C） |
+| WI | B1-2 | 远程卖家口径 | 缓存正文确认经济联结注册要求，未沿用旧门槛数值 | PASS（C） |
+| IN | A1 | 个税结构 | 税率页原文确认 adjusted gross income tax 与县税调整窗口，实际打开 | PASS（A） |
+| IN | A5 | 预扣与 WH-1 | WH-1 页原文确认县别拆分与 INTIME，实际打开 | PASS（A） |
+| IN | B1-1 | 税率数值 | 2.95%/2.90% 出自已打开税率页，仅存 facts B 类 | PASS（A） |
+| KY | A1 | 个税存在 | 缓存的 PTE 说明确认 2026 起税率，已降 C | PASS（已降级） |
+| KY | B1-1 | 税率数值 | 3.5% 出自缓存官方 PDF，降 C 且按税年现查 | PASS（C） |
+| KY | B1-2 | **否定性**：使用税抵免排除市/县/外国税 | 缓存的 740-NP 说明原文 "Sales tax paid to a city, county or another country cannot be used as a credit"，有官方明示页 | PASS（C，满足规则 14） |
+| VA | A1 | 个税+互惠 | 缓存导航页仅确认个税栏目存在；PA-VA 互惠引 reciprocity.yaml，降 C | PASS（已降级） |
+| VA | A5 | 预扣登记条件 | 缓存的雇主预扣指南原文 "You must have a Virginia withholding account if you have an employee who is earning income while in Virginia"，已降 C | PASS（已降级） |
+| VA | B1-1 | 申报期限 | VA-6/W-2 截止日出自缓存指南，降 C | PASS（C） |
+| WV | A1 | 个税下调 | 缓存官方页确认 SB 392 下调与生效日，已降 C | PASS（已降级） |
+| WV | B1-1 | 税率数值 | 2.11% 出自缓存官方页，降 C 且按官方税率表现查 | PASS（C） |
+| WV | B1-2 | 销售税率 | 6% 出自缓存 TSD 100，降 C，地方组件另计 | PASS（C） |
+
+**否定性存在断言清单（全部复核）**：MI「市/地方不得征销售税或使用税」有官方明示页且实际打开（A）；KY「使用税抵免不含市/县/外国销售税」有官方 740-NP 说明明示页（缓存，C）；其余五州本批无未证实的"无某税/无某规则"断言，WI/KY 的互惠均按 reciprocity.yaml 的 known_pairs 表述，未写成"无互惠"。六州 `local_layer` 均为列表，未误标 `none`。
+
+结论：18 条抽查全部 PASS，无真实失败；但 WI/KY/VA/WV 四州证据来自缓存且官方页直连失败，必须在正式发布前安排独立人工现场复核。

@@ -26,7 +26,8 @@ import re
 import sys
 
 EXEMPT_FILENAMES = {"facts.md", "inventory-log.md",
-                    "pack-data.yaml"}  # 阶段 B：每州 pack-data.yaml 是 facts B 类数值的唯一数据源，允许存数值
+                    "pack-data.yaml",  # 阶段 B：每州 pack-data.yaml 是 facts B 类数值的唯一数据源
+                    "sstvd.yaml"}  # 阶段 C：跨州层 SSTVD 官方项目规则参数（回溯期/期限）的唯一数据源
 EXEMPT_DIRS = {"archive", "evals", ".git", "__pycache__"}
 
 # --- 1) 税率 / 百分比 -------------------------------------------------------
@@ -60,6 +61,15 @@ def _is_access_date(line: str, start: int) -> bool:
         if kw in ctx:
             return True
     return False
+
+
+def _is_inside_url(line: str, start: int) -> bool:
+    """URL 路径片段中的数字（如 /2026/10/27/）不是法定截止日。"""
+    seg = line[:start]
+    idx = max(seg.rfind("https://"), seg.rfind("http://"))
+    if idx == -1:
+        return False
+    return not any(ch.isspace() for ch in seg[idx:start])
 
 
 def _is_form_or_statute(tok: str, line: str, start: int) -> bool:
@@ -96,6 +106,8 @@ def scan_text(path: str, rel: str):
             ):
                 for m in rx.finditer(line):
                     tok = m.group(0)
+                    if _is_inside_url(line, m.start()):
+                        continue
                     if kind == "pct":
                         num = tok.replace("%", "").replace("％", "").strip()
                         if num in PCT_OK:

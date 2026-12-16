@@ -1,0 +1,70 @@
+meta:
+  schema_version: 1
+  pack_type: batch_basic
+  verified_date: '2026-12-16'
+  review_by: '2027-08-16'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 第一批；KY 官方页 WebFetch 直连失败，正文来自搜索引擎缓存的官方页。
+state:
+  code: KY
+  name_en: Kentucky
+  name_zh: 肯塔基州
+  tax_agency:
+    name: Kentucky Department of Revenue
+    url: https://revenue.ky.gov
+  reg_agency:
+    name: Kentucky Secretary of State
+    url: https://www.sos.ky.gov
+    verified: false
+  local_layer:
+  - occupational_license
+  - local_property
+  exclusive_regimes:
+  - Limited Liability Entity Tax (LLET)
+  income:
+    has: true
+    note: KY 征州个人所得税，税率按税年与最新立法现查（见 facts B1-1）；非居民与部分年度居民另用专门表格。
+    urls:
+    - https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
+  sales:
+    has: true
+    note: KY 征州销售与使用税，并为 SST full 成员；使用税抵免仅限他州州级销售税，市/县/外国销售税不可抵免（见 facts B1-2）。
+    urls:
+    - https://revenue.ky.gov/Business/Sales-Use-Tax/pages/default.aspx
+  business:
+    special:
+    - Limited Liability Entity Tax (LLET)
+    note: KY 企业层有公司所得税与 LLET；穿透实体须按官方说明申报相应表格，实体注册在 Secretary of State。
+    urls:
+    - https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
+  entity:
+    note: 实体设立与年报归 Secretary of State；税务登记、MyTaxes 账户与各项申报归 Department of Revenue。
+    urls:
+    - https://www.sos.ky.gov
+  payroll:
+    note: KY 雇主预扣经 MyTaxes 办理，预扣与销售/使用税各有单独申报频率；具体截止日按 DOR 税务日历现查。
+    urls:
+    - https://revenue.ky.gov/Documents/4-10-25%20Reminder%20Withholding%20and%20Sales%20%26%20Use%20Tax%20April%20Due%20Dates.pdf
+  pitfalls:
+  - 把 LLET 当成公司所得税的别名（两者并存、税基不同）
+  - 用他州销售税抵免 KY 使用税（官方明示市/县/外国税不可抵）
+  - 忽略地方 occupational license fee（按城市/县核）
+  keywords:
+  - Kentucky individual income tax rate HB 1
+  - Kentucky Limited Liability Entity Tax LLET
+  - Kentucky use tax credit state sales tax only
+  numbers:
+  - id: B1-1
+    assertion: KY 个人所得税一般税率（2026 税年起）
+    value: 3.5%（HB 1 自 2026-01-01 起适用）
+    url: https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
+    tier: C
+  - id: B1-2
+    assertion: KY 使用税税率与抵免边界
+    value: 6%；抵免仅限他州州级销售税，市/县/外国销售税不可抵
+    url: https://revenue.ky.gov/Forms/740-NP%20Packet%20Instructions%20(2025).pdf
+    tier: C
+  unverified:
+  - KY DOR 页面 WebFetch 直连失败，正文来自缓存，须现场复核
+  - LLET 税基、门槛与废止状态本包不作结论
+  - 地方 occupational license fee 的具体市镇清单未取得官方清单

@@ -1,0 +1,70 @@
+meta:
+  schema_version: 1
+  pack_type: batch_basic
+  verified_date: '2026-12-16'
+  review_by: '2027-05-16'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 第一批；IN 税率页与 WH-1 页已实际打开，其余为缓存正文。
+state:
+  code: IN
+  name_en: Indiana
+  name_zh: 印第安纳州
+  tax_agency:
+    name: Indiana Department of Revenue
+    url: https://www.in.gov/dor
+  reg_agency:
+    name: Indiana Secretary of State
+    url: https://www.in.gov/sos
+    verified: false
+  local_layer:
+  - county_income
+  - local_property
+  exclusive_regimes:
+  - Indiana adjusted gross income tax
+  income:
+    has: true
+    note: IN 征州 adjusted gross income tax，并按县加征县所得税；县税率按税年与 Departmental Notice #1 现查。
+    urls:
+    - https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3
+  sales:
+    has: true
+    note: IN 征州销售与使用税；县可另征 innkeeper's tax、food-and-beverage tax 等地方税种，按具体地点核。
+    urls:
+    - https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/corporate-sales-tax-history
+  business:
+    special:
+    - Adjusted gross income tax
+    note: IN 企业层有公司所得税与金融机构税等，实体注册在 SOS；销售税、预扣税与公司税账户经 INTIME 办理。
+    urls:
+    - https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/corporate-sales-tax-history
+  entity:
+    note: 实体设立与年报归 Secretary of State；税务登记与 INTIME 账户归 Department of Revenue。
+    urls:
+    - https://www.in.gov/sos
+  payroll:
+    note: IN 预扣包含州税与县税两部分，WH-1 须按县拆分，WH-3 为年度对账；电子申报门槛按官方现查。
+    urls:
+    - https://www.in.gov/dor/business-tax/withholding-income-tax/filing-a-wh-1
+  pitfalls:
+  - 把 IN 的 adjusted gross income tax 当成他州同名所得税的等同物
+  - 忽略县所得税与 WH-1 县别拆分要求
+  - 把州销售税率直接当客户适用税率（县地方税种另计）
+  keywords:
+  - Indiana adjusted gross income tax rate
+  - Indiana county income tax Departmental Notice 1
+  - Indiana WH-1 county withholding
+  numbers:
+  - id: B1-1
+    assertion: IN 个人所得税一般税率（2026 / 2027 税年）
+    value: 2026 为 2.95%；2027 调整为 2.90%
+    url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3
+    tier: A
+  - id: B1-2
+    assertion: IN 县所得税率调整窗口与最新税率来源
+    value: 县税率可于 1 月与 10 月调整；最新表见 Departmental Notice #1
+    url: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3
+    tier: A
+  unverified:
+  - IN SOS 实体注册页正文未取得，不据此下结论
+  - 县所得税具体税率清单按 Departmental Notice #1 现查
+  - IN 失业保险机关与工资基数未取得官方正文

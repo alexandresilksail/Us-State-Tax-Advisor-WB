@@ -1,7 +1,7 @@
 ---
-last_verified: 2026-12-11
-review_by: 2027-12-11
-watch: "跨州规则（互惠、抵免、来源认定、关联门槛、分摊）的上位法变动；SST 2027 Voluntary Disclosure Program（SSTVD）自 2027-01-01 窗口开启——细节待官方细则发布后写入，本版只登记存在性"
+last_verified: 2026-12-16
+review_by: 2027-03-16
+watch: "跨州规则（互惠、抵免、来源认定、关联门槛、分摊）的上位法变动；SSTVD 规则已由官方公告发布，详见 interstate/data/sstvd.yaml；参与州名单可变，须按官方页现查"
 ---
 
 # Interstate — Sales-Tax Nexus（销售税经济联结通用框架）
@@ -24,11 +24,12 @@ watch: "跨州规则（互惠、抵免、来源认定、关联门槛、分摊）
 - 生成口径：按注册表 `sst_status` 汇总即可——full 名单、associate 名单、none 名单都由注册表生成，新增辖区登记后自动纳入，无需改本文件。
 - 查询入口：https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs （Full / Associate Member States 官方列表）；远程卖家门槛总表：https://streamlinedsalestax.org/for-businesses/remote-seller-faqs
 
-### 2027 SST Voluntary Disclosure Program（SSTVD）— 观察项
+### SST 2027 有限回溯自愿披露计划（SSTVD）— 规则已发布，名单待现场核验
 
-- SST 理事会已公告 **2027 Voluntary Disclosure Program for Remote Sellers**，官方称 2027 窗口开启；公告见 https://www.streamlinedsalestax.org/ （News / Public Notices，访问 2026-12-15）。
-- **本版只登记存在性与大致时点（2027-01-01 起）**。参与州名单、回溯年限、豁免条件、申请窗口等细节**尚未取得官方细则正文**，不得据此给结论；回答涉及 VDA 时按"待官方细则"处理并指向 SST 官网。
-- 细节核实后须同步更新本段 `watch` 与注册表相关辖区条目。
+- **官方公告正文已取得**（访问 2026-12-16）：SST 理事会于 2026-10-27 公告，项目窗口 2027-01-01 至 2027-12-31；一份申请可覆盖多个参与州；回溯期、罚款与滞纳申报费豁免、申报与缴款期限、资格条件均以 `interstate/data/sstvd.yaml` 为唯一数据源，本文件不复制具体数值。公告：https://www.streamlinedsalestax.org/news-details/2026/10/27/streamlined-sales-tax-governing-board-announces-2027-voluntary-disclosure-program-for-remote-sellers
+- **参与状态与成员资格分层**：SST full 成员可自愿选择不参加；不得从 `jurisdictions.yaml` 的 `sst_status` 推断某州是否参加 SSTVD。参与州名单、回溯期与过渡规则均见 `interstate/data/sstvd.yaml`。
+- **名单未取得官方正文**：SST 官方 FAQ 页正文为折叠式，本轮只取得章节标题，未读出参与州名单；`sstvd.yaml` 中按二级来源记录的名单标 `verified: false`，只能作线索。回答时必须指向 SST 官方页现查，不得写成已核实结论；名单在 2027 年内可变（含迟后加入）。
+- **不得混淆**：SSTVD 不替代各州独立的 VDA 规则；资格逐州判断；不可匿名申请；税款与利息不自动豁免。未列入名单的州不等于"不参加"。
 
 ## 3. 市场平台法（marketplace facilitator laws）通用概念
 

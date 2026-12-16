@@ -1,0 +1,70 @@
+meta:
+  schema_version: 1
+  pack_type: batch_basic
+  verified_date: '2026-12-16'
+  review_by: '2027-07-16'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 第一批；WI 官方页 WebFetch 直连失败，正文来自搜索引擎缓存的官方页，全部按 C 级并可现场复核。
+state:
+  code: WI
+  name_en: Wisconsin
+  name_zh: 威斯康星州
+  tax_agency:
+    name: Wisconsin Department of Revenue
+    url: https://www.revenue.wi.gov
+  reg_agency:
+    name: Wisconsin Department of Financial Institutions
+    url: https://www.wdfi.org
+    verified: false
+  local_layer:
+  - local_sales
+  - local_property
+  exclusive_regimes:
+  - Corporation franchise tax
+  income:
+    has: true
+    note: WI 征州个人所得税；与 IL/IN/KY/MI 有工资类报酬互惠（见 interstate/data/reciprocity.yaml），其他州来源所得另有抵免机制；跨州见 interstate 层。
+    urls:
+    - https://www.revenue.wi.gov/Pages/FAQS/pcs-work.aspx
+  sales:
+    has: true
+    note: WI 征州销售与使用税，部分县另征县销售税；远程卖家与 marketplace provider 规则按官方现查，地方组件须按具体地址核。
+    urls:
+    - https://revenue.wi.gov/Pages/FAQS/pcs-topics.aspx
+  business:
+    special:
+    - Corporation franchise tax
+    note: WI 企业层有 corporation franchise or income tax；收入、销售与预扣均归 DOR 的 Income, Sales and Excise Tax 部门，实体注册另归 DFI。
+    urls:
+    - https://www.revenue.wi.gov/Pages/Contact/ise.aspx
+  entity:
+    note: 实体设立与年报归 DFI；税务登记、销售税许可与预扣账户归 DOR，两条线分开。
+    urls:
+    - https://www.wdfi.org
+  payroll:
+    note: WI 雇员预扣归 DOR，失业保险归 Department of Workforce Development；关闭企业须分别关闭 withholding、sales/use 与 income/franchise 账户。
+    urls:
+    - https://revenue.wi.gov/Pages/FAQS/ise-closebus.aspx
+  pitfalls:
+  - 把互惠当成覆盖所有所得类型（WI 官方明示仅限雇员工资类报酬）
+  - 把州销售税率当作客户适用税率（县组件须叠加）
+  - 漏掉关停企业时的多账户分别注销
+  keywords:
+  - Wisconsin reciprocity Illinois Indiana Kentucky Michigan
+  - Wisconsin county sales tax
+  - Wisconsin corporation franchise tax
+  numbers:
+  - id: B1-1
+    assertion: WI 工资类报酬互惠州
+    value: IL / IN / KY / MI；仅限雇员所得，不含财产出售、租金、彩票等
+    url: https://www.revenue.wi.gov/Pages/FAQS/pcs-work.aspx
+    tier: C
+  - id: B1-2
+    assertion: WI 远程卖家经济联结口径（官方页说明，历史门槛数值已随立法调整）
+    value: 按 revenue.wi.gov 远程卖家专章现查，不沿用旧门槛
+    url: https://revenue.wi.gov/Pages/FAQS/pcs-topics.aspx
+    tier: C
+  unverified:
+  - WI DOR 全部核心页 WebFetch 直连失败，正文均来自搜索引擎缓存，须现场复核
+  - 征县销售税的具体县清单与费率按 DOR 现查
+  - DFI 实体注册页与 DWD 失业保险页未取得正文

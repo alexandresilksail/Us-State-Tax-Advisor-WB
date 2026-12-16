@@ -1,0 +1,94 @@
+meta:
+  schema_version: 1
+  verified_date: '2026-12-16'
+  review_by: '2027-03-16'
+  source_of_truth: references/jurisdictions.yaml
+  rule: >-
+    SSTVD 参与状态与 SST 成员资格（jurisdictions.yaml 的 sst_status）是两个独立事实层。
+    full 成员可自愿选择不参加；不得用 sst_status 推断是否参加 SSTVD。
+    参与名单在 2027 年内可变，回答前必须回官方页现查。
+    status=unknown / verified=false 表示未取得官方正文，不等于"不参加"。
+  note: >-
+    本文件是跨州层数值与名单的唯一数据源（与 pack-data.yaml 同性质），
+    故允许保存回溯期、申报期限等官方项目规则参数；主题文档只引用本文件，不复制数值。
+
+program:
+  name: 2027 Streamlined Sales Tax Voluntary Disclosure Program (SSTVD)
+  approved_by: Streamlined Sales Tax Governing Board
+  approved_date: '2026-10-14'
+  announced_date: '2026-10-27'
+  window_start: '2027-01-01'
+  window_end: '2027-12-31'
+  application: 一份申请可选多个参与州；不可匿名申请
+  lookback_months: 24
+  lookback_rule: >-
+    一般为申请州有效登记日之前 24 个月；州法要求更长者从其规定；
+    回溯期不得早于该卖家在该州建立经济联结之日。
+  relief:
+    waived: 在州法允许范围内免除罚款与滞纳申报费
+    not_waived: 税款与利息不自动免除，仍应缴纳
+  filing_months_after_contract: 12
+  payment_days_after_bill: 30
+  registration_commitment_months: 24
+  eligibility_core:
+    - 义务仅因达到经济联结门槛而产生，在该州无实体存在
+    - 第三方仓库中由第三方代收代缴的库存不构成实体存在
+    - 申请时未在申请州注册，且 2018-06-21 之后未在该州注册过
+    - 未在该日期之后被该州联系要求注册、未收到审计通知、未处于审计或刑事调查中
+    - 未发生代收销售税但未上缴的情形，且此前未参加过 SSTVD
+  eligibility_note: 资格逐州判断；在其中部分州有注册并不排除在其他州申请
+  transition_exception:
+    applies_to: 2026-10-14 至 2026-12-31 之间通过 SSTRS 注册且满足其余全部条件的卖家
+    deadline: '2027-01-15'
+    lookback_rule: 回溯期为该卖家 SSTRS 登记日之前 24 个月
+  post_2027: >-
+    初始项目至 2027-12-31 结束，除非理事会投票延长；
+    Tennessee 作为 associate 成员在项目结束后继续提供，但仅限经济联结形成于申请前 72 个月内的卖家。
+  sources:
+    - title: Streamlined Sales Tax Governing Board Announces 2027 Voluntary Disclosure Program for Remote Sellers
+      url: https://www.streamlinedsalestax.org/news-details/2026/10/27/streamlined-sales-tax-governing-board-announces-2027-voluntary-disclosure-program-for-remote-sellers
+      visited: '2026-12-16'
+      verified: true
+      excerpt: >-
+        官方公告正文确认：窗口为 2027 年全年；一份申请可覆盖所有参与州；
+        一般 24 个月回溯；在州法允许范围内免除罚款与滞纳申报费；
+        最长 12 个月提交申报并缴款；申请人当前及此前均不得在申请州注册，
+        且不得代收销售税后未上缴；成员州参与为可选，部分州法可能要求更长回溯。
+    - title: SSTVD FAQ
+      url: https://www.streamlinedsalestax.org/for-businesses/sst-limited-lookback-program/sstvd-faq
+      visited: '2026-12-16'
+      verified: false
+      excerpt: >-
+        官方 FAQ 正文为折叠式，本次抓取只取得章节标题与问题列表，未取得参与州名单正文。
+        仅作为"存在该细则页"的证据，不作为参与州名单的已核实来源。
+
+participating_states:
+  as_of: '2026-12-02'
+  verified: false
+  source: https://www.streamlinedsalestax.org/for-businesses/sst-limited-lookback-program/sstvd-faq
+  secondary_sources:
+    - https://www.avalara.com/gb/en-gb/blog/sst-voluntary-disclosure-program-remote-sellers.html
+    - https://sales.tax/sales-tax-updates/streamlined-sales-tax-voluntary-disclosure-program-approved/
+  evidence_note: >-
+    名单由 SST 官方 FAQ 的二级来源转述记录；官方 FAQ 正文未取得，故 verified=false。
+    回答中只能作线索并指向官方页，不得写成"已核实的参与州结论"。
+  full_members:
+    - AR
+    - IN
+    - IA
+    - KS
+    - KY
+    - MI
+    - NE
+    - NJ
+    - NC
+    - OH
+    - OK
+    - SD
+    - UT
+    - VT
+  associate_members:
+    - TN
+  not_participating_note: >-
+    其余 SST 成员本版不列为参与者；但名单会变（新加入或迟后参加），
+    未列入不等于永久不参加，且不得据此给或不给 VDA 建议。

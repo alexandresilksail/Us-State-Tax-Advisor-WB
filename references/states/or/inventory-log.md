@@ -22,3 +22,4 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 | URL | 问题 | 处理 |
 |---|---|---|
 | https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | WebFetch 直连失败，正文来自搜索引擎缓存的官方页；须现场复核 | 只作线索；断言降 C/D，须现场复核 |
+| https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | 2026-12-16 第二次复核：WebFetch 仍返回 `fetch failed`（含加查询符变体），未能直连取得正文 | 维持 C 级，不升级为 A；现场复核仍未完成，回答须披露证据来自缓存 |

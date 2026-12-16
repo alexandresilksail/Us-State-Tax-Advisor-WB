@@ -1,0 +1,71 @@
+meta:
+  schema_version: 1
+  pack_type: batch_basic
+  verified_date: '2026-12-16'
+  review_by: '2027-09-16'
+  generator: evals/scripts/gen_batch_pack.py
+  note: 阶段 C 第一批；WV 官方页 WebFetch 直连失败，正文来自搜索引擎缓存的官方页。
+state:
+  code: WV
+  name_en: West Virginia
+  name_zh: 西弗吉尼亚州
+  tax_agency:
+    name: West Virginia State Tax Department
+    url: https://tax.wv.gov
+  reg_agency:
+    name: West Virginia Secretary of State
+    url: https://sos.wv.gov
+    verified: false
+  local_layer:
+  - local_sales
+  - local_property
+  - local_gross_receipts
+  exclusive_regimes:
+  - Business and Occupation Tax (BOT)
+  income:
+    has: true
+    note: WV 征州个人所得税，2026 年经立法全面下调并按官方税率表执行（见 facts B1-1）；与 OH/PA/MD/VA/KY 有工资类报酬互惠，按互惠数据文件逐对核。
+    urls:
+    - https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx/
+  sales:
+    has: true
+    note: WV 合并销售与使用税含州与地方组件；部分市镇的特殊区 excise tax 替代销售税，具体税率按官方现查。
+    urls:
+    - http://tax.wv.gov/BUSINESS/SALESANDUSETAX/Pages/SalesAndUseTax.aspx
+  business:
+    special:
+    - Business and Occupation Tax (BOT)
+    note: WV 企业层有公司净所得税、穿透实体税与 BOT；TSD 100 为官方商务税综合指南，实体注册另归 Secretary of State。
+    urls:
+    - http://tax.wv.gov/Documents/TSD/tsd100.pdf
+  entity:
+    note: 实体设立与年报归 Secretary of State；税务登记、MyTaxes 账户与 CST/IT 申报归 State Tax Department。
+    urls:
+    - https://sos.wv.gov
+  payroll:
+    note: WV 雇主预扣须于次月 15 日前缴纳并按季申报 IT-101Q；自 2027 税年起 W-2 等信息申报通过 IRIS 提交。
+    urls:
+    - https://tax.wv.gov/Business/Withholding/Pages/WithholdingTaxForms.aspx
+  pitfalls:
+  - 把 BOT 当成销售税或公司所得税的别名（三者并存、税基不同）
+  - 忽略合并销售税中的地方组件与特殊区 excise tax 替代关系
+  - 把工资互惠扩大到非工资所得
+  keywords:
+  - West Virginia 2026 income tax rate cut SB 392
+  - West Virginia Business and Occupation Tax BOT
+  - West Virginia combined sales and use tax local
+  numbers:
+  - id: B1-1
+    assertion: WV 2026 个人所得税调整后最低档税率
+    value: 2.11%（2026 年立法下调后，税率表按官方页现查）
+    url: https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx/
+    tier: C
+  - id: B1-2
+    assertion: WV 州销售税率（不含地方组件）
+    value: 6%（TSD 100 官方指南）
+    url: http://tax.wv.gov/Documents/TSD/tsd100.pdf
+    tier: C
+  unverified:
+  - WV 核心页 WebFetch 直连失败，正文来自缓存，须现场复核
+  - BOT 适用市镇清单与费率按各市官方现查
+  - 地方销售税叠加细节与 Secretary of State 注册页未取得正文

@@ -1,6 +1,6 @@
 meta:
   schema_version: 3
-  last_verified: '2026-12-15'
+  last_verified: '2026-12-16'
   coverage_legend:
     full: 完整州包，可走完整流程
     basic: 有基础州包但覆盖深度有限，回答须披露
@@ -12,6 +12,7 @@ meta:
     convenience_rule: 便利规则类型（own/conditional_reciprocal/none/unknown），附来源与 verified
     reciprocity: 引用 interstate/data/reciprocity.yaml 的对应辖区条目
     sst_status: SST 成员资格（full/associate/none），附来源与 verified
+    sstvd: SSTVD 参与状态不写入本注册表；唯一数据源为 interstate/data/sstvd.yaml，与 sst_status 是两个独立事实层
 jurisdictions:
 - code: NY
   name_en: New York
@@ -1184,8 +1185,8 @@ jurisdictions:
 - code: IN
   name_en: Indiana
   name_zh: 印第安纳州
-  coverage: none
-  pack_path: ''
+  coverage: basic
+  pack_path: states/in
   agencies:
   - role: tax
     name: Indiana Department of Revenue
@@ -1198,30 +1199,35 @@ jurisdictions:
     url: https://www.in.gov/dwd/indiana-unemployment/employers
   official_domains:
   - in.gov
-  local_layer: unknown
+  local_layer:
+  - county_income
+  - local_property
   exclusive_regimes: []
   sst_status:
     status: full
-    source: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs
-    verified: true
-  last_verified: '2026-12-11'
+    source: https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs
+    verified: false
+    note: 据 SST 官方 Full/Member States 列表（搜索命中 2026-12-16）；现场复核待补
+  last_verified: '2026-12-16'
   domain_status:
   - domain: in.gov
-    verified: false
+    verified: true
   income_tax_type:
-    type: unknown
-    source: https://www.in.gov/dor
-    verified: false
+    type: flat
+    source: https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3
+    verified: true
   convenience_rule:
     type: unknown
-    source: https://www.in.gov/dor
+    source: ''
     verified: false
+    note: 阶段 C 第一批未研究便利规则；不得据此下结论
   reciprocity:
     ref: interstate/data/reciprocity.yaml
     status: known_pairs
     pairs:
     - PA-IN
-    verified: false
+    verified: true
+  review_by: '2027-05-16'
 - code: KS
   name_en: Kansas
   name_zh: 堪萨斯州
@@ -1271,8 +1277,8 @@ jurisdictions:
 - code: KY
   name_en: Kentucky
   name_zh: 肯塔基州
-  coverage: none
-  pack_path: ''
+  coverage: basic
+  pack_path: states/ky
   agencies:
   - role: tax
     name: Kentucky Department of Revenue
@@ -1287,13 +1293,17 @@ jurisdictions:
   - revenue.ky.gov
   - kentucky.gov
   - kcc.ky.gov
-  local_layer: unknown
+  - sos.ky.gov
+  local_layer:
+  - occupational_license
+  - local_property
   exclusive_regimes: []
   sst_status:
     status: full
-    source: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs
-    verified: true
-  last_verified: '2026-12-11'
+    source: https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs
+    verified: false
+    note: 据 SST 官方 Full/Member States 列表（搜索命中 2026-12-16）；现场复核待补
+  last_verified: '2026-12-16'
   domain_status:
   - domain: revenue.ky.gov
     verified: false
@@ -1301,20 +1311,24 @@ jurisdictions:
     verified: false
   - domain: kcc.ky.gov
     verified: false
+  - domain: sos.ky.gov
+    verified: false
   income_tax_type:
-    type: unknown
-    source: https://revenue.ky.gov/Pages/index.aspx
+    type: flat
+    source: https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
     verified: false
   convenience_rule:
     type: unknown
-    source: https://revenue.ky.gov/Pages/index.aspx
+    source: ''
     verified: false
+    note: 阶段 C 第一批未研究便利规则；不得据此下结论
   reciprocity:
     ref: interstate/data/reciprocity.yaml
     status: known_pairs
     pairs:
     - IL-KY
-    verified: false
+    verified: true
+  review_by: '2027-08-16'
 - code: LA
   name_en: Louisiana
   name_zh: 路易斯安那州
@@ -1465,8 +1479,8 @@ jurisdictions:
 - code: MI
   name_en: Michigan
   name_zh: 密歇根州
-  coverage: none
-  pack_path: ''
+  coverage: basic
+  pack_path: states/mi
   agencies:
   - role: tax
     name: Department of Treasury - Business Taxes
@@ -1479,30 +1493,35 @@ jurisdictions:
     url: https://www.michigan.gov/leo/0,5863,7-336-94422_97241---,00.html
   official_domains:
   - michigan.gov
-  local_layer: unknown
+  local_layer:
+  - city_income
+  - local_property
   exclusive_regimes: []
   sst_status:
     status: full
-    source: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs
-    verified: true
-  last_verified: '2026-12-11'
+    source: https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs
+    verified: false
+    note: 据 SST 官方 Full/Member States 列表（搜索命中 2026-12-16）；现场复核待补
+  last_verified: '2026-12-16'
   domain_status:
   - domain: michigan.gov
-    verified: false
+    verified: true
   income_tax_type:
-    type: unknown
-    source: https://www.michigan.gov/taxes/0,4676,7-238-43519---,00.html
-    verified: false
+    type: flat
+    source: https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance
+    verified: true
   convenience_rule:
     type: unknown
-    source: https://www.michigan.gov/taxes/0,4676,7-238-43519---,00.html
+    source: ''
     verified: false
+    note: 阶段 C 第一批未研究便利规则；不得据此下结论
   reciprocity:
     ref: interstate/data/reciprocity.yaml
     status: known_pairs
     pairs:
     - IL-MI
-    verified: false
+    verified: true
+  review_by: '2027-06-16'
 - code: MN
   name_en: Minnesota
   name_zh: 明尼苏达州
@@ -2363,8 +2382,8 @@ jurisdictions:
 - code: VA
   name_en: Virginia
   name_zh: 弗吉尼亚州
-  coverage: none
-  pack_path: ''
+  coverage: basic
+  pack_path: states/va
   agencies:
   - role: tax
     name: Virginia Department of Taxation
@@ -2379,13 +2398,18 @@ jurisdictions:
   - tax.virginia.gov
   - virginia.gov
   - doli.virginia.gov
-  local_layer: unknown
+  - scc.virginia.gov
+  local_layer:
+  - local_sales
+  - local_property
+  - occupational_license
   exclusive_regimes: []
   sst_status:
     status: none
-    source: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs
-    verified: true
-  last_verified: '2026-12-11'
+    source: https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs
+    verified: false
+    note: 据 SST 官方 Full/Member States 列表（搜索命中 2026-12-16）；现场复核待补
+  last_verified: '2026-12-16'
   domain_status:
   - domain: tax.virginia.gov
     verified: false
@@ -2393,20 +2417,24 @@ jurisdictions:
     verified: false
   - domain: doli.virginia.gov
     verified: false
+  - domain: scc.virginia.gov
+    verified: false
   income_tax_type:
-    type: unknown
-    source: https://tax.virginia.gov
+    type: graduated
+    source: https://www.tax.virginia.gov/forms/?search=763&year=All&category=1&page=1
     verified: false
   convenience_rule:
     type: unknown
-    source: https://tax.virginia.gov
+    source: ''
     verified: false
+    note: 阶段 C 第一批未研究便利规则；不得据此下结论
   reciprocity:
     ref: interstate/data/reciprocity.yaml
     status: known_pairs
     pairs:
     - PA-VA
-    verified: false
+    verified: true
+  review_by: '2027-06-20'
 - code: VT
   name_en: Vermont
   name_zh: 佛蒙特州
@@ -2456,8 +2484,8 @@ jurisdictions:
 - code: WI
   name_en: Wisconsin
   name_zh: 威斯康星州
-  coverage: none
-  pack_path: ''
+  coverage: basic
+  pack_path: states/wi
   agencies:
   - role: tax
     name: Wisconsin Department of Revenue - Businesses
@@ -2472,13 +2500,16 @@ jurisdictions:
   - revenue.wi.gov
   - wisconsin.gov
   - dwd.wisconsin.gov
-  local_layer: unknown
+  local_layer:
+  - local_sales
+  - local_property
   exclusive_regimes: []
   sst_status:
     status: full
-    source: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs
-    verified: true
-  last_verified: '2026-12-11'
+    source: https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs
+    verified: false
+    note: 据 SST 官方 Full/Member States 列表（搜索命中 2026-12-16）；现场复核待补
+  last_verified: '2026-12-16'
   domain_status:
   - domain: revenue.wi.gov
     verified: false
@@ -2487,24 +2518,26 @@ jurisdictions:
   - domain: dwd.wisconsin.gov
     verified: false
   income_tax_type:
-    type: unknown
-    source: https://www.revenue.wi.gov/Pages/Businesses/home.aspx
+    type: graduated
+    source: https://www.revenue.wi.gov/Pages/FAQS/pcs-work.aspx
     verified: false
   convenience_rule:
     type: unknown
-    source: https://www.revenue.wi.gov/Pages/Businesses/home.aspx
+    source: ''
     verified: false
+    note: 阶段 C 第一批未研究便利规则；不得据此下结论
   reciprocity:
     ref: interstate/data/reciprocity.yaml
     status: known_pairs
     pairs:
     - IL-WI
-    verified: false
+    verified: true
+  review_by: '2027-07-16'
 - code: WV
   name_en: West Virginia
   name_zh: 西弗吉尼亚州
-  coverage: none
-  pack_path: ''
+  coverage: basic
+  pack_path: states/wv
   agencies:
   - role: tax
     name: West Virginia Tax Division
@@ -2519,13 +2552,18 @@ jurisdictions:
   - tax.wv.gov
   - wv.gov
   - labor.wv.gov
-  local_layer: unknown
+  - sos.wv.gov
+  local_layer:
+  - local_sales
+  - local_property
+  - local_gross_receipts
   exclusive_regimes: []
   sst_status:
     status: full
-    source: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs
-    verified: true
-  last_verified: '2026-12-11'
+    source: https://www.streamlinedsalestax.org/for-businesses/remote-seller-faqs
+    verified: false
+    note: 据 SST 官方 Full/Member States 列表（搜索命中 2026-12-16）；现场复核待补
+  last_verified: '2026-12-16'
   domain_status:
   - domain: tax.wv.gov
     verified: false
@@ -2533,20 +2571,24 @@ jurisdictions:
     verified: false
   - domain: labor.wv.gov
     verified: false
+  - domain: sos.wv.gov
+    verified: false
   income_tax_type:
-    type: unknown
-    source: https://tax.wv.gov/Pages/default.aspx
+    type: graduated
+    source: https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx/
     verified: false
   convenience_rule:
     type: unknown
-    source: https://tax.wv.gov/Pages/default.aspx
+    source: ''
     verified: false
+    note: 阶段 C 第一批未研究便利规则；不得据此下结论
   reciprocity:
     ref: interstate/data/reciprocity.yaml
     status: known_pairs
     pairs:
     - PA-WV
-    verified: false
+    verified: true
+  review_by: '2027-09-16'
 - code: WY
   name_en: Wyoming
   name_zh: 怀俄明州
