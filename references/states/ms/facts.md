@@ -9,13 +9,6 @@ watch: "断言是否仍成立；B 类数值是否需按税年刷新"
 
 | ID | 断言 | 来源 | tier | 核验日 | 复核 |
 |---|---|---|---|---|---|
-| A1 | 个税：MS DOR 设 Individual Income Tax 专章（申报、退税、表格、公告）。 | https://www.dor.ms.gov/individual | C | 2026-12-11 | 2027-06-11 |
-| A2 | 销售与使用税：MS DOR 设 Sales & Use Tax 专章（含税率与入门说明）；地方层另有市/县加征，按官方税率表现查。 | https://www.dor.ms.gov/business/sales-and-use-tax | C | 2026-12-11 | 2027-06-11 |
-| A3 | 企业层税与注册：MS **有** 公司所得税（corporate income tax）**与 franchise tax（按在州内投入/使用的资本额计征，与所得税合并申报）**——官方 Form 83-105/83-110 说明与法案文本均明文；旧版"无 franchise tax"系错误断言，已更正。franchise tax 依 2024 SB2989 逐步下调，具体废止时点与税率按官方现查。 | https://www.dor.ms.gov/sites/default/files/tax-forms/business/83100248.pdf | C | 2026-12-15 | 2027-06-11 |
-| A4 | 实体注册与年度义务：实体设立与年报归州务卿；税务登记归 MS DOR。**注意：SOS 页本轮仅确认域名可达、未取得正文，本行属单源、标待核实** | https://www.sos.ms.gov | C | 2026-12-15 | 2027-06-11 |
-| A5 | 预扣与劳动税：有州预扣税；UI 归州就业保障部门，入口以官方现查。 | https://www.dor.ms.gov/individual | C | 2026-12-11 | 2027-06-11 |
-| D1 | MS 地方销售税的层级（市/县）与是否有地方所得税 | 缺官方税种清单：本轮未取得 MS 地方所得税存废的官方明示页 | D | 2026-12-15 | 2027-06-11 |
-| D2 | MS 个税税率结构与现行税率 | 数值须按税年现查，本包不固化 | D | 2026-12-15 | 2027-06-11 |
 
 ## 使用规则
 

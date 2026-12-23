@@ -22,3 +22,9 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 | URL | 问题 | 处理 |
 |---|---|---|
 | https://dlcp.dc.gov | 域名可达但本轮未取得正文（实体注册页） | 只作线索；断言降 C/D，须现场复核 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-DC-A3-20261217-5a98a08f | A3 | https://otr.cfo.dc.gov/page/business-tax | 200 | 2026-12-17T03:12:10+00:00 | `7e608be280c925b4…` | Unincorporated Business Franchise taxpayers. |
+| EV-DC-A1-20261217-2b06efeb | A1 | https://otr.cfo.dc.gov/book/individual-income-tax-filing | 200 | 2026-12-17T03:11:58+00:00 | `f0a163f5bb65f96f…` | Individual Income Tax Filing / otr Skip to main content otr Office of Tax and Revenue OTR to Hold Annual Tax Practitioner’s Institute Workshop on January 12, 20 |

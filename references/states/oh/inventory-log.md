@@ -22,3 +22,11 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 | URL | 问题 | 处理 |
 |---|---|---|
 | — | 本轮四核心主题页均取得正文；市镇清单页未逐一打开 | 只作线索；断言降 C/D，须现场复核 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-OH-B1-2-20261217-ee27b083 | B1-2 | https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities | 200 | 2026-12-17T03:14:18+00:00 | `e885aeabd19804f7…` | Commercial Activity Tax (CAT) IBM WebSphere Portal An official State of Ohio site. |
+| EV-OH-B1-1-20261217-ab6f225f | B1-1 | https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities | 200 | 2026-12-17T03:14:09+00:00 | `e885aeabd19804f7…` | Commercial Activity Tax (CAT) IBM WebSphere Portal An official State of Ohio site. |
+| EV-OH-A3-20261217-eee66f1f | A3 | https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities | 200 | 2026-12-17T03:14:00+00:00 | `e885aeabd19804f7…` | Commercial Activity Tax (CAT) IBM WebSphere Portal An official State of Ohio site. |
+| EV-OH-A2-20261217-10808e0a | A2 | https://tax.ohio.gov/business/sales-and-use-tax | 200 | 2026-12-17T03:13:53+00:00 | `819f45c18358e4f1…` | Businesses Resources for Government Resources for Professionals Resources for Researchers Help Center Search About Forms top-help odx-helplink-label top-search  |

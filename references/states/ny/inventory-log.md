@@ -90,3 +90,17 @@ watch: "已实际打开检查的页面清单与其访问日期，失败页需重
 |---|---|---|
 | https://developers.openai.com/codex/skills/ | 2026-12-09 | 通过官方搜索结果核对：`agents/openai.yaml` 的 `default_prompt` 位于 `interface:` 下，官方定义为 "Optional surrounding prompt to use the skill with"；同节还定义 `interface.display_name/short_description/icon_small/icon_large/brand_color`、`policy.allow_implicit_invocation`、`dependencies.tools` |
 | https://developers.openai.com/zh-Hans/plugins/build/skills | 2026-12-09 | 官方技能构建文档：每个技能一个目录、必须含 SKILL.md、frontmatter 只需 name/description；描述决定模型何时触发 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-NY-A8-20261217-f0f63aff | A8 | https://www.fincen.gov/boi | 200 | 2026-12-17T03:31:05+00:00 | `8aa2c226253049ea…` | FinCEN.gov Skip to main content An official website of the United States government Here’s how you know Here’s how you know The .gov means it’s official. |
+| EV-NY-A1-20261217-deccfe5d | A1 | https://www.tax.ny.gov/pit/file/default.htm | 200 | 2026-12-17T03:30:28+00:00 | `f4bdba578110ff59…` | file options Income tax filing resource center Check your refund Respond to a letter Businesses Businesses home Sales and use tax Withholding tax Corporation ta |
+| EV-NY-C3-20261217-5b342d16 | C3 | https://www.fincen.gov/boi | 200 | 2026-12-17T03:31:18+00:00 | `8aa2c226253049ea…` | FinCEN.gov Skip to main content An official website of the United States government Here’s how you know Here’s how you know The .gov means it’s official. |
+| EV-NY-C2-20261217-f01b0eb1 | C2 | https://www.tax.ny.gov/bus/multi/other.htm | 200 | 2026-12-17T03:31:14+00:00 | `66282b2fcdd8ca8e…` | Other taxes and reporting requirements Skip to main content Department of Taxation and Finance Search box Log in / Create account Primary navigation menu Online |
+| EV-NY-A9-20261217-b4a64f22 | A9 | https://www.fincen.gov/boi | 200 | 2026-12-17T03:31:08+00:00 | `8aa2c226253049ea…` | companies are exempt from the Beneficial Ownership Information (BOI) reporting requirements and therefore, are no longer required to file BOI reports. |
+| EV-NY-A6-20261217-02a03f8c | A6 | https://www.tax.ny.gov/pit/file/nonresident-faqs.htm | 200 | 2026-12-17T03:30:56+00:00 | `0f04cc534764db74…` | nonresident? |
+| EV-NY-A5-20261217-6623a398 | A5 | https://www.tax.ny.gov/pit/estate/etidx.htm | 200 | 2026-12-17T03:30:52+00:00 | `e886a3afa16f5ac8…` | Estate tax Skip to main content Department of Taxation and Finance Search box Log in / Create account Primary navigation menu Online services Online Services ho |
+| EV-NY-A4-20261217-03ac9b5f | A4 | https://www.tax.ny.gov/bus/ptet/ | 200 | 2026-12-17T03:30:46+00:00 | `1c52542445be2c51…` | PTET) Skip to main content Department of Taxation and Finance Search box Log in / Create account Primary navigation menu Online services Online Services home Ma |
+| EV-NY-A3-20261217-e8c81eb7 | A3 | https://www.tax.ny.gov/bus/mctmt/ | 200 | 2026-12-17T03:30:38+00:00 | `17a06a8b57f81a92…` | MCTMT) is imposed on certain employers and self-employed individuals engaging in business within the Metropolitan Commuter Transportation District (MCTD). |
+| EV-NY-A2-20261217-17a976b4 | A2 | https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm | 200 | 2026-12-17T03:30:33+00:00 | `06874996a9171550…` | Yonkers, and MCTMT Skip to main content Department of Taxation and Finance Search box Log in / Create account Primary navigation menu Online services Online Ser |

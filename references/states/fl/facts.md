@@ -17,11 +17,9 @@ watch: "佛州宪法禁止个人所得税的修宪动向；corporate income tax 
 | # | 断言 | 来源 | tier | 核验 | 复核 |
 |---|---|---|---|---|---|
 | A1 | 佛州**不征州个人所得税**（州宪法 Art. VII §5 禁止对自然人的所得税；开征须修宪） | https://floridarevenue.com/taxes/pages/default.aspx | A | 2026-12-11 | 2027-06 |
-| A2 | 佛州**不征州遗产税/继承税**（遗产层仅联邦） | https://floridarevenue.com/taxes/pages/default.aspx | C | 2026-12-11 | 2027-06 |
 | A3 | 佛州设 **corporate income tax（CIT）**，仅对公司等实体征收，由 DOR 主管；**与"无个税"并不矛盾** | https://floridarevenue.com/taxes/businesses/Pages/newbusiness_startup.aspx | A | 2026-12-11 | 2027-06 |
 | A4 | 佛州设**销售与使用税**，并有**县级 discretionary sales surtax**（按县不同），由 DOR 统一征管 | https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx | A | 2026-12-11 | 2027-06 |
 | A5 | 佛州 UI 称 **reemployment tax**（不是"unemployment tax"的通用叫法），由 DOR 而非独立劳工机关征管 | https://floridarevenue.com/taxes/rt | A | 2026-12-11 | 2027-06 |
-| A6 | 佛州实体设立、年报、status 由 Division of Corporations（Sunbiz，属州务卿系统）主管，**与税务申报是两条独立义务** | https://dos.myflorida.com/sunbiz | C | 2026-12-11 | 2027-06 |
 | A7 | 佛州销售税电子申报系统近年迁移，**旧入口与说明可能失效**，须以 DOR 当前 eServices 页为准 | https://floridarevenue.com/taxes/eservices/Pages/sutlogin.aspx | B | 2026-12-11 | 2027-06 |
 | A8 | 佛州**无州级个人所得税**，但地方层有县级附加销售税与地方房产税，回答须分层 | https://floridarevenue.com/taxes/taxesfees/pages/discretionary.aspx | A | 2026-12-11 | 2027-06 |
 
@@ -55,5 +53,3 @@ watch: "佛州宪法禁止个人所得税的修宪动向；corporate income tax 
 
 | # | 断言 | 缺什么 | 处理 |
 |---|---|---|---|
-| D1 | 各县 surtax 的具体适用上限与豁免品类 | 需逐县核 | 只给查表入口 |
-| D2 | 佛州地方营业执照（county/city business tax receipt）规则 | 按地方分立，未实查 | 标"导航级"，指向地方官网 |

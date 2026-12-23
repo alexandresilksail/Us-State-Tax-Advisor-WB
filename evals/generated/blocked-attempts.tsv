@@ -1,0 +1,259 @@
+state	url	http_status	canonical_len	reason	attempted_at
+AK	https://alaska.gov/businessHome.html	200	4844		2026-12-17T02:54:24+00:00
+AK	https://tax.alaska.gov/	200	3093		2026-12-17T02:54:24+00:00
+AL	https://revenue.alabama.gov/	200	3932		2026-12-17T02:54:24+00:00
+AL	https://www.revenue.alabama.gov/division/sales-use/	200	5252		2026-12-17T02:54:24+00:00
+AL	https://www.revenue.alabama.gov/individual-corporate/	200	7280		2026-12-17T02:54:24+00:00
+AR	https://atap.arkansas.gov/_	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+AR	https://dfa.arkansas.gov/	200	10500		2026-12-17T02:54:24+00:00
+AR	https://portal.arkansas.gov/pages/owning-a-business	403	0	HTTPError 403	2026-12-17T02:54:24+00:00
+AZ	https://az.gov/work/business	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+AZ	https://azdor.gov/	200	6930		2026-12-17T02:54:24+00:00
+AZ	https://www.azica.gov/resources/employees	200	4256		2026-12-17T02:54:24+00:00
+CA	https://cdtfa.ca.gov/	200	3434		2026-12-17T02:54:24+00:00
+CA	https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products/	200	5786		2026-12-17T02:54:24+00:00
+CA	https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm	200	11047		2026-12-17T02:54:24+00:00
+CA	https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm	200	5609		2026-12-17T02:54:24+00:00
+CA	https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages	200	12638		2026-12-17T02:54:24+00:00
+CA	https://oag.ca.gov/charities	0	0	URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>	2026-12-17T02:54:24+00:00
+CA	https://sos.ca.gov/business-programs/business-entities	0	0	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai	2026-12-17T02:54:24+00:00
+CO	https://cdle.colorado.gov/businesses-employers	200	6110		2026-12-17T02:54:24+00:00
+CO	https://cdor.colorado.gov/	200	4337		2026-12-17T02:54:24+00:00
+CO	https://tax.colorado.gov/sales-tax-account-license	200	1863		2026-12-17T02:54:24+00:00
+CO	https://tax.colorado.gov/sales-use-tax	200	5837		2026-12-17T02:54:24+00:00
+CO	https://www.colorado.gov/sos	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+CT	https://portal.ct.gov/	200	2908		2026-12-17T02:54:24+00:00
+CT	https://portal.ct.gov/DCP/Agency-Administration/Division-Home-Pages/Occupational--Professional-Licensing-Division	200	3023		2026-12-17T02:54:24+00:00
+CT	https://portal.ct.gov/dol	200	7724		2026-12-17T02:54:24+00:00
+CT	https://portal.ct.gov/drs	200	2949		2026-12-17T02:54:24+00:00
+DC	https://otr.cfo.dc.gov/	200	8772		2026-12-17T02:54:24+00:00
+DC	https://otr.cfo.dc.gov/book/individual-income-tax-filing	200	12333		2026-12-17T02:54:24+00:00
+DC	https://otr.cfo.dc.gov/page/business-tax	200	6298		2026-12-17T02:54:24+00:00
+DC	https://otr.cfo.dc.gov/page/employer-withholding	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+DC	https://otr.cfo.dc.gov/page/sales-and-use-tax	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+DE	https://revenue.delaware.gov/	200	5515		2026-12-17T02:54:24+00:00
+DE	https://revenue.delaware.gov/business/gross-receipts-tax/	200	7473		2026-12-17T02:54:24+00:00
+DE	https://revenue.delaware.gov/personal-income-tax/	200	12649		2026-12-17T02:54:24+00:00
+DE	https://revenue.delaware.gov/tax-tips/	200	2416		2026-12-17T02:54:24+00:00
+FL	https://dos.myflorida.com/sunbiz	200	5355		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/	200	2556		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/businesses/Pages/newbusiness_startup.aspx	200	2561		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/eservices/Pages/sutlogin.aspx	200	5842		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/eservices/pages/rtlogin.aspx	200	7534		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/pages/default.aspx	200	1775		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/rt	200	24182		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx	200	22786		2026-12-17T02:54:24+00:00
+FL	https://floridarevenue.com/taxes/taxesfees/pages/discretionary.aspx	200	4774		2026-12-17T02:54:24+00:00
+GA	https://dor.georgia.gov/	200	4034		2026-12-17T02:54:24+00:00
+GA	https://dor.georgia.gov/taxes/register-new-business-georgia	200	7676		2026-12-17T02:54:24+00:00
+HI	https://tax.hawaii.gov/	200	7235		2026-12-17T02:54:24+00:00
+IA	https://revenue.iowa.gov/taxes/tax-guidance/withholding-tax/iowa-withholding-tax-information	200	30449		2026-12-17T02:54:24+00:00
+IA	https://tax.iowa.gov/	200	3595		2026-12-17T02:54:24+00:00
+IA	https://tax.iowa.gov/resources/local-government	200	5563		2026-12-17T02:54:24+00:00
+IA	https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax	200	8453		2026-12-17T02:54:24+00:00
+ID	https://labor.idaho.gov/dnn/Default.aspx	0	0	URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>	2026-12-17T02:54:24+00:00
+ID	https://legislature.idaho.gov/sessioninfo/	200	7239		2026-12-17T02:54:24+00:00
+ID	https://legislature.idaho.gov/statutesrules/idstat/	200	6782		2026-12-17T02:54:24+00:00
+ID	https://tax.idaho.gov/	0	0	URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>	2026-12-17T02:54:24+00:00
+ID	https://www.idaho.gov/business	0	0	URLError: <urlopen error _ssl.c:1015: The handshake operation timed out>	2026-12-17T02:54:24+00:00
+IL	https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/UI-340.pdf	200	0		2026-12-17T02:54:24+00:00
+IL	https://ilsos.gov/business-services/annual-reports.html	200	6273		2026-12-17T02:54:24+00:00
+IL	https://ilsos.gov/departments/business_services/home.html	200	9613		2026-12-17T02:54:24+00:00
+IL	https://tax.illinois.gov/	200	3901		2026-12-17T02:54:24+00:00
+IL	https://tax.illinois.gov/research/taxinformation/property/realestate	200	3650		2026-12-17T02:54:24+00:00
+IL	https://tax.illinois.gov/research/taxinformation/property/rett.html	200	4334		2026-12-17T02:54:24+00:00
+IN	https://in.gov/	200	0		2026-12-17T02:54:24+00:00
+IN	https://in.gov/sos/business/index.htm	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+IN	https://www.in.gov/dor	200	7432		2026-12-17T02:54:24+00:00
+IN	https://www.in.gov/dor/business-tax/withholding-income-tax/filing-a-wh-1	200	8894		2026-12-17T02:54:24+00:00
+IN	https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/corporate-sales-tax-history	200	9479		2026-12-17T02:54:24+00:00
+IN	https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3	200	10756		2026-12-17T02:54:24+00:00
+IN	https://www.in.gov/dwd/indiana-unemployment/employers	200	5802		2026-12-17T02:54:24+00:00
+IN	https://www.in.gov/sos	200	3351		2026-12-17T02:54:24+00:00
+KS	https://ksrevenue.org/	0	0	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai	2026-12-17T02:54:24+00:00
+KS	https://sos.ks.gov/services/business/	200	3436		2026-12-17T02:54:24+00:00
+KS	https://www.kansas.gov/businesscenter	0	0	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai	2026-12-17T02:54:24+00:00
+KS	https://www.ksrevenue.gov/dorfiling.html	200	1528		2026-12-17T02:54:24+00:00
+KY	https://kcc.ky.gov/Pages/default.aspx	200	5161		2026-12-17T02:54:24+00:00
+KY	https://kentucky.gov/business/Pages/default.aspx	200	9717		2026-12-17T02:54:24+00:00
+KY	https://revenue.ky.gov/	200	5388		2026-12-17T02:54:24+00:00
+KY	https://revenue.ky.gov/Business/Sales-Use-Tax/pages/default.aspx	200	7659		2026-12-17T02:54:24+00:00
+KY	https://revenue.ky.gov/Documents/4-10-25%20Reminder%20Withholding%20and%20Sales%20%26%20Use%20Tax%20April%20Due%20Dates.pdf	200	0		2026-12-17T02:54:24+00:00
+KY	https://revenue.ky.gov/Forms/740-NP%20Packet%20Instructions%20(2025	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+KY	https://revenue.ky.gov/Forms/INSTR-41APTE(I	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+KY	https://revenue.ky.gov/Pages/index.aspx	200	5388		2026-12-17T02:54:24+00:00
+LA	https://louisiana.gov/Business	200	114513		2026-12-17T02:54:24+00:00
+LA	https://revenue.louisiana.gov/	200	4605		2026-12-17T02:54:24+00:00
+LA	https://revenue.louisiana.gov/businesses	200	4032		2026-12-17T02:54:24+00:00
+LA	https://revenue.louisiana.gov/tax-education-and-faqs/faqs/individual-income-tax	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+LA	https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana	200	2417		2026-12-17T02:54:24+00:00
+LA	https://revenue.louisiana.gov/tax-education-and-faqs/faqs/withholding	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/guides/business-taxes	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/guides/employer-tax-obligations	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/guides/estate-tax	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/guides/massachusetts-property-taxes	200	11960		2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/info-details/massachusetts-annual-certification-of-entity-tax-status	200	32451		2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts	200	10929		2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/lists/dor-withholding-tax-forms	200	7722		2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/lists/mass-general-laws-c65c	200	6884		2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/orgs/massachusetts-department-of-revenue	200	6641		2026-12-17T02:54:24+00:00
+MA	https://www.mass.gov/service-details/massachusetts-tax-rates	200	11974		2026-12-17T02:54:24+00:00
+MD	https://marylandtaxes.gov/	200	5401		2026-12-17T02:54:24+00:00
+MD	https://www.marylandtaxes.gov/businesses/tax-services.html	200	5328		2026-12-17T02:54:24+00:00
+MD	https://www.marylandtaxes.gov/individuals/tax-services.html	200	5981		2026-12-17T02:54:24+00:00
+ME	https://maine.gov/	200	3141		2026-12-17T02:54:24+00:00
+ME	https://www.maine.gov/labor/index.shtml	200	3445		2026-12-17T02:54:24+00:00
+ME	https://www.maine.gov/portal/business	200	2579		2026-12-17T02:54:24+00:00
+ME	https://www.maine.gov/revenue	200	2263		2026-12-17T02:54:24+00:00
+MI	https://michigan.gov/	200	6263		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/lara	200	25140		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/leo/0,5863,7-336-94422_97241---,00.html	200	22339		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/mdard/business-development/grow-your-business	200	24985		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/taxes	200	15435		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/taxes/0,4676,7-238-43519---,00.html	200	16040		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/taxes/business-taxes/sales-use-tax	200	16871		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance	200	20577		2026-12-17T02:54:24+00:00
+MI	https://www.michigan.gov/taxes/mitreasuryeservices	200	15430		2026-12-17T02:54:24+00:00
+MN	https://mn.gov/portal/business/index.jsp	200	106		2026-12-17T02:54:24+00:00
+MN	https://revenue.state.mn.us/	200	7797		2026-12-17T02:54:24+00:00
+MN	https://www.revenue.state.mn.us/minnesota-department-revenue-divisions	200	11826		2026-12-17T02:54:24+00:00
+MO	https://dor.mo.gov/	200	4089		2026-12-17T02:54:24+00:00
+MO	https://dor.mo.gov/taxation/business	200	6555		2026-12-17T02:54:24+00:00
+MS	https://dor.ms.gov/	200	10309		2026-12-17T02:54:24+00:00
+MS	https://www.dor.ms.gov/business/sales-and-use-tax	200	8572		2026-12-17T02:54:24+00:00
+MS	https://www.dor.ms.gov/individual	200	7322		2026-12-17T02:54:24+00:00
+MS	https://www.dor.ms.gov/sites/default/files/tax-forms/business/83100248.pdf	200	0		2026-12-17T02:54:24+00:00
+MT	https://montana.gov/business	200	4891		2026-12-17T02:54:24+00:00
+MT	https://mtrevenue.gov/	200	4666		2026-12-17T02:54:24+00:00
+NC	https://ncdor.gov/	200	5457		2026-12-17T02:54:24+00:00
+NC	https://www.ncdor.gov/local-government	200	5642		2026-12-17T02:54:24+00:00
+NC	https://www.ncdor.gov/taxes-forms/individual-income-tax	200	5090		2026-12-17T02:54:24+00:00
+NC	https://www.ncdor.gov/taxes-forms/sales-and-use-tax	200	5099		2026-12-17T02:54:24+00:00
+ND	https://nd.gov/	200	5194		2026-12-17T02:54:24+00:00
+ND	https://www.nd.gov/doing-business-nd	200	4757		2026-12-17T02:54:24+00:00
+ND	https://www.nd.gov/labor	200	4478		2026-12-17T02:54:24+00:00
+ND	https://www.nd.gov/tax	200	8705		2026-12-17T02:54:24+00:00
+NE	https://revenue.nebraska.gov/	200	15553		2026-12-17T02:54:24+00:00
+NE	https://sos.nebraska.gov/business-services/corporate-and-business	200	4571		2026-12-17T02:54:24+00:00
+NH	https://revenue.nh.gov/	200	3015		2026-12-17T02:54:24+00:00
+NH	https://www.nh.gov/businesses	200	1225		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/taxation/	200	9666		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/revenue/copiesentities.shtml	200	4826		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/	200	9666		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/businesses/payroll/index.shtml	200	4458		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/businesses/payroll/payroll-filinginfo.shtml	200	5052		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/conveniencerule.shtml	200	7331		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/inheritance-estate/inheritance.shtml	200	7404		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/inheritance-estate/tax-rates.shtml	200	6426		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/lpt/rtffaqs.shtml	200	24203		2026-12-17T02:54:24+00:00
+NJ	https://www.nj.gov/treasury/taxation/pdf/lpt/GraduatedPercentFeeNotice.pdf	200	0		2026-12-17T02:54:24+00:00
+NM	https://tax.newmexico.gov/	200	7486		2026-12-17T02:54:24+00:00
+NM	https://www.dws.state.nm.us/en-us	200	11040		2026-12-17T02:54:24+00:00
+NM	https://www.nm.gov/business	200	17558		2026-12-17T02:54:24+00:00
+NM	https://www.tax.newmexico.gov/Default.aspx	200	7486		2026-12-17T02:54:24+00:00
+NV	https://tax.nv.gov/	200	2974		2026-12-17T02:54:24+00:00
+NV	https://tax.nv.gov/tax-types/	200	2121		2026-12-17T02:54:24+00:00
+NV	https://tax.nv.gov/tax-types/commerce-tax/	200	5733		2026-12-17T02:54:24+00:00
+NV	https://tax.nv.gov/tax-types/modified-business-tax/	200	6374		2026-12-17T02:54:24+00:00
+NV	https://tax.nv.gov/tax-types/sales-tax-use-tax/	200	15854		2026-12-17T02:54:24+00:00
+NY	https://dos.ny.gov/beneficial-owner-disclosure	403	0	HTTPError 403	2026-12-17T02:54:24+00:00
+NY	https://dos.ny.gov/beneficial-ownership-disclosure-frequently-asked-questions	403	0	HTTPError 403	2026-12-17T02:54:24+00:00
+NY	https://dos.ny.gov/biennial-statements-business-corporations-and-limited-liability-companies	403	0	HTTPError 403	2026-12-17T02:54:24+00:00
+NY	https://www.fincen.gov/boi	200	12597		2026-12-17T02:54:24+00:00
+NY	https://www.tax.ny.gov/bus/mctmt/	200	4281		2026-12-17T02:54:24+00:00
+NY	https://www.tax.ny.gov/bus/ptet/	200	23849		2026-12-17T02:54:24+00:00
+NY	https://www.tax.ny.gov/pit/	200	5870		2026-12-17T02:54:24+00:00
+NY	https://www.tax.ny.gov/pit/estate/etidx.htm	200	9107		2026-12-17T02:54:24+00:00
+NY	https://www.tax.ny.gov/pit/file/nonresident-faqs.htm	200	15185		2026-12-17T02:54:24+00:00
+NY	https://www.tax.ny.gov/pit/file/nyc_yonkers_residents.htm	200	5597		2026-12-17T02:54:24+00:00
+OH	https://jfs.ohio.gov/ouc/index.stm	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+OH	https://ohio.gov/business	200	782		2026-12-17T02:54:24+00:00
+OH	https://tax.ohio.gov/	200	4036		2026-12-17T02:54:24+00:00
+OH	https://tax.ohio.gov/business/ohio-business-taxes/commercial-activities/commercial-activities	200	15042		2026-12-17T02:54:24+00:00
+OH	https://tax.ohio.gov/business/sales-and-use-tax	200	38599		2026-12-17T02:54:24+00:00
+OH	https://tax.ohio.gov/individual/income-and-withholding/ohio-individual-income-tax	200	1312		2026-12-17T02:54:24+00:00
+OH	https://tax.ohio.gov/individual/income-and-withholding/withholding	200	1282		2026-12-17T02:54:24+00:00
+OK	https://ok.gov/	200	3403		2026-12-17T02:54:24+00:00
+OK	https://ok.gov/oesc	200	2034		2026-12-17T02:54:24+00:00
+OK	https://oklahoma.gov/tax.html	200	1009		2026-12-17T02:54:24+00:00
+OK	https://oklahoma.gov/tax/businesses/sales-use-tax.html	200	5508		2026-12-17T02:54:24+00:00
+OK	https://oklahoma.gov/tax/businesses/withholding.html	200	2488		2026-12-17T02:54:24+00:00
+OK	https://oklahoma.gov/tax/individuals.html	200	3377		2026-12-17T02:54:24+00:00
+OR	https://oregon.gov/	200	720		2026-12-17T02:54:24+00:00
+OR	https://sos.oregon.gov/business	200	4050		2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/BOLI/pages/index.aspx	200	3185		2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/DCBS/pages/index.aspx	200	2043		2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/DOR/pages/index.aspx	200	2711		2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/dor/programs/businesses/pages/corporate-activity-tax.aspx	200	41643		2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx	200	5006		2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/dor/programs/businesses/pages/withholding.aspx	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+OR	https://www.oregon.gov/dor/programs/individuals/pages/income-tax.aspx	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+PA	https://phila.gov/services/payments-assistance-taxes/business-taxes/net-profits-tax	200	13360		2026-12-17T02:54:24+00:00
+PA	https://phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/business-income-receipts-tax-birt	200	18862		2026-12-17T02:54:24+00:00
+PA	https://phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers	200	14832		2026-12-17T02:54:24+00:00
+PA	https://phila.gov/services/payments-assistance-taxes/taxes/business-taxes/wage-tax-employers	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+PA	https://www.pa.gov/agencies/dos/programs/business	200	12214		2026-12-17T02:54:24+00:00
+PA	https://www.pa.gov/agencies/revenue/resources/tax-rates	200	19232		2026-12-17T02:54:24+00:00
+PA	https://www.pa.gov/agencies/revenue/resources/tax-rates/corporation-tax-rates	200	17332		2026-12-17T02:54:24+00:00
+PA	https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/corporation-taxes/corporate-net-income-tax/act-45-of-2025	200	19576		2026-12-17T02:54:24+00:00
+PA	https://www.pa.gov/services/revenue/make-a-realty-transfer-tax-payment	200	3220		2026-12-17T02:54:24+00:00
+PA	https://www.pa.gov/services/revenue/make-an-inheritance-tax-payment	200	3353		2026-12-17T02:54:24+00:00
+RI	https://tax.ri.gov/	200	3417		2026-12-17T02:54:24+00:00
+RI	https://www.ri.gov/business	200	2459		2026-12-17T02:54:24+00:00
+SC	https://dor.sc.gov/	200	4467		2026-12-17T02:54:24+00:00
+SC	https://dor.sc.gov/business-income-taxes	200	4993		2026-12-17T02:54:24+00:00
+SC	https://dor.sc.gov/sales-use-tax-index	200	8061		2026-12-17T02:54:24+00:00
+SC	https://dor.sc.gov/taxes-tax-types/withholding	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+SD	https://dor.sd.gov/	200	8263		2026-12-17T02:54:24+00:00
+SD	https://sd.gov/business.aspx	200	6		2026-12-17T02:54:24+00:00
+TN	https://tn.gov/	200	3612		2026-12-17T02:54:24+00:00
+TN	https://www.tn.gov/business.html	200	965		2026-12-17T02:54:24+00:00
+TN	https://www.tn.gov/revenue	200	3134		2026-12-17T02:54:24+00:00
+TN	https://www.tn.gov/workforce.html	200	5723		2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/	200	7743		2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/salestaxrate/	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/taxes/	200	7697		2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/taxes/franchise/	200	11987		2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/taxes/property-tax/	200	9246		2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/taxes/sales/	200	10689		2026-12-17T02:54:24+00:00
+TX	https://comptroller.texas.gov/taxes/sales/sales-tax-permit/	404	0	HTTPError 404	2026-12-17T02:54:24+00:00
+TX	https://sos.texas.gov/business	0	0	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai	2026-12-17T02:54:24+00:00
+TX	https://sos.texas.gov/corp/options.shtml	0	0	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai	2026-12-17T02:54:24+00:00
+TX	https://twc.texas.gov/businesses/unemployment-tax	0	0	URLError: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify fai	2026-12-17T02:54:24+00:00
+UT	https://tax.utah.gov/	403	0	HTTPError 403	2026-12-17T02:54:24+00:00
+UT	https://tax.utah.gov/business	403	0	HTTPError 403	2026-12-17T02:54:24+00:00
+UT	https://www.utah.gov/business	200	1053		2026-12-17T02:54:24+00:00
+VA	https://prd-tax.virginiainteractive.org/sites/default/files/vatax-pdf/employer-withholding-instructions.pdf	200	0		2026-12-17T02:54:24+00:00
+VA	https://tax.virginia.gov/	200	6107		2026-12-17T02:54:24+00:00
+VA	https://www.tax.virginia.gov/eforms	200	8621		2026-12-17T02:54:24+00:00
+VA	https://www.tax.virginia.gov/forms/?search=763&year=All&category=1&page=1	200	5940		2026-12-17T02:54:24+00:00
+VA	https://www.virginia.gov/services/business	200	4182		2026-12-17T02:54:24+00:00
+VT	https://tax.vermont.gov/	200	4598		2026-12-17T02:54:24+00:00
+VT	https://www.vermont.gov/work	200	6326		2026-12-17T02:54:24+00:00
+WA	https://dor.wa.gov/	200	3371		2026-12-17T02:54:24+00:00
+WA	https://dor.wa.gov/REET	200	29338		2026-12-17T02:54:24+00:00
+WA	https://dor.wa.gov/node/826	200	4028		2026-12-17T02:54:24+00:00
+WA	https://dor.wa.gov/taxes-rates/income-tax/frequently-asked-questions-about-income-tax	200	5741		2026-12-17T02:54:24+00:00
+WA	https://dor.wa.gov/zh-hans/yuyanfuwu/shangyeshuijizhiyeshui	200	4517		2026-12-17T02:54:24+00:00
+WA	https://esd.wa.gov/employer-requirements/unemployment-taxes	200	14566		2026-12-17T02:54:24+00:00
+WA	https://esd.wa.gov/employer-requirements/unemployment-taxes/how-we-determine-tax-rates	200	19591		2026-12-17T02:54:24+00:00
+WA	https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/6347.E%20SBR%20FBR%2026.htm	200	3253		2026-12-17T02:54:24+00:00
+WA	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6346-S.PL.pdf	200	0		2026-12-17T02:54:24+00:00
+WA	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6347.PL.pdf	200	0		2026-12-17T02:54:24+00:00
+WI	https://dwd.wisconsin.gov/wc/employers	200	5693		2026-12-17T02:54:24+00:00
+WI	https://revenue.wi.gov/	200	1345		2026-12-17T02:54:24+00:00
+WI	https://revenue.wi.gov/Pages/FAQS/ise-closebus.aspx	200	2860		2026-12-17T02:54:24+00:00
+WI	https://revenue.wi.gov/Pages/FAQS/pcs-topics.aspx	200	8046		2026-12-17T02:54:24+00:00
+WI	https://www.revenue.wi.gov/Pages/Businesses/home.aspx	200	3109		2026-12-17T02:54:24+00:00
+WI	https://www.revenue.wi.gov/Pages/Contact/ise.aspx	200	4007		2026-12-17T02:54:24+00:00
+WI	https://www.revenue.wi.gov/Pages/FAQS/pcs-work.aspx	200	4823		2026-12-17T02:54:24+00:00
+WI	https://www.wisconsin.gov/Pages/business.aspx	200	1061		2026-12-17T02:54:24+00:00
+WV	http://tax.wv.gov/BUSINESS/SALESANDUSETAX/Pages/SalesAndUseTax.aspx	200	7327		2026-12-17T02:54:24+00:00
+WV	http://tax.wv.gov/Documents/TSD/tsd100.pdf	200	0		2026-12-17T02:54:24+00:00
+WV	https://tax.wv.gov/	200	1712		2026-12-17T02:54:24+00:00
+WV	https://tax.wv.gov/Business/Withholding/Pages/WithholdingTaxForms.aspx	200	5260		2026-12-17T02:54:24+00:00
+WV	https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx/	200	3213		2026-12-17T02:54:24+00:00
+WV	https://tax.wv.gov/Pages/default.aspx	200	1712		2026-12-17T02:54:24+00:00
+WV	https://www.wv.gov/pages/business.aspx	200	2377		2026-12-17T02:54:24+00:00
+WY	https://revenue.wyo.gov/	200	1083		2026-12-17T02:54:24+00:00
+WY	https://www.wyomingbusiness.org/ 	200	6068		2026-12-17T02:54:24+00:00

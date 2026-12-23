@@ -27,3 +27,11 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 |---|---|---|
 | https://www.in.gov/sos | 实体注册机关页未取得正文 | A4 降 C |
 | https://secure.in.gov/dor/business-tax/withholding-income-tax/wh-3w-2-withholding-tax-electronic-filing | 搜索命中但本轮未打开 | 只作线索，不作结论来源 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-IN-B1-2-20261217-5a2e8d71 | B1-2 | https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3 | 200 | 2026-12-17T03:13:00+00:00 | `d2405c56ecdadc7d…` | Resources Toggle submenu DOR Online Services Toggle submenu INTIME INfreefile Get More Time to File Payments and Billing Guides and Manual Library Tax Library F |
+| EV-IN-B1-1-20261217-d3afd04a | B1-1 | https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3 | 200 | 2026-12-17T03:12:51+00:00 | `d2405c56ecdadc7d…` | Resources Toggle submenu DOR Online Services Toggle submenu INTIME INfreefile Get More Time to File Payments and Billing Guides and Manual Library Tax Library F |
+| EV-IN-A5-20261217-1b138c0f | A5 | https://www.in.gov/dor/business-tax/withholding-income-tax/filing-a-wh-1 | 200 | 2026-12-17T03:12:41+00:00 | `7ae9d42b56cd008d…` | Withholding: WH-1 Skip to main content An official website of the Indiana State Government Language Translation Governor Mike Braun MENU Indiana Department of R |
+| EV-IN-A1-20261217-0da3fa8b | A1 | https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties?3959a8b4_page=3 | 200 | 2026-12-17T03:12:25+00:00 | `d2405c56ecdadc7d…` | adjusted gross income tax rate for 2026 is 2.95% and will adjust in 2027 to 2.90% . |

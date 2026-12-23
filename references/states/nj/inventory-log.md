@@ -41,3 +41,13 @@ watch: "已实际打开检查的页面清单与其访问日期，失败页需重
 - “Convenience of the Employer” 在新州语境为 NJ 官方规则（见 payroll filing info），非套用纽约规则；回答须指向 NJ 官方。
 - 出现的 NYC / LLCTA / MCTMT 等词均在“禁止/隔离”语境。
 - 联邦 BOI（fincen.gov）标注为联邦层，未写成新州州法。
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-NJ-B1-2-20261217-354786e0 | B1-2 | https://www.nj.gov/treasury/taxation/inheritance-estate/inheritance.shtml | 200 | 2026-12-17T03:36:19+00:00 | `4c8229eea74d6a93…` | Inheritance and Estate Tax Back to top Official Site of The State of New Jersey Governor Mikie Sherrill • Lt. |
+| EV-NJ-B1-1-20261217-76a22589 | B1-1 | https://www.nj.gov/treasury/taxation/inheritance-estate/tax-rates.shtml | 200 | 2026-12-17T03:36:13+00:00 | `cf1bd77f7fc00b94…` | Inheritance Tax Waiver Get Help and Support Frequently Asked Questions Office of the Taxpayer Advocate Tax Resources Events and Community Relations Schedule an  |
+| EV-NJ-A10-20261217-16c8c123 | A10 | https://www.nj.gov/treasury/taxation/businesses/payroll/index.shtml | 200 | 2026-12-17T03:36:06+00:00 | `f178d3b717f8a11e…` | Businesses Employer Payroll Tax Employer Payroll Tax File and Pay File your employer payroll return and make payments. |
+| EV-NJ-A8-20261217-0f8d1627 | A8 | https://www.nj.gov/treasury/taxation/lpt/rtffaqs.shtml | 200 | 2026-12-17T03:36:02+00:00 | `7c58faff27181169…` | Treasury Treasury Divisions/Agencies Legal Notices Press Releases Media Media Toolkits Videos Treasury Explains Celebrating Treasury's Semiquincentennial Job Op |
+| EV-NJ-A7-20261217-ef0411c5 | A7 | https://www.nj.gov/taxation/ | 200 | 2026-12-17T03:35:56+00:00 | `507486d8eaeb8c22…` | Taxation Back to top Official Site of The State of New Jersey Governor Mikie Sherrill • Lt. |
+| EV-NJ-A4-20261217-4f2f4056 | A4 | https://www.nj.gov/treasury/taxation/inheritance-estate/inheritance.shtml | 200 | 2026-12-17T03:35:49+00:00 | `4c8229eea74d6a93…` | Inheritance and Estate Tax Back to top Official Site of The State of New Jersey Governor Mikie Sherrill • Lt. |

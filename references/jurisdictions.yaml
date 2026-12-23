@@ -397,6 +397,7 @@ jurisdictions:
   - ilsos.gov
   - ides.illinois.gov
   - ilcc.illinois.gov
+  - illinois.gov
   local_layer:
   - local_sales
   - local_property
@@ -715,6 +716,9 @@ jurisdictions:
   pack_path: ''
   agencies:
   - role: tax
+    name: Arkansas Dept of Finance & Administration
+    url: https://dfa.arkansas.gov/
+  - role: tax
     name: Arkansas Taxpayer Access Point
     url: https://atap.arkansas.gov/_
   - role: entity_registration
@@ -724,6 +728,7 @@ jurisdictions:
     name: Arkansas Department of Labor
     url: https://labor.arkansas.gov
   official_domains:
+  - dfa.arkansas.gov
   - atap.arkansas.gov
   - portal.arkansas.gov
   - labor.arkansas.gov
@@ -1106,6 +1111,7 @@ jurisdictions:
   - tax.iowa.gov
   - sos.iowa.gov
   - iowadivisionoflabor.gov
+  - revenue.iowa.gov
   local_layer:
   - local_sales
   exclusive_regimes:
@@ -1151,10 +1157,24 @@ jurisdictions:
   - role: labor_unemployment
     name: Department of Labor
     url: https://labor.idaho.gov/dnn/Default.aspx
+  - role: entity_registration
+    name: Idaho Secretary of State
+    url: https://sos.idaho.gov/
+  - role: legislature
+    name: Idaho Legislature
+    url: https://legislature.idaho.gov/
+  - role: legislature
+    name: Idaho Statutes
+    url: https://legislature.idaho.gov/statutesrules/idstat/
+  - role: legislature
+    name: Idaho Legislature Session Info
+    url: https://legislature.idaho.gov/sessioninfo/
   official_domains:
   - tax.idaho.gov
   - idaho.gov
   - labor.idaho.gov
+  - sos.idaho.gov
+  - legislature.idaho.gov
   local_layer: unknown
   exclusive_regimes: []
   sst_status:
@@ -1243,10 +1263,23 @@ jurisdictions:
   - role: labor_unemployment
     name: Department of Labor
     url: https://www.dol.ks.gov
+  - role: tax
+    name: Kansas Department of Revenue
+    url: https://www.ksrevenue.gov/
+  - role: entity_registration
+    name: Kansas Secretary of State
+    url: https://sos.ks.gov/
+  - role: tax
+    name: Kansas DOR Filing
+    url: https://www.ksrevenue.gov/dorfiling.html
+  - role: entity_registration
+    name: Kansas SOS Business Services
+    url: https://sos.ks.gov/services/business/
   official_domains:
   - ksrevenue.org
   - kansas.gov
   - dol.ks.gov
+  - www.ksrevenue.gov
   local_layer: unknown
   exclusive_regimes: []
   sst_status:
@@ -1348,6 +1381,7 @@ jurisdictions:
   - revenue.louisiana.gov
   - louisiana.gov
   - laworks.net
+  - revenue.la.gov
   local_layer:
   - local_sales
   - local_property

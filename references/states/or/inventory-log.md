@@ -23,3 +23,9 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 |---|---|---|
 | https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | WebFetch 直连失败，正文来自搜索引擎缓存的官方页；须现场复核 | 只作线索；断言降 C/D，须现场复核 |
 | https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | 2026-12-16 第二次复核：WebFetch 仍返回 `fetch failed`（含加查询符变体），未能直连取得正文 | 维持 C 级，不升级为 A；现场复核仍未完成，回答须披露证据来自缓存 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-OR-A3-20261217-be18b278 | A3 | https://www.oregon.gov/dor/programs/businesses/pages/corporate-activity-tax.aspx | 200 | 2026-12-17T03:14:38+00:00 | `a45ff8f395b8367f…` | Corporate Activity Tax (CAT) : Businesses : State of Oregon Skip to main content An official website of the State of Oregon Learn How you know » (how to identif |
+| EV-OR-A2-20261217-7dee80a9 | A2 | https://www.oregon.gov/dor/programs/businesses/pages/sales-tax.aspx | 200 | 2026-12-17T03:14:32+00:00 | `d09dcc79371094e3…` | Businesses : State of Oregon Skip to main content An official website of the State of Oregon Learn How you know » (how to identify a Oregon.gov website) An offi |

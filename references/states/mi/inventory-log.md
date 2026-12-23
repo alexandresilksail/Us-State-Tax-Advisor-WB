@@ -27,3 +27,11 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 | URL | 问题 | 处理 |
 |---|---|---|
 | https://www.michigan.gov/lara | 实体注册机关页未取得正文 | A4 降 C；引用前须人工打开确认 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-MI-B1-2-20261217-36d4ef56 | B1-2 | https://www.michigan.gov/taxes/business-taxes/sales-use-tax | 200 | 2026-12-17T03:13:47+00:00 | `075e24841b725b24…` | Business Taxes City Taxes Collections/Audits/Appeals Property Tax Reports and Legal Contact Us Languages Individual Income Tax Go to Individual Income Tax News  |
+| EV-MI-B1-1-20261217-b537fb96 | B1-1 | https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance | 200 | 2026-12-17T03:13:39+00:00 | `42397d7388fb1e4a…` | Guidance Resolve an Issue Taxpayer Resources and Help Contact Us Michigan Treasury eServices Forms and Instructions Tax Professionals: Resources Disclosure Requ |
+| EV-MI-A2-20261217-101be514 | A2 | https://www.michigan.gov/taxes/business-taxes/sales-use-tax | 200 | 2026-12-17T03:13:32+00:00 | `075e24841b725b24…` | Business Taxes City Taxes Collections/Audits/Appeals Property Tax Reports and Legal Contact Us Languages Individual Income Tax Go to Individual Income Tax News  |
+| EV-MI-A1-20261217-710acb38 | A1 | https://www.michigan.gov/taxes/iit/tax-guidance/tax-year-info/tax-year-2025-guidance | 200 | 2026-12-17T03:13:24+00:00 | `42397d7388fb1e4a…` | Guidance Resolve an Issue Taxpayer Resources and Help Contact Us Michigan Treasury eServices Forms and Instructions Tax Professionals: Resources Disclosure Requ |

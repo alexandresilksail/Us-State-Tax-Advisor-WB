@@ -1,0 +1,209 @@
+state	claim_id	tier	claim	source_url
+NY	A11	C	NY 设州销售与使用税，并有地方（county/city）附加税率，由 DTF 统一公布与征管	https://www.tax.ny.gov/bus/st/stidx.htm
+NY	A12	C	"纽约州宪法要求对所得按统一税率征税的判例传统，使州级""分级所得税""长期不可行（回答涉及累进提案时须说明该约束） [首页来源，待核正文]"	https://www.tax.ny.gov/
+NY	B1-1	C	LLCTA 初始申报期限在官方文件中存在 **12-30 与 12-31 两种表述**（见 C1），故本包不固化具体日期	
+NY	C1	C	LLCTA 初始申报期限	https://dos.ny.gov/small-business-beneficial-ownership-disclosure-compliance-guide · https://dos.ny.gov/beneficial-ownership-disclosure-frequently-asked-questions
+CA	A1	C	加州设**州个人所得税**（FTB 主管），居民按全球所得、非居民按 CA 来源所得申报 [首页来源，待核正文]	https://ftb.ca.gov/
+CA	A2	C	加州个人所得税为**分档累进税率**（与 IL/PA 的单一税率不同，回答不得套用 flat 表述） [首页来源，待核正文]	https://ftb.ca.gov/
+CA	A3	C	加州设 **PTE elective tax（实体层可选择税）**，由 FTB 主管，与个人层抵免衔接 [首页来源，待核正文]	https://ftb.ca.gov/
+CA	A4	C	加州设**公司税（franchise / income tax）**，并对 LLC 另征**年度 LLC 税（annual LLC tax / fee）**，两者不可混同 [首页来源，待核正文]	https://ftb.ca.gov/
+CA	A5	C	加州设**销售与使用税**，由 CDTFA 主管；税率为**州率 + 地方/区（district）附加率**，按地址不同	https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm
+CA	A6	C	加州对**数字产品（digital products）** 的销售/使用税适用有专门规则，不等于有形商品	https://cdtfa.ca.gov/industry/retailers-and-purchasers-of-digital-products/
+CA	A7	C	加州**不设州遗产税/继承税**（遗产层仅联邦） [首页来源，待核正文]	https://ftb.ca.gov/
+CA	A10	C	加州慈善募捐登记由 Attorney General（Registry of Charities and Fundraisers）主管，与 FTB 免税资格是**两套独立程序**	https://oag.ca.gov/charities
+CA	B1-1	C	加州销售税为州率 + 地方/区附加率的组合，**总率按地址查表**，本包不固化任何具体百分数	https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm
+CA	C4	C	DCC（大麻许可）深链可用性	
+CA	D1	UNMARKED	各城市营业执照费（business license fee）规则	
+CA	D2	UNMARKED	加州 PTE 抵免与联邦 SALT 上限的交互细节	
+TX	A2	C	德州**不征州遗产税/继承税**（遗产层仅联邦）	https://comptroller.texas.gov/taxes/
+TX	A6	C	德州**州层不征房产税**：房产税由**县/市/学区等地方实体**征收，Comptroller 只提供协助与估值监督	https://comptroller.texas.gov/taxes/property-tax/
+TX	A8	C	德州实体设立、名称、UCC、商标由 Secretary of State 主管，**与税务申报是两条独立义务**	https://sos.texas.gov/business
+TX	D1	UNMARKED	各地方实体房产税率与豁免的具体数值	
+FL	A2	C	佛州**不征州遗产税/继承税**（遗产层仅联邦）	https://floridarevenue.com/taxes/pages/default.aspx
+FL	A6	C	佛州实体设立、年报、status 由 Division of Corporations（Sunbiz，属州务卿系统）主管，**与税务申报是两条独立义务**	https://dos.myflorida.com/sunbiz
+FL	D1	UNMARKED	各县 surtax 的具体适用上限与豁免品类	
+FL	D2	UNMARKED	佛州地方营业执照（county/city business tax receipt）规则	
+WA	A1	C	WA **现行**对工资、薪金所得不征州个人所得税（仅联邦所得税与 FICA）	https://dor.wa.gov/taxes-rates/income-tax/frequently-asked-questions-about-income-tax
+WA	A2	C	**ESSB 6346 已立法**（2026-03-30 州长签署），对高收入个人及联合申报人就超过法定起征额的 AGI 部分征州个人所得税，**自 2028 税年起生效，首批申报与缴款在 2029 年**	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6346-S.PL.pdf
+WA	A4	C	ESSB 6346 内含**可选择 PTE 税（elective pass-through entity tax）**：实体层按与个人层同率缴纳，年度选举、当年不可撤销，选举截止日由 DOR 另定	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6346-S.PL.pdf
+WA	A5	C	**州遗产税按死亡日期分三段适用不同规则**（数值见 B1-3）：①2025-07-01 之前死亡 → 旧税率表（10%–20%）与旧免税额；②2025-07-01 起至 2026-06-30 死亡 → ESSB 5813（Ch.421, Laws of 2025）的**提高税率表**与免税额，并按 2026 通胀调整	https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/6347.E%20SBR%20FBR%2026.htm
+WA	A6	C	"WA 无企业所得税/个人所得税式的""实体层所得税""，但设 **B&O tax（Business and Occupation tax，总收入税）**，按行业分级征收"	https://dor.wa.gov/zh-hans/yuyanfuwu/shangyeshuijizhiyeshui
+WA	A9	C	WA **无地方销售税、地方所得税**：销售税由州率 + 地方（county/city）附加率构成，由 DOR 统一公布；地方层不存在独立申报	https://dor.wa.gov/node/826
+WA	A11	C	"WA 无州个人所得税**不等于""无所得税类负担""**：B&O、REET、资本利得税、州遗产税均存在，回答须逐项区分"	https://dor.wa.gov/zh-hans/yuyanfuwu/shangyeshuijizhiyeshui
+WA	B1-3	C	**遗产税免税额（applicable exclusion amount）按死亡日期**：2025-07-01 前为 $2,193,000；2025-07-01 至 2025-12-31 为 $3,000,000；2026-01-01 至 2026-06-30 为 $3,076,000；2026-07-01 起为 $3	https://lawfilesext.leg.wa.gov/biennium/2025-26/Pdf/Bills/Senate%20Passed%20Legislature/6347.PL.pdf
+WA	B1-4	C	**遗产税率回调**：2025-07-01 至 2026-06-30 死亡的应税遗产适用 10%–35% 分级税率（ESSB 5813 提高后）；2026-07-01 及以后死亡适用 ESSB 6347 回调后的 10%–20% 分级税率	https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/6347.E%20SBR%20FBR%2026.htm
+WA	B1-1	D	ESSB 6346 的起征额、税率、PTE 选举截止日等法定数值均**以法案文本与 DOR 后续指引为准**，本包不固化	
+WA	B1-2	C	ESSB 5813 的遗产税免税额调整对特定死亡日期之后生效，并设通胀调整机制；**具体金额按 DOR 现查** [首页来源，待核正文]	https://dor.wa.gov/
+WA	C2	C	ESSB 6346 是否生效	
+WA	D1	UNMARKED	ESSB 6346 下 PTE 税的申报表编号与首年选举窗口	
+IL	A1	C	伊州宪法第 IX 条第 3 款要求州所得税为**单一税率（non-graduated / flat rate）**，故伊州**不设分级税率、不设高收入附加税层** [首页来源，待核正文]	https://www.illinois.gov/
+IL	A2	C	伊州设**州个人所得税**（对个人、信托、遗产）与**州企业所得税**，由 IDOR 征管，个人用 IL-1040 申报 [首页来源，待核正文]	https://tax.illinois.gov/
+IL	A3	C	伊州设**州遗产税（estate tax）**，由 IDOR 主管，与联邦遗产税分离——与 TX/FL/WA 不同，回答须分层 [首页来源，待核正文]	https://tax.illinois.gov/
+IL	A4	C	伊州设 **Real Estate Transfer Tax（RETT）**，以 PTAX-203 系列转让声明申报，MyDec 电子提交；**另设县（county）层印花税与 home rule 地方转让税**，与州税分开	https://tax.illinois.gov/research/taxinformation/property/rett.html
+IL	A5	C	伊州设州销售与使用税；地方（Chicago / Cook County / home rule）另征地方税，**地方税率不得当作州税率** [首页来源，待核正文]	https://tax.illinois.gov/
+IL	A6	C	伊州 UI 由 IDES 主管，雇主按季度提交工资/缴费报告（UI-3/40 系列）	https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/UI-340.pdf
+IL	A8	C	"伊州**不设**""百万富翁附加税""现行法；相关修宪提案（如 HJRCA0008、HJRCA0026、SC0004）**均为提案，未成为现行法** [首页来源，待核正文]"	https://www.illinois.gov/
+IL	B1-1	C	伊州个人所得税为**单一税率**，IDOR 在收入税率页公布现行数值（本包不在主题文件固化具体百分数） [首页来源，待核正文]	https://tax.illinois.gov/
+IL	B1-2	C	伊州企业所得税为单一税率，与个人税率并列公布 [首页来源，待核正文]	https://tax.illinois.gov/
+IL	D1	UNMARKED	Chicago 与 Cook County 各地方税种的具体税率组合	
+IL	D2	UNMARKED	伊州无人认领财产（UCP）与 DCEO 激励项目的具体流程	
+MA	A8	C	麻州实体设立、年报由 Secretary of the Commonwealth（Corporations Division）主管，**与税务申报是两条独立义务**	https://www.mass.gov/info-details/starting-a-limited-liability-company-llc-in-massachusetts
+MA	B1-1	C	基准税率、附加税门槛与附加税率、遗产税免税额、deeds excise 计价单位与费率，**均在 DOR 的 Tax Rates 页按税年公布**	https://www.mass.gov/service-details/massachusetts-tax-rates
+MA	D1	UNMARKED	各市镇房产税实际税率与评估比例	
+MA	D2	UNMARKED	corporate excise 的 apportionment 具体公式	
+NJ	A1	C	NJ 设**州个人所得税（Gross Income Tax）**，居民按全球所得、非居民按 NJ 来源所得申报	https://www.nj.gov/taxation/
+NJ	A2	C	"NJ 个税采**分档累进税率**（不是 flat）。**更正旧表述**：坊称""mansion tax""并非个税附加税层，而是**高价值不动产转让的附加费**——原为对价超 $1M 时买方付 1%，P.L.2025 c.69 自 2025-07-10 起改为**分级百分比费（1%–3.5%，按对价分段）并改由转让方（gr"	https://www.nj.gov/treasury/taxation/pdf/lpt/GraduatedPercentFeeNotice.pdf
+NJ	A3	C	NJ 设 ** Corporation Business Tax（CBT）**，对 C 型公司、S 型公司、合伙/LLC 等适用，并有附加税层	https://www.nj.gov/taxation/
+NJ	A5	C	NJ 设**销售与使用税**，另有地方层（如 Atlantic City 等特定区域）的附加税，须按地点查	https://www.nj.gov/taxation/
+NJ	A6	C	"**NJ 实行""有条件性（对等性）便利规则""**：NJ 自身不以雇主所在地一律归属工资；P.L.2023 c.125 规定，对为 NJ 雇主工作、且**居住在同样设有类似便利规则之州**的非居民，**沿用其居民州的便利规则**判定 NJ 来源（官方列举 DE / NE / NY 等，清单以现行法案为准）。PA 居民因 "	https://www.nj.gov/treasury/taxation/conveniencerule.shtml
+NJ	A9	C	NJ 实体设立、年报、名称由 Division of Revenue（Treasury）主管，**与税务申报是两条独立义务**	https://www.nj.gov/treasury/revenue/copiesentities.shtml
+NJ	B1-3	C	高价值不动产转让附加费：2025-07-10 起对价 >$1M 适用分级费——$1M–$2M 为 1%、$2M–$2.5M 为 2%、$2.5M–$3M 为 2.5%、$3M–$3.5M 为 3%、>$3.5M 为 3.5%；由转让方承担（P.L.2025 c.69）	https://www.nj.gov/treasury/taxation/pdf/lpt/GraduatedPercentFeeNotice.pdf
+NJ	D1	UNMARKED	P.L.2023 c.125 列举的州清单是否已扩充	
+NJ	D2	UNMARKED	Atlantic City 等特定地方税的具体税率	
+PA	A3	C	Act 45 of 2025 对 CNIT 税基作联邦脱钩调整（R&E、QPP、利息等），**税基与税率是两件独立变更**	https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/corporation-taxes/corporate-net-income-tax/act-45-of-2025
+PA	A6	C	宾州地方层有 **Act 32 local earned income tax（EIT）**：由市/镇/学区征收、雇主代扣、由税务征收委员会（tax collection committee）集中管理	https://www.pa.gov/agencies/revenue/resources/tax-rates
+PA	A7	C	**费城不在 Act 32 EIT 体系内**：由 Philadelphia Department of Revenue 依市法规自征一套独立地方税种（Wage/Earnings Tax、NPT、BIRT、地方转让税、LST）	https://phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers
+PA	A8	C	费城的 **BIRT 与 NPT 是两种不同的税**，可同时适用，不可互相替代	https://phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/business-income-receipts-tax-birt · https://phila.gov/services/payments-assistance-taxes/business-taxes/net-profits-tax
+PA	A10	C	费城**不与其他市镇签订任何互惠税收协定**（费城官方页明示）	https://phila.gov/services/payments-assistance-taxes/taxes/business-taxes/business-taxes-by-type/wage-tax-employers
+PA	A14	C	**PA 自有 convenience-of-the-employer 原则**（PA DOR 指引 / 61 Pa. Code §109.8）：非居民远程仅为自身便利的报酬仍归 PA 来源，除非系雇主必要；与 NJ 的对等规则是两套机制。REV-419 六州（IN/MD/NJ/OH/VA/WV）居民的工资由居民州征税	https://www.pa.gov/content/dam/copapwp-pagov/en/revenue/documents/formsandpublications/papersonalincometaxguide/documents/pitguide_grosscompensation.pdf
+PA	A13	C	"宾州**没有** NYC 式的""州级统一定义的城市所得税""，但**费城确有完整独立的地方所得税类税种**——两句必须同时成立"	https://phila.gov/ · https://www.pa.gov/agencies/revenue/resources/tax-rates
+PA	C4	C	宾州 UI 税率与工资基数	
+PA	D1	UNMARKED	费城 NPT 居民/非居民的来源划分细则	
+PA	D2	UNMARKED	Act 32 税务征收委员会的具体名单与 PSD 代码	
+AL	A1	C	个税：ADOR 的 Individual & Corporate 处同时管个税、公司税、合伙/S 公司、fiduciary 与预扣。	https://www.revenue.alabama.gov/individual-corporate/
+AL	A2	C	销售与使用税：州销售与使用税 + 县/市地方销售税。官方提供 ONE SPOT：把州与地方销售税、使用税、租赁税、住宿税统一电子申报与缴纳。	https://www.revenue.alabama.gov/division/sales-use/
+AL	A3	C	企业层税与注册：实体层除公司所得税外，还有 **Business Privilege Tax**（按净值等基数）与金融机构消费税；与销售税、预扣税分属不同申报。	https://www.revenue.alabama.gov/individual-corporate/
+AL	A4	C	实体注册与年度义务：实体设立与年报归州务卿；税务账户（含 ONE SPOT）归 ADOR。**SOS 页本轮仅确认域名可达、未取得正文，标待核实**	https://www.sos.alabama.gov
+AL	A5	C	预扣与劳动税：有州预扣税（withholding），由 ADOR 的 Individual & Corporate 处管理；UI 归州劳动部门，入口以官方现查。	https://www.revenue.alabama.gov/individual-corporate/
+AL	D1	D	"AL 是否有地方所得税（**不得按""无""使用**）"	
+AL	D2	D	AL 个税与公司税税率结构	
+AL	D3	D	是否存在州级 franchise tax（否定性存在断言）	
+CO	A1	C	个税：CO 的 Revenue Online 可办税种含 Individual Income Tax 与 Business Income Tax（官方页面明列），另有预扣税。	https://tax.colorado.gov/sales-use-tax
+CO	A2	C	销售与使用税：州销售税 + 地方（市/县/特别区）销售税。官方明示 **home rule 城市自征自缴**：SUTS 系统既办州代征销售税，也办 participating home-rule 城市的自征销售税。	https://tax.colorado.gov/sales-use-tax
+CO	A3	C	企业层税与注册：除所得税外，州层另有 Retail Delivery Fee 与 Severance Tax 等；零售配送费按配送笔数计，不并入销售税。	https://tax.colorado.gov/sales-use-tax
+CO	A4	C	实体注册与年度义务：实体设立与年报归州务卿；销售税许可证（Sales Tax Account/License）归 DOR，需单独申请与续期。	https://tax.colorado.gov/sales-tax-account-license
+CO	A5	C	预扣与劳动税：有州预扣税（Withholding Tax），在 Revenue Online 申报；UI 归州劳动与就业部门，入口以官方现查。	https://tax.colorado.gov/sales-use-tax
+CO	D1	D	CO 个税税率结构（单一）与现行税率	
+CO	D2	D	CO 州务卿域名（本轮未取得页面）	
+DC	A4	C	实体注册与年度义务：实体注册与执照归 DLCP（Basic Business License），税务归 OTR，两条线分开。	https://dlcp.dc.gov
+DC	D1	D	DC 个税具体税率表与标准扣除额（按年度 tax book 现查）	
+DC	D2	D	unincorporated business tax 的适用门槛	
+DE	A1	C	个税：DE 有个人净所得税（Personal Income Tax），DOR 设专门 FAQ 页（申报、退税与常见问题）。	https://revenue.delaware.gov/personal-income-tax/
+DE	A2	C	销售与使用税：DE 不对消费者征销售税，取而代之的是对**营业总收入**征收的 Gross Receipts Tax：官方 FAQ 明示该税由卖方缴纳、不由消费者承担，且货物直发州外不征（费率与排除额见 `facts.md` B1）。	https://revenue.delaware.gov/business/gross-receipts-tax/
+DE	A3	C	企业层税与注册：实体层核心是 Gross Receipts Tax + 州 Business License；两者按活动类型分别定，费率与排除额见 `facts.md` B1 与官方 Tax Tips。	https://revenue.delaware.gov/tax-tips/
+DE	A4	C	实体注册与年度义务：实体设立归 Division of Corporations（域名已实测可达）；这与税务登记是两条独立流程。 [首页来源，待核正文]	https://corp.delaware.gov
+DE	A5	C	预扣与劳动税：有州预扣税（Employer Withholding）；UI 归州劳动部门，入口以官方现查。	https://revenue.delaware.gov/business/gross-receipts-tax/
+DE	B1	C	Gross Receipts Tax 费率区间与月度/季度排除额区间（按业务活动类型分档）（0.0945%–1.9914%（石油产品另按可变率，最高 2.4218%）；排除额一般 10 万美元/月起，最高 125 万美元）	https://revenue.delaware.gov/business/gross-receipts-tax/
+DE	D1	D	DE 是否完全无地方销售税（本包按“无”使用）	
+DE	D2	D	DE 个税税率结构与现行税率	
+IA	A1	C	个税：IDR 设 Individual Income Tax 指引专章；税率结构与数值按官方现查。	https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax
+IA	A2	C	销售与使用税：州销售税之外，市/县可经本地公投开征 **Local Option Sales Tax**（地方选择销售税），属地方层、非州统一税率。	https://tax.iowa.gov/resources/local-government
+IA	A4	C	实体注册与年度义务：实体设立与年报归州务卿；税务登记归 IDR（GovConnectIowa 门户）。	https://tax.iowa.gov
+IA	A5	C	预扣与劳动税：有州预扣税，IDR 每年发布预扣计算公式与税表（官方新闻可见）；UI 归州劳动力发展部门，入口以官方现查。	https://tax.iowa.gov/taxes/tax-guidance/individual-income-tax
+IA	D1	D	"IA 是否有地方所得税（**不得按""无""使用**）"	
+IA	D2	D	IA 个税税率结构与现行税率	
+IA	D3	D	是否存在州级 franchise tax（否定性存在断言）	
+IN	A2	C	销售与使用税：IN 征州销售与使用税；县可另征 innkeeper's tax、food-and-beverage tax 等地方税种，按具体地点核。	https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/corporate-sales-tax-history
+IN	A3	C	企业层税与注册：IN 企业层有公司所得税与金融机构税等，实体注册在 SOS；销售税、预扣税与公司税账户经 INTIME 办理。	https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/corporate-sales-tax-history
+IN	A4	C	实体注册与年度义务：实体设立与年报归 Secretary of State；税务登记与 INTIME 账户归 Department of Revenue。	https://www.in.gov/sos
+IN	D1	D	IN SOS 实体注册页正文未取得，不据此下结论	
+IN	D2	D	县所得税具体税率清单按 Departmental Notice	
+IN	D3	D	IN 失业保险机关与工资基数未取得官方正文	
+KY	A1	C	个税：KY 征州个人所得税，税率按税年与最新立法现查（见 facts B1-1）；非居民与部分年度居民另用专门表格。	https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
+KY	A2	C	销售与使用税：KY 征州销售与使用税，并为 SST full 成员；使用税抵免仅限他州州级销售税，市/县/外国销售税不可抵免（见 facts B1-2）。	https://revenue.ky.gov/Business/Sales-Use-Tax/pages/default.aspx
+KY	A3	C	企业层税与注册：KY 企业层有公司所得税与 LLET；穿透实体须按官方说明申报相应表格，实体注册在 Secretary of State。	https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
+KY	A4	C	实体注册与年度义务：实体设立与年报归 Secretary of State；税务登记、MyTaxes 账户与各项申报归 Department of Revenue。	https://www.sos.ky.gov
+KY	A5	C	预扣与劳动税：KY 雇主预扣经 MyTaxes 办理，预扣与销售/使用税各有单独申报频率；具体截止日按 DOR 税务日历现查。	https://revenue.ky.gov/Documents/4-10-25%20Reminder%20Withholding%20and%20Sales%20%26%20Use%20Tax%20April%20Due%20Dates.pdf
+KY	B1-1	C	KY 个人所得税一般税率（2026 税年起）（3.5%（HB 1 自 2026-01-01 起适用））	https://revenue.ky.gov/Forms/INSTR-41APTE(I)%20(2025).pdf
+KY	B1-2	C	KY 使用税税率与抵免边界（6%；抵免仅限他州州级销售税，市/县/外国销售税不可抵）	https://revenue.ky.gov/Forms/740-NP%20Packet%20Instructions%20(2025).pdf
+KY	D1	D	KY DOR 页面 WebFetch 直连失败，正文来自缓存，须现场复核	
+KY	D2	D	LLET 税基、门槛与废止状态本包不作结论	
+KY	D3	D	地方 occupational license fee 的具体市镇清单未取得官方清单	
+LA	A4	C	实体注册与年度义务：实体注册归 Secretary of State；税务归 Department of Revenue，两条线分开。	https://www.sos.la.gov
+LA	D1	D	各 parish 的地方销售税率与组合（按 LATA 现查）	
+LA	D2	D	LA franchise tax 的税基与废止状态（本包不作结论，待官方清单）	
+MD	A1	C	个税：Comptroller 设 Individuals 专章（个税申报、PTE 申报、预扣）；另有县/市地方所得税，税率由各地方自定，须逐地核。	https://www.marylandtaxes.gov/individuals/tax-services.html
+MD	A2	C	销售与使用税：Comptroller 设 Sales and Use Tax 专章（含酒精税等分项）；州级销售税，无地方销售税组件。	https://www.marylandtaxes.gov/businesses/tax-services.html
+MD	A3	C	企业层税与注册：实体层有 PTE 选择（穿透实体在实体层申报），与个税申报相互影响；须按 Comptroller 的 PTE 指引处理。	https://www.marylandtaxes.gov/individuals/tax-services.html
+MD	A4	C	实体注册与年度义务：实体设立与年报归 SDAT（域名本轮被 CDN 拦截，未取得页面内容）；税务登记归 Comptroller。 [首页来源，待核正文]	https://www.marylandtaxes.gov
+MD	A5	C	预扣与劳动税：有州预扣税（Withholding），Comptroller 提供月度/季度/季节性/年度申报；UI 归州劳动部门，入口以官方现查。	https://www.marylandtaxes.gov/businesses/tax-services.html
+MD	D1	D	MD 县/市地方所得税的官方页面（本轮 404，断言按 tier D 处理）	
+MD	D2	D	MD 个税税率结构与现行税率	
+MI	A3	C	企业层税与注册：MI 企业层有公司所得税（CIT）与穿透实体税，旧 Michigan Business Tax 不再对新纳税人适用；销售税许可须单独登记，实体注册在 LARA。	https://www.michigan.gov/taxes/mitreasuryeservices
+MI	A4	C	实体注册与年度义务：实体设立与年报归 LARA；税务登记、销售税许可与预扣账户归 Treasury，两条线分开。	https://www.michigan.gov/lara
+MI	A5	C	预扣与劳动税：MI 有州预扣税，失业保险由 Unemployment Insurance Agency 另管；预扣税表按税年更新。	https://www.michigan.gov/taxes
+MI	D1	D	LARA 实体注册与年报页正文未取得，不能据首页下结论	
+MI	D2	D	Treasury 预扣专章页未取得，预扣税率与申报频率按官方现查	
+MI	D3	D	底特律市所得税的具体适用市镇与费率按当地官方现查	
+MS	A1	C	个税：MS DOR 设 Individual Income Tax 专章（申报、退税、表格、公告）。	https://www.dor.ms.gov/individual
+MS	A2	C	销售与使用税：MS DOR 设 Sales & Use Tax 专章（含税率与入门说明）；地方层另有市/县加征，按官方税率表现查。	https://www.dor.ms.gov/business/sales-and-use-tax
+MS	A3	C	"企业层税与注册：MS **有** 公司所得税（corporate income tax）**与 franchise tax（按在州内投入/使用的资本额计征，与所得税合并申报）**——官方 Form 83-105/83-110 说明与法案文本均明文；旧版""无 franchise tax""系错误断言，已更正。franchi"	https://www.dor.ms.gov/sites/default/files/tax-forms/business/83100248.pdf
+MS	A4	C	实体注册与年度义务：实体设立与年报归州务卿；税务登记归 MS DOR。**注意：SOS 页本轮仅确认域名可达、未取得正文，本行属单源、标待核实**	https://www.sos.ms.gov
+MS	A5	C	预扣与劳动税：有州预扣税；UI 归州就业保障部门，入口以官方现查。	https://www.dor.ms.gov/individual
+MS	D1	D	MS 地方销售税的层级（市/县）与是否有地方所得税	
+MS	D2	D	MS 个税税率结构与现行税率	
+NC	A1	C	个税：NCDOR 税种导航列有个税（Individual Income Tax）与预扣税；税率结构与数值按 NCDOR 现查，本包不给数值。	https://www.ncdor.gov/taxes-forms/individual-income-tax
+NC	A2	C	销售与使用税：NCDOR 设有 Sales and Use Tax 专章（E-500 申报）；除州税外，县政府可征地方销售与使用税；官方公告显示已有县加征（具体县名、生效日与幅度见 `facts.md` B1）。	https://www.ncdor.gov/taxes-forms/sales-and-use-tax
+NC	A3	C	企业层税与注册：企业层同时有企业所得税与**特许经营税（franchise）**，另有 Privilege License Tax；三者不是一回事，不得混称。	https://www.ncdor.gov/taxes-forms/individual-income-tax
+NC	A4	C	实体注册与年度义务：实体设立与年报归州务卿；税号与预扣账户归 NCDOR，两条线分开办。 [首页来源，待核正文]	https://www.ncdor.gov
+NC	A5	C	预扣与劳动税：有州预扣税（Withholding Tax），按 NCDOR 预扣专章办理；UI 由州就业安全部门管理，入口以官方现查。	https://www.ncdor.gov/taxes-forms/individual-income-tax
+NC	B1	D	Mecklenburg 县地方销售与使用税加征（原断言含具体起征日与 1%，本轮未取得官方公告正文；**旧来源是 individual-income-tax 页，主题不符**）	https://www.ncdor.gov/local-government
+NC	D1	D	NC 是否有地方所得税（本包按“无”使用，须核 NCDOR）	
+NC	D2	D	NC 个税税率结构（单一/分级）与现行税率	
+NV	A1	C	个税：官方 Tax Types 清单逐一枚举 DOR 征管的税种，其中**没有个人所得税**（有 Commerce Tax、Modified Business Tax、销售税、房产税等）。据此判断 NV 不征州个人所得税。	https://tax.nv.gov/tax-types/
+NV	A2	C	销售与使用税：州销售与使用税之外，地方层有销售税组件；地方财政与销售税由 DOR 的地方政府条线管理。	https://tax.nv.gov/tax-types/sales-tax-use-tax/
+NV	A3	C	企业层税与注册：无州个税不代表无企业税负：**Commerce Tax** 按行业总收入、**Modified Business Tax** 按工资单计征，两者基数不同。	https://tax.nv.gov/tax-types/commerce-tax/
+NV	A4	C	实体注册与年度义务：实体设立与年报归州务卿（域名已实测可达）；营业执照（state business license）与新州的税务登记归 DOR。 [首页来源，待核正文]	https://www.nvsos.gov
+NV	A5	C	预扣与劳动税：无州个税预扣；但雇主仍可能因 **Modified Business Tax**（按工资）产生申报义务。	https://tax.nv.gov/tax-types/modified-business-tax/
+NV	D1	D	NV 地方销售税的具体层级与最高组合率	
+NV	D2	D	NV 州营业执照与 DOR 登记的先后顺序（以官方现查）	
+OH	A4	C	实体注册与年度义务：实体设立与年报归 Secretary of State；税务登记与 CAT/CTHT 归 Department of Taxation，两条线分开。	https://ohio.gov/business
+OH	D1	D	市级所得税的具体市镇清单与费率（按 thefinder.tax.ohio.gov 现查）	
+OH	D2	D	CAT 的 2025 HB 96 立法细节（免税额/最低税变化，本包只登记门槛与税率）	
+OK	A1	C	个税：Oklahoma Tax Commission 设 Individuals 专章（个税申报、退税、抵免）；税率结构按官方现查。	https://oklahoma.gov/tax/individuals.html
+OK	A2	C	销售与使用税：官方明示：销售税在州层征收外，若交易发生在另征销售税的县或市镇范围内，这些地方税也会叠加适用。	https://oklahoma.gov/tax/businesses/sales-use-tax.html
+OK	A3	C	企业层税与注册：资源开采类另有 Gross Production Tax（按产值）；与销售税、预扣税分属不同申报线。	https://oklahoma.gov/tax/businesses/withholding.html
+OK	A4	C	实体注册与年度义务：实体设立与年报归州务卿；税务登记（含销售税许可证）归 Tax Commission。	https://oklahoma.gov/tax/individuals.html
+OK	A5	C	预扣与劳动税：有州预扣税（Withholding Tax），Tax Commission 设专章；UI 归州就业保障委员会，入口以官方现查。	https://oklahoma.gov/tax/businesses/withholding.html
+OK	D1	D	OK 是否有地方所得税（本包按“无”使用）	
+OK	D2	D	OK 个税税率结构（分级）与现行税率	
+OR	A4	C	实体注册与年度义务：实体注册归 Secretary of State；税务归 Department of Revenue，两条线分开。	https://sos.oregon.gov/business
+OR	D1	D	OR CAT 门槛与税率（按 DOR 现查）	
+OR	D2	D	地方企业税（Portland Business License / Multnomah BIT）的具体规则	
+SC	A1	C	个税：SCDOR 设 Individual Income Tax 专章；税率结构与数值按 SCDOR 现查。	https://dor.sc.gov/business-income-taxes
+SC	A2	C	销售与使用税：官方公布全州销售税率（数值见 `facts.md` B1）；不同行业与市镇可能叠加地方销售税，逐项列在 Sales & Use Tax Index。	https://dor.sc.gov/sales-use-tax-index
+SC	A4	C	实体注册与年度义务：实体设立与年报归州务卿；税务登记归 SCDOR。	https://dor.sc.gov
+SC	A5	C	预扣与劳动税：有州预扣税（Withholding），SCDOR 提供 W-2/1099 上传通道；UI 由州就业机关管理，入口以官方现查。	https://dor.sc.gov/taxes-tax-types/withholding
+SC	B1	C	南卡全州销售税率 6%（6%）	https://dor.sc.gov/sales-use-tax-index
+SC	D1	D	"SC 是否有地方所得税（**不得按""无""使用**）"	
+SC	D2	D	SC 企业所得税税率与个税税率结构	
+SC	D3	D	是否存在州级 franchise tax（否定性存在断言）	
+VA	A1	C	个税：VA 征州个人所得税；与 PA 有工资类报酬互惠（见 interstate/data/reciprocity.yaml），他州来源所得另有抵免机制；跨州见 interstate 层。	https://www.tax.virginia.gov/forms/?search=763&year=All&category=1&page=1
+VA	A2	C	销售与使用税：VA 征州销售与使用税，地方可加征销售税附加；具体税率按 locality code 查询工具现查，远程卖家与市场促进者规则另查官方专章。	https://www.tax.virginia.gov/eforms
+VA	A3	C	企业层税与注册：VA 企业层有公司所得税、银行特许经营税与穿透实体税；实体注册在 SCC，税务登记在 Department of Taxation。	https://www.tax.virginia.gov/eforms
+VA	A4	C	实体注册与年度义务：实体设立与年报归 State Corporation Commission；税务登记与 eForms/eServices 归 Department of Taxation。	https://www.scc.virginia.gov
+VA	A5	C	预扣与劳动税：VA 雇员在州内工作即触发预扣登记；VA-6 与 W-2/1099 须按官方指南申报；失业保险归 VEC，税务与 VEC 账户自 2026-08-01 起不再互联。	https://prd-tax.virginiainteractive.org/sites/default/files/vatax-pdf/employer-withholding-instructions.pdf
+VA	B1-1	C	VA 雇主年度预扣汇总与工资报表截止时点（VA-6 / VA-6H 连同 W-2 / 1099 于次年 1 月 31 日到期）	https://prd-tax.virginiainteractive.org/sites/default/files/vatax-pdf/employer-withholding-instructions.pdf
+VA	D1	D	VA 核心页 WebFetch 直连失败，正文来自缓存，须现场复核	
+VA	D2	D	个税税率表与标准扣除按官方 tax book 现查，本包不给数值	
+VA	D3	D	SCC 注册页与地方 BPOL 清单未取得正文	
+WI	A1	C	个税：WI 征州个人所得税；与 IL/IN/KY/MI 有工资类报酬互惠（见 interstate/data/reciprocity.yaml），其他州来源所得另有抵免机制；跨州见 interstate 层。	https://www.revenue.wi.gov/Pages/FAQS/pcs-work.aspx
+WI	A2	C	销售与使用税：WI 征州销售与使用税，部分县另征县销售税；远程卖家与 marketplace provider 规则按官方现查，地方组件须按具体地址核。	https://revenue.wi.gov/Pages/FAQS/pcs-topics.aspx
+WI	A3	C	企业层税与注册：WI 企业层有 corporation franchise or income tax；收入、销售与预扣均归 DOR 的 Income, Sales and Excise Tax 部门，实体注册另归 DFI。	https://www.revenue.wi.gov/Pages/Contact/ise.aspx
+WI	A4	C	实体注册与年度义务：实体设立与年报归 DFI；税务登记、销售税许可与预扣账户归 DOR，两条线分开。	https://www.wdfi.org
+WI	A5	C	预扣与劳动税：WI 雇员预扣归 DOR，失业保险归 Department of Workforce Development；关闭企业须分别关闭 withholding、sales/use 与 income/franchise 账户。	https://revenue.wi.gov/Pages/FAQS/ise-closebus.aspx
+WI	B1-1	C	WI 工资类报酬互惠州（IL / IN / KY / MI；仅限雇员所得，不含财产出售、租金、彩票等）	https://www.revenue.wi.gov/Pages/FAQS/pcs-work.aspx
+WI	B1-2	C	WI 远程卖家经济联结口径（官方页说明，历史门槛数值已随立法调整）（按 revenue.wi.gov 远程卖家专章现查，不沿用旧门槛）	https://revenue.wi.gov/Pages/FAQS/pcs-topics.aspx
+WI	D1	D	WI DOR 全部核心页 WebFetch 直连失败，正文均来自搜索引擎缓存，须现场复核	
+WI	D2	D	征县销售税的具体县清单与费率按 DOR 现查	
+WI	D3	D	DFI 实体注册页与 DWD 失业保险页未取得正文	
+WV	A1	C	个税：WV 征州个人所得税，2026 年经立法全面下调并按官方税率表执行（见 facts B1-1）；与 OH/PA/MD/VA/KY 有工资类报酬互惠，按互惠数据文件逐对核。	https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx/
+WV	A2	C	销售与使用税：WV 合并销售与使用税含州与地方组件；部分市镇的特殊区 excise tax 替代销售税，具体税率按官方现查。	http://tax.wv.gov/BUSINESS/SALESANDUSETAX/Pages/SalesAndUseTax.aspx
+WV	A3	C	企业层税与注册：WV 企业层有公司净所得税、穿透实体税与 BOT；TSD 100 为官方商务税综合指南，实体注册另归 Secretary of State。	http://tax.wv.gov/Documents/TSD/tsd100.pdf
+WV	A4	C	实体注册与年度义务：实体设立与年报归 Secretary of State；税务登记、MyTaxes 账户与 CST/IT 申报归 State Tax Department。	https://sos.wv.gov
+WV	A5	C	预扣与劳动税：WV 雇主预扣须于次月 15 日前缴纳并按季申报 IT-101Q；自 2027 税年起 W-2 等信息申报通过 IRIS 提交。	https://tax.wv.gov/Business/Withholding/Pages/WithholdingTaxForms.aspx
+WV	B1-1	C	WV 2026 个人所得税调整后最低档税率（2.11%（2026 年立法下调后，税率表按官方页现查））	https://tax.wv.gov/Individuals/Pages/PersonalIncomeTaxReductionBill.aspx/
+WV	B1-2	C	WV 州销售税率（不含地方组件）（6%（TSD 100 官方指南））	http://tax.wv.gov/Documents/TSD/tsd100.pdf
+WV	D1	D	WV 核心页 WebFetch 直连失败，正文来自缓存，须现场复核	
+WV	D2	D	BOT 适用市镇清单与费率按各市官方现查	
+WV	D3	D	地方销售税叠加细节与 Secretary of State 注册页未取得正文	

@@ -1,0 +1,16 @@
+# 失效官方来源 URL 修复映射（2026-12-17 实测）
+# key = 州|断言ID；value = 已验证可抓正文的官方深链
+# 仅替换来源列中精确的旧 URL；不改动断言文本。
+fixes:
+  MA|A2: https://www.mass.gov/info-details/tax-rates
+  MA|A6: https://www.mass.gov/guides/sales-and-use-tax
+  MA|A7: https://www.mass.gov/guides/sales-and-use-tax
+  MA|B1-2: https://www.mass.gov/info-details/tax-rates
+  DC|A2: https://otr.cfo.dc.gov/page/sales-use-tax
+  DC|A5: https://otr.cfo.dc.gov/es/node/1697946
+  LA|A1: https://revenue.la.gov/individuals
+  LA|A5: http://revenue.louisiana.gov/businesses/widely-used-tax-types/withholding
+  OR|A1: https://www.oregon.gov/DOR/programs/businesses/Pages/default.aspx
+  OR|A5: https://www.oregon.gov/dor/forms/FormsPubs/withholding-tax-formulas_206-436_2026.pdf
+  NY|A1: https://www.tax.ny.gov/pit/file/default.htm
+  IL|C1: https://www.illinois.gov/revenue.html

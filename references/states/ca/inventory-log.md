@@ -42,3 +42,9 @@ watch: "已实际打开检查的页面清单与其访问日期，失败页需重
 - 首轮试点 11 次尝试：成功 6、失败 5（失败率约 45%）。
 - 二轮针对性检索（WebSearch）成功命中 EDD / CDTFA 权威页，补上试点缺口。
 - 结论：EDD/CDTFA 直接 WebFetch 有拦截，但经 WebSearch 命中官方 PDF/深链可覆盖核心主题；DCC 仍受限，大麻许可只能导航级。深链判据因此下调为 ≥2。
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-CA-A11-20261217-895ff1ef | A11 | https://cdtfa.ca.gov/taxes-and-fees/sutprograms.htm | 200 | 2026-12-17T03:31:28+00:00 | `1e3fdba1be7c7671…` | Taxes & Fees Tax Resources Calculators Tax Education Forms & Publications Industry Guides Tax Guide for Local Jurisdictions and Districts Research & Data Tools  |
+| EV-CA-A8-20261217-1f37068a | A8 | https://edd.ca.gov/en/payroll_taxes/Determine_Taxable_Wages | 200 | 2026-12-17T03:31:23+00:00 | `f4d360e7e6996f9c…` | Determine Taxable Wages and Calculate Taxes Skip to Main Content English language options Select Your Language English عربي (Arabic) հայերեն (Armenian) 简体中文 (Ch |

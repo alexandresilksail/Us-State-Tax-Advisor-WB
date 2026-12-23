@@ -38,3 +38,13 @@ watch: "已实际打开检查的页面清单与其访问日期，失败页需重
 - 德州包内 `ny.gov` / businessexpress 域名：0 处。
 - 出现的 NYC / LLCTA / Yonkers 等词均在"禁止/无"语境（说明德州无此规则），非套用纽约规则。
 - 联邦 BOI（fincen.gov）标注为联邦层，未写成德州州法。
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-TX-B1-2-20261217-e9df7b6d | B1-2 | https://comptroller.texas.gov/taxes/franchise/ | 200 | 2026-12-17T03:32:00+00:00 | `70eea2fab488c822…` | Franchise Tax Skip navigation Don Huffines Texas Comptroller of Public Accounts Don Huffines Texas Comptroller of Public Accounts Menu Don Huffines Texas Comptr |
+| EV-TX-A9-20261217-3e0586a7 | A9 | https://comptroller.texas.gov/taxes/ | 200 | 2026-12-17T03:31:54+00:00 | `e9561a62e946add6…` | Franchise Tax Search Account Status Terminate or Reinstate a Business Motor Vehicle Taxes and Surcharges Property Tax Assistance All Taxes and Fees Tax Informat |
+| EV-TX-A4-20261217-9e3f8067 | A4 | https://comptroller.texas.gov/taxes/franchise/ | 200 | 2026-12-17T03:31:42+00:00 | `70eea2fab488c822…` | Franchise Tax Skip navigation Don Huffines Texas Comptroller of Public Accounts Don Huffines Texas Comptroller of Public Accounts Menu Don Huffines Texas Comptr |
+| EV-TX-A3-20261217-0b38ea84 | A3 | https://comptroller.texas.gov/taxes/franchise/ | 200 | 2026-12-17T03:31:37+00:00 | `70eea2fab488c822…` | Franchise Tax Skip navigation Don Huffines Texas Comptroller of Public Accounts Don Huffines Texas Comptroller of Public Accounts Menu Don Huffines Texas Comptr |
+| EV-TX-A1-20261217-190d9544 | A1 | https://comptroller.texas.gov/taxes/ | 200 | 2026-12-17T00:32:41+00:00 | `e9561a62e946add6…` | Texas Taxes Skip navigation Don Huffines Texas Comptroller of Public Accounts Don Huffines Texas Comptroller of Public Accounts Menu Don Huffines Texas Comptrol |
+| EV-TX-A5-20261217-bd668b57 | A5 | https://comptroller.texas.gov/taxes/sales/ | 200 | 2026-12-17T03:31:46+00:00 | `0ee1ed978ac4b01e…` | Permit Application Franchise Tax Search Account Status Terminate or Reinstate a Business Motor Vehicle Taxes and Surcharges Property Tax Assistance All Taxes an |

@@ -39,3 +39,17 @@ watch: "已实际打开检查的页面清单与其访问日期，失败页需重
 - 佛州包内 `ny.gov` / businessexpress 域名：0 处。
 - 出现的 NYC / LLCTA / Yonkers 等词均在"禁止/无"语境（说明佛州无此规则），非套用纽约规则。
 - 联邦 BOI（fincen.gov）标注为联邦层，未写成佛州州法。
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-FL-C4-20261217-405a5141 | C4 | https://floridarevenue.com/taxes/eservices/pages/rtlogin.aspx | 200 | 2026-12-17T03:33:37+00:00 | `d868f0f0ce1b56ca…` | eServices . |
+| EV-FL-C3-20261217-0381ef5c | C3 | https://floridarevenue.com/taxes/eservices/Pages/sutlogin.aspx | 200 | 2026-12-17T03:33:30+00:00 | `17c4f18e9caa2753…` | eServices account and to receive a user ID and password. |
+| EV-FL-B1-2-20261217-f26ff816 | B1-2 | https://floridarevenue.com/taxes/pages/default.aspx | 200 | 2026-12-17T03:33:24+00:00 | `e2558edd378af4cb…` | Taxes, Fees, and Remittances Enroll to eFile and Pay More eServices... |
+| EV-FL-B1-1-20261217-a575f9a1 | B1-1 | https://floridarevenue.com/taxes/taxesfees/pages/discretionary.aspx | 200 | 2026-12-17T03:33:13+00:00 | `a8641a4c94a2564e…` | Discretionary Sales Surtax Turn on more accessible mode Turn off more accessible mode Skip to Main Content Home Child Support Property Tax General Tax Tax Data  |
+| EV-FL-A8-20261217-366574ec | A8 | https://floridarevenue.com/taxes/taxesfees/pages/discretionary.aspx | 200 | 2026-12-17T03:33:03+00:00 | `a8641a4c94a2564e…` | Discretionary Sales Surtax Turn on more accessible mode Turn off more accessible mode Skip to Main Content Home Child Support Property Tax General Tax Tax Data  |
+| EV-FL-A7-20261217-50ad7c8b | A7 | https://floridarevenue.com/taxes/eservices/Pages/sutlogin.aspx | 200 | 2026-12-17T03:32:54+00:00 | `17c4f18e9caa2753…` | eServices account and to receive a user ID and password. |
+| EV-FL-A5-20261217-e496c936 | A5 | https://floridarevenue.com/taxes/rt | 200 | 2026-12-17T03:32:46+00:00 | `d1c91f063f15ba55…` | Reemployment Tax Turn on more accessible mode Turn off more accessible mode Skip to Main Content Home Child Support Property Tax General Tax Tax Data Contact Ad |
+| EV-FL-A4-20261217-3082e9ff | A4 | https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx | 200 | 2026-12-17T03:32:30+00:00 | `5978949699567f72…` | Discretionary Sales Surtax Many Florida counties have a discretionary sales surtax (county tax) that applies to most transactions subject to the sales or use ta |
+| EV-FL-A3-20261217-484a96ae | A3 | https://floridarevenue.com/taxes/businesses/Pages/newbusiness_startup.aspx | 200 | 2026-12-17T03:32:20+00:00 | `e09e7b5c2cf10198…` | Businesses Tax Information Publications Tax Law Library External Resources Small Business Development Center Page Content New Business Start-Up Kit New Business |
+| EV-FL-A1-20261217-c19c34b6 | A1 | https://floridarevenue.com/taxes/pages/default.aspx | 200 | 2026-12-17T03:32:11+00:00 | `e2558edd378af4cb…` | Taxes, Fees, and Remittances Enroll to eFile and Pay More eServices... |

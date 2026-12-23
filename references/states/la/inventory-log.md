@@ -22,3 +22,10 @@ watch: "实际打开过的官方页面清单及其摘录；失败/未取得正�
 | URL | 问题 | 处理 |
 |---|---|---|
 | https://www.sos.la.gov | 域名可达但本轮未取得正文（州务卿页） | 只作线索；断言降 C/D，须现场复核 |
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-LA-B1-1-20261217-c6e2b237 | B1-1 | https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana | 200 | 2026-12-17T03:13:19+00:00 | `a394b635ef6eb18c…` | Louisiana?, Louisiana Department of Revenue Skip to Main Content An official Louisiana.gov website. |
+| EV-LA-A3-20261217-725d34db | A3 | https://revenue.louisiana.gov/businesses | 200 | 2026-12-17T03:13:14+00:00 | `66a7694ae5231c0b…` | Franchise Oil Site Restoration Oil Severance Tax Timber Filing Dates November 2026 Mineral Severance Tax Surface Mining and Reclamation Fee Timber Severance Tax |
+| EV-LA-A2-20261217-faeb5e04 | A2 | https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana | 200 | 2026-12-17T03:13:06+00:00 | `a394b635ef6eb18c…` | Louisiana?, Louisiana Department of Revenue Skip to Main Content An official Louisiana.gov website. |

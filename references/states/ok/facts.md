@@ -9,13 +9,6 @@ watch: "断言是否仍成立；B 类数值是否需按税年刷新"
 
 | ID | 断言 | 来源 | tier | 核验日 | 复核 |
 |---|---|---|---|---|---|
-| A1 | 个税：Oklahoma Tax Commission 设 Individuals 专章（个税申报、退税、抵免）；税率结构按官方现查。 | https://oklahoma.gov/tax/individuals.html | C | 2026-12-11 | 2027-06-11 |
-| A2 | 销售与使用税：官方明示：销售税在州层征收外，若交易发生在另征销售税的县或市镇范围内，这些地方税也会叠加适用。 | https://oklahoma.gov/tax/businesses/sales-use-tax.html | C | 2026-12-11 | 2027-06-11 |
-| A3 | 企业层税与注册：资源开采类另有 Gross Production Tax（按产值）；与销售税、预扣税分属不同申报线。 | https://oklahoma.gov/tax/businesses/withholding.html | C | 2026-12-11 | 2027-06-11 |
-| A4 | 实体注册与年度义务：实体设立与年报归州务卿；税务登记（含销售税许可证）归 Tax Commission。 | https://oklahoma.gov/tax/individuals.html | C | 2026-12-11 | 2027-06-11 |
-| A5 | 预扣与劳动税：有州预扣税（Withholding Tax），Tax Commission 设专章；UI 归州就业保障委员会，入口以官方现查。 | https://oklahoma.gov/tax/businesses/withholding.html | C | 2026-12-11 | 2027-06-11 |
-| D1 | OK 是否有地方所得税（本包按“无”使用） | — | D | 2026-12-11 | 2027-06-11 |
-| D2 | OK 个税税率结构（分级）与现行税率 | — | D | 2026-12-11 | 2027-06-11 |
 
 ## 使用规则
 

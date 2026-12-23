@@ -44,3 +44,8 @@ watch: "已实际打开检查的页面清单与其访问日期，失败页需重
 - 伊州包内 `ny.gov` / businessexpress 域名：0 处。
 - 出现的 NYC / LLCTA / MCTMT 等词均在“禁止/无/隔离”语境，非套用纽约规则。
 - 联邦 BOI（fincen.gov）标注为联邦层，未写成伊州州法。
+
+## 机器证据（record_evidence.py 写入，禁止手工修改）
+| 证据ID | 断言 | URL | HTTP | 抓取时间(UTC) | 正文哈希 | 原文摘录 |
+|---|---|---|---|---|---|---|
+| EV-IL-A7-20261217-25eddce2 | A7 | https://ilsos.gov/departments/business_services/home.html | 200 | 2026-12-17T03:34:36+00:00 | `4c864e786fe3b8a3…` | Departments Business Services Business Services Springfield Office 501 S. |

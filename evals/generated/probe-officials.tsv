@@ -1,0 +1,52 @@
+state	domain	http_status	canonical_len	error
+AK	tax.alaska.gov	200	3093	
+AL	revenue.alabama.gov	200	3932	
+AR	atap.arkansas.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+AZ	azdor.gov	403	0	HTTPError 403
+CA	cdtfa.ca.gov	200	3434	
+CO	cdor.colorado.gov	200	4337	
+CT	portal.ct.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+DC	otr.cfo.dc.gov	403	0	HTTPError 403
+DE	revenue.delaware.gov	200	5515	
+FL	floridarevenue.com	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+GA	dor.georgia.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+HI	tax.hawaii.gov	200	7235	
+IA	tax.iowa.gov	200	3595	
+ID	tax.idaho.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+IL	tax.illinois.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+IN	in.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+KS	ksrevenue.org	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+KY	revenue.ky.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+LA	revenue.louisiana.gov	403	0	HTTPError 403
+MA	mass.gov	200	5246	
+MD	marylandtaxes.gov	200	5401	
+ME	maine.gov	403	0	HTTPError 403
+MI	michigan.gov	200	6263	
+MN	revenue.state.mn.us	200	179	
+MO	dor.mo.gov	403	0	HTTPError 403
+MS	dor.ms.gov	200	10309	
+MT	mtrevenue.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+NC	ncdor.gov	200	5457	
+ND	nd.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+NE	revenue.nebraska.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+NH	revenue.nh.gov	403	0	HTTPError 403
+NJ	nj.gov	200	0	
+NM	tax.newmexico.gov	403	0	HTTPError 403
+NV	tax.nv.gov	200	2974	
+NY	tax.ny.gov	200	5647	
+OH	tax.ohio.gov	200	4036	
+OK	ok.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+OR	oregon.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+PA	pa.gov	403	0	HTTPError 403
+RI	tax.ri.gov	403	0	HTTPError 403
+SC	dor.sc.gov	200	4467	
+SD	dor.sd.gov	200	8263	
+TN	tn.gov	0	0	URLError: <urlopen error [SSL: UNEXPECTED_EOF_WHILE_READING]
+TX	comptroller.texas.gov	200	7743	
+UT	tax.utah.gov	403	0	HTTPError 403
+VA	tax.virginia.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+VT	tax.vermont.gov	403	0	HTTPError 403
+WA	dor.wa.gov	403	0	HTTPError 403
+WI	revenue.wi.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+WV	tax.wv.gov	0	0	URLError: <urlopen error Tunnel connection failed: 502 Bad G
+WY	revenue.wyo.gov	200	1083	
