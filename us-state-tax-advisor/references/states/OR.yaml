@@ -1,0 +1,23 @@
+schema_version: 1
+code: OR
+name_en: Oregon
+name_zh: 俄勒冈州
+official_domains: [oregon.gov]
+agencies:
+  tax: {name: Oregon Department of Revenue, url: https://www.oregon.gov/dor/programs/businesses/Pages/Bicycle-excise-tax.aspx, anchor: Oregon Department of Revenue, checked: 2026-12-24}
+  entity: {name: Department of Consumer and Business Services, url: https://www.oregon.gov/dor/programs/businesses/Pages/corp-requirements.aspx, anchor: Department of Consumer and Business Services, checked: 2026-12-24}
+  labor_ui: {name: Bureau of Labor and Industries, url: https://www.oregon.gov/boli/employers/Pages/prevailing-wage.aspx, anchor: Bureau of Labor and Industries, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.oregon.gov/DOR/pages/index.aspx, anchor: Personal Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx, anchor: Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.oregon.gov/business/Pages/index.aspx, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: county, url: https://www.oregon.gov/dor/programs/property/Pages/Senior-and-Disabled-Property-Tax-Deferral-Program.aspx, anchor: county property taxes, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.oregon.gov/dor/programs/businesses/Pages/Withholding-and-Payroll-tax.aspx, anchor: income tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://www.oregon.gov/dor/programs/property/Pages/Timber-Harvest-Taxes.aspx, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://www.oregon.gov/dor/programs/businesses/Pages/voluntary-disclosure.aspx, anchor: Estate Tax, checked: 2026-12-24}
+  special_taxes: {url: https://www.oregon.gov/DOR/programs/businesses/Pages/default.aspx, anchor: Excise Tax, checked: 2026-12-24}
+  licenses: {url: https://www.oregon.gov/business/Pages/index.aspx, anchor: Business License, checked: 2026-12-24}
+deep: null

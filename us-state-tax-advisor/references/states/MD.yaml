@@ -1,0 +1,23 @@
+schema_version: 1
+code: MD
+name_en: Maryland
+name_zh: 马里兰州
+official_domains: [marylandtaxes.gov, maryland.gov, dllr.state.md.us, www.marylandtaxes.gov, dat.maryland.gov, marylandcomptroller.gov]
+agencies:
+  tax: {name: Comptroller of Maryland, url: https://dat.maryland.gov/business-services, anchor: Comptroller of Maryland, checked: 2026-12-24}
+  entity: {name: Maryland State Department of Assessments and Taxation, url: https://dat.maryland.gov/business-services/business-filings-charter, anchor: Maryland State Department of Assessments and Taxation, checked: 2026-12-24}
+  labor_ui: {name: Maryland Department of Labor, url: https://www.dllr.state.md.us/whatsnews/govmoore-mdlabor-new-options-unemployment-cyber-incident-response.shtml, anchor: Maryland Department of Labor, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://dat.maryland.gov/property-assessments/real-property-procedural-manual, anchor: Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.marylandcomptroller.gov/content/dam/mdcomp/tax/legal-publications/tips/business/bustip8.pdf, anchor: Maryland sales and use tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://dat.maryland.gov/business-services/business-filings-charter, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: county, url: https://dat.maryland.gov/housing-affordability/office-state-tax-sale-ombudsman, anchor: County Tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://dat.maryland.gov/property-assessments/agriculture-use-and-agricultural-transfer-tax, anchor: taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://dat.maryland.gov/property-assessments/agriculture-use-and-agricultural-transfer-tax, anchor: property tax, checked: 2026-12-24}
+  estate_tax: {url: https://dat.maryland.gov/about-agency/common-faqs, anchor: estate tax, checked: 2026-12-24}
+  transfer_tax: {url: https://dat.maryland.gov/about-agency/contact-us/local-real-property-assessment-offices, anchor: Transfer Tax, checked: 2026-12-24}
+  licenses: {url: https://www.dllr.state.md.us/forms/oandpcomplaint.shtml, anchor: Professional Licensing, checked: 2026-12-24}
+deep: null

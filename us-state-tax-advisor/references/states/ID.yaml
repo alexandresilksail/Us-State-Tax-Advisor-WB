@@ -1,0 +1,22 @@
+schema_version: 1
+code: ID
+name_en: Idaho
+name_zh: 爱达荷州
+official_domains: [tax.idaho.gov, idaho.gov, labor.idaho.gov, sos.idaho.gov, legislature.idaho.gov]
+agencies:
+  tax: {name: State Tax Commission, url: https://forms.sos.idaho.gov/tort-claim-form/, anchor: State Tax Commission, checked: 2026-12-24}
+  entity: {name: Idaho Secretary of State, url: https://forms.sos.idaho.gov/business-appointment-request/, anchor: Idaho Secretary of State, checked: 2026-12-24}
+  labor_ui: {name: Local Government Registry Secretary of State, url: https://legislature.idaho.gov/capitol/information-center/, anchor: Local Government Registry Secretary of State, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://sos.idaho.gov/ucc/, anchor: state income tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://legislature.idaho.gov/legislative-directory-order-form-non-tax-exempt/, anchor: Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://sos.idaho.gov/business-forms/, anchor: Business Filings, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: city, url: https://tax.idaho.gov/taxes/sales-use/sales-tax/local-sales-tax/city-sales-tax/, anchor: City Sales Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://sos.idaho.gov/business-resources/business-faq/, anchor: withholding, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://tax.idaho.gov/taxes/sales-use/sales-tax/local-sales-tax/city-sales-tax/, anchor: Property Tax, checked: 2026-12-24}
+  special_taxes: {url: https://tax.idaho.gov/taxes/sales-use/sales-tax/local-sales-tax/city-sales-tax/, anchor: Cigarette Tax, checked: 2026-12-24}
+  licenses: {url: https://forms.sos.idaho.gov/tort-claim-form/, anchor: Professional Licenses, checked: 2026-12-24}
+deep: null

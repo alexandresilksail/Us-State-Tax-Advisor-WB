@@ -1,0 +1,24 @@
+schema_version: 1
+code: NV
+name_en: Nevada
+name_zh: 内华达州
+official_domains: [tax.nv.gov, nv.gov, detr.nv.gov, www.nvsos.gov]
+agencies:
+  tax: {name: Nevada Department of Taxation, url: https://tax.nv.gov/tax-types/bank-branch-excise-tax/, anchor: Nevada Department of Taxation, checked: 2026-12-24}
+  entity: {name: Show EmployNV Nevada Department of Employment Training and Rehabilitation, url: https://www.nv.gov/jobs, anchor: Show EmployNV Nevada Department of Employment Training and Rehabilitation, checked: 2026-12-24}
+  labor_ui: {name: Show EmployNV Nevada Department of Employment Training and Rehabilitation, url: https://www.nv.gov/jobs, anchor: Show EmployNV Nevada Department of Employment Training and Rehabilitation, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://tax.nv.gov/education/audits/, anchor: Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://tax.nv.gov/tax-types/sales-tax-use-tax/, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://tax.nv.gov/tax-types/modified-business-tax/, anchor: Tax Types, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: other, url: https://tax.nv.gov/about-nevada-department-of-taxation/department-of-taxation-leadership/, anchor: local tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://tax.nv.gov/manage-a-business/start-run-a-business/, anchor: Taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  property_tax: {url: https://tax.nv.gov/tax-types/property-tax-on-interstate-and-inter-county-properties/, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://tax.nv.gov/education/how-to-videos/, anchor: Estate Tax, checked: 2026-12-24}
+  transfer_tax: {url: https://tax.nv.gov/tax-types/real-property-transfer-tax/, anchor: Transfer Tax, checked: 2026-12-24}
+  special_taxes: {url: https://tax.nv.gov/faqs/, anchor: Excise Tax, checked: 2026-12-24}
+  licenses: {url: https://tax.nv.gov/about-nevada-department-of-taxation/, anchor: Business License, checked: 2026-12-24}
+deep: null

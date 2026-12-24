@@ -1,0 +1,22 @@
+schema_version: 1
+code: CA
+name_en: California
+name_zh: 加利福尼亚州
+official_domains: [cdtfa.ca.gov, edd.ca.gov, ftb.ca.gov, sos.ca.gov, oag.ca.gov, dir.ca.gov, abc.ca.gov, dcc.ca.gov]
+agencies:
+  tax: {name: California Department of Tax and Fee Administration, url: https://cdtfa.ca.gov/external-tax-resources.htm, anchor: California Department of Tax and Fee Administration, checked: 2026-12-24}
+  entity: {name: California Secretary of State, url: https://www.sos.ca.gov/business-programs/business-entities, anchor: California Secretary of State, checked: 2026-12-24}
+  labor_ui: {name: California Employment Development Department, url: https://cdtfa.ca.gov/services/registration.htm, anchor: California Employment Development Department, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://cdtfa.ca.gov/taxes-and-fees/use-tax/, anchor: state income tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://cdtfa.ca.gov/lawguides/vol1/sutr/sales-and-use-tax-regulations.html, anchor: Sales And Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://cdtfa.ca.gov/taxes-and-fees/business-taxes-committee.htm, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: other, url: https://cdtfa.ca.gov/industry/local-jurisdictions-and-districts/, anchor: Local Jurisdictions, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://edd.ca.gov/en/payroll_taxes/step-5-withhold-and-pay-payroll-taxes/, anchor: Personal Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm, anchor: Property Tax, checked: 2026-12-24}
+  special_taxes: {url: https://cdtfa.ca.gov/taxes-and-fees/sales-tax-rates-for-fuels.htm, anchor: Excise Tax, checked: 2026-12-24}
+  licenses: {url: https://cdtfa.ca.gov/taxes-and-fees/faqseller.htm, anchor: business license, checked: 2026-12-24}
+deep: null

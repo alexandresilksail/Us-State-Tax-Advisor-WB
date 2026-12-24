@@ -1,0 +1,22 @@
+schema_version: 1
+code: OH
+name_en: Ohio
+name_zh: 俄亥俄州
+official_domains: [tax.ohio.gov, ohio.gov, jfs.ohio.gov]
+agencies:
+  tax: {name: Department of Taxation, url: https://tax.ohio.gov/business, anchor: Department of Taxation, checked: 2026-12-24}
+  entity: {name: , url: , anchor: , checked: }
+  labor_ui: {name: Ohio Department of Taxation are considered to be a tax on the employer. Res, url: https://tax.ohio.gov/business/employer-withholding, anchor: Ohio Department of Taxation are considered to be a tax on the employer. Res, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://tax.ohio.gov/business/municipalities/08municipal-income-tax-forms, anchor: individual income tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: state_plus_local, url: https://tax.ohio.gov/business/sales-and-use-tax/use-streamlined-vda, anchor: state and local sales tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://tax.ohio.gov/business/register-for-taxes/business-registration, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: county, url: https://tax.ohio.gov/government/county-resolutions/sales-use-tax-rate-change-instructions, anchor: county sales tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://tax.ohio.gov/individual/income-and-withholding/ohio-individual-income-tax, anchor: withholding, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  property_tax: {url: https://tax.ohio.gov/business/file-online/file-online, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://tax.ohio.gov/business/pass-through-entity-and-fiduciary-income-tax, anchor: Estate Tax, checked: 2026-12-24}
+  special_taxes: {url: https://tax.ohio.gov/business/commercial-activity-tax, anchor: Tobacco Tax, checked: 2026-12-24}
+deep: null

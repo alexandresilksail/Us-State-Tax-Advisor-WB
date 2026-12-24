@@ -1,0 +1,21 @@
+schema_version: 1
+code: NC
+name_en: North Carolina
+name_zh: 北卡罗来纳州
+official_domains: [ncdor.gov, edpnc.com, labor.nc.gov, www.ncdor.gov, www.sosnc.gov]
+agencies:
+  tax: {name: North Carolina Department of Revenue, url: https://www.ncdor.gov/taxes-forms/sales-and-use-tax/efile-and-pay-your-sales-and-use-tax, anchor: North Carolina Department of Revenue, checked: 2026-12-24}
+  entity: {name: Secretary of State Identification Number, url: https://www.sosnc.gov/divisions/business_registration, anchor: Secretary of State Identification Number, checked: 2026-12-24}
+  labor_ui: {name: Information North Carolina Department of Revenue PO Box, url: https://www.ncdor.gov/taxes-forms/sales-and-use-tax/efile-and-pay-your-sales-and-use-tax, anchor: Information North Carolina Department of Revenue PO Box, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.ncdor.gov/taxes-forms/individual-income-tax/individual-income-filing-requirements, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.ncdor.gov/news/local-government/local-government-sales-and-use-tax-distribution, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.ncdor.gov/taxes-forms/register-business, anchor: Taxes And Fees, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: other, url: https://www.ncdor.gov/news/local-government/reports-statistics-property-tax-rates, anchor: Local Jurisdictions, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.ncdor.gov/file-pay/file-and-pay-your-withholding-tax-online, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  property_tax: {url: https://www.ncdor.gov/taxes-forms/property-tax, anchor: Property Tax, checked: 2026-12-24}
+  special_taxes: {url: https://www.ncdor.gov/efile-resources-for-taxpayers, anchor: Excise Tax, checked: 2026-12-24}
+deep: null

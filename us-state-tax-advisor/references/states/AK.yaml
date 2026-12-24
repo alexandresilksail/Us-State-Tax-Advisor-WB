@@ -1,0 +1,20 @@
+schema_version: 1
+code: AK
+name_en: Alaska
+name_zh: 阿拉斯加州
+official_domains: [tax.alaska.gov, alaska.gov, labor.alaska.gov]
+agencies:
+  tax: {name: Unemployment Insurance, url: https://labor.alaska.gov/estax/home.htm, anchor: Unemployment Insurance, checked: 2026-12-24}
+  entity: {name: Business, url: https://alaska.gov/businessHome.html, anchor: Business, checked: 2026-12-24}
+  labor_ui: {name: Labor and Workforce Development, url: https://labor.alaska.gov/unemployment/call-centers.htm, anchor: Labor and Workforce Development, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  sales_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://labor.alaska.gov/unemployment/home.htm, anchor: taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://labor.alaska.gov/unemployment/home.htm, anchor: taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  licenses: {url: https://labor.alaska.gov/landing-pages/employers.html, anchor: Professional Licensing, checked: 2026-12-24}
+deep: null

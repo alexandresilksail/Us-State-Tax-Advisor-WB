@@ -1,0 +1,23 @@
+schema_version: 1
+code: AL
+name_en: Alabama
+name_zh: 阿拉巴马州
+official_domains: [revenue.alabama.gov, sos.alabama.gov, labor.alabama.gov, www.revenue.alabama.gov, www.sos.alabama.gov]
+agencies:
+  tax: {name: Alabama Department of Revenue, url: https://www.revenue.alabama.gov/aldor-announces-additional-relief-for-taxpayers-affected-by-hurricane-isaias/, anchor: Alabama Department of Revenue, checked: 2026-12-24}
+  entity: {name: Alabama Secretary of State, url: https://www.sos.alabama.gov/business-entities/domestic-corporations, anchor: Alabama Secretary of State, checked: 2026-12-24}
+  labor_ui: {name: Alabama Department of Revenue. The commissioner is appointed by and serves at, url: https://www.revenue.alabama.gov/about/, anchor: Alabama Department of Revenue. The commissioner is appointed by and serves at, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.revenue.alabama.gov/alabama-income-tax-filing-season-in-full-swing/, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.revenue.alabama.gov/division/sales-use/, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.revenue.alabama.gov/all-tax-types/, anchor: taxes and fees, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: county, url: https://www.revenue.alabama.gov/division/business-license/, anchor: County Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.revenue.alabama.gov/individual-corporate/electronic-filing-of-withholding-tax-and-annual-reconciliation-of-alabama-income-tax-withheld/, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://www.revenue.alabama.gov/division/property-tax/, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://www.revenue.alabama.gov/individual-corporate/alabama-estate-and-inheritance-tax/, anchor: estate tax, checked: 2026-12-24}
+  special_taxes: {url: https://www.revenue.alabama.gov/division/individual-corporate/, anchor: excise tax, checked: 2026-12-24}
+  licenses: {url: https://www.revenue.alabama.gov/faqs/?jsf=jet-data-table:faqs-table&tax=related-division:143, anchor: Business License, checked: 2026-12-24}
+deep: null

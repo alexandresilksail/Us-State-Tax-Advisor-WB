@@ -1,0 +1,23 @@
+schema_version: 1
+code: WI
+name_en: Wisconsin
+name_zh: 威斯康星州
+official_domains: [revenue.wi.gov, wisconsin.gov, dwd.wisconsin.gov]
+agencies:
+  tax: {name: Wisconsin Department Of Revenue, url: https://www.revenue.wi.gov/Pages/ContactUs/dorhelp.aspx?subject=dorbusinesstax, anchor: Wisconsin Department Of Revenue, checked: 2026-12-24}
+  entity: {name: Business, url: https://dwd.wisconsin.gov/wc/employers/corporations-corporate-officers, anchor: Business, checked: 2026-12-24}
+  labor_ui: {name: Department of Workforce Development, url: https://dwd.wisconsin.gov/ui, anchor: Department of Workforce Development, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.revenue.wi.gov/Pages/Individuals/home.aspx, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.revenue.wi.gov/Pages/ContactUs/dorhelp.aspx?subject=dorsalesanduse, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.revenue.wi.gov/Pages/Businesses/New-Business-home.aspx, anchor: Taxes and Fees, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: county, url: https://www.revenue.wi.gov/Pages/FAQS/pcs-taxrates.aspx, anchor: county tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.revenue.wi.gov/Pages/ContactUs/dorhelp.aspx?subject=dorwithholdingtax, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  property_tax: {url: https://www.revenue.wi.gov/Pages/PropertyTax/home.aspx, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://www.revenue.wi.gov/Pages/HTML/formpub.aspx, anchor: Estate Tax, checked: 2026-12-24}
+  transfer_tax: {url: https://www.revenue.wi.gov/Pages/HTML/pubs.aspx, anchor: Real Estate Transfer Tax, checked: 2026-12-24}
+  special_taxes: {url: https://docs.legis.wisconsin.gov/code/admin_code/tax, anchor: Cigarette Tax, checked: 2026-12-24}
+deep: null

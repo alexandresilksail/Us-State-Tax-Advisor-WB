@@ -1,0 +1,19 @@
+schema_version: 1
+code: MA
+name_en: Massachusetts
+name_zh: 马萨诸塞州
+official_domains: [mass.gov, sec.state.ma.us]
+agencies:
+  tax: {name: , url: , anchor: , checked: }
+  entity: {name: , url: , anchor: , checked: }
+  labor_ui: {name: , url: , anchor: , checked: }
+extra_agencies: []
+facts:
+  income_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  sales_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  business_taxes_index: {url: , anchor: , checked: }
+  local_layer: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  convenience_rule: {value: , url: , anchor: , checked: , negative: false, reviewed: }
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+deep: null

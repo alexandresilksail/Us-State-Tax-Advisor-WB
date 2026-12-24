@@ -1,0 +1,23 @@
+schema_version: 1
+code: IA
+name_en: Iowa
+name_zh: 艾奥瓦州
+official_domains: [tax.iowa.gov, sos.iowa.gov, iowadivisionoflabor.gov, revenue.iowa.gov]
+agencies:
+  tax: {name: Iowa Department of Revenue, url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/iowa-sales-and-use-tax-manufacturing-and-processing, anchor: Iowa Department of Revenue, checked: 2026-12-24}
+  entity: {name: Iowa Secretary of State, url: https://revenue.iowa.gov/about, anchor: Iowa Secretary of State, checked: 2026-12-24}
+  labor_ui: {name: Iowa Department of Revenue, url: https://revenue.iowa.gov/about, anchor: Iowa Department of Revenue, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://revenue.iowa.gov/press-release/2026-11-17/idr-releases-2027-individual-income-tax-withholding-formulas-tables, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: state_plus_local, url: https://revenue.iowa.gov/taxes/tax-guidance/sales-use-excise-tax/iowa-sales-and-use-tax-manufacturing-and-processing, anchor: Local Option Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://revenue.iowa.gov/taxes/business-permit-registration, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: other, url: https://revenue.iowa.gov/resources/local-government, anchor: Local Option, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://revenue.iowa.gov/taxes/tax-guidance/individual-income-tax, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  property_tax: {url: https://revenue.iowa.gov/taxes/tax-guidance/property-tax/iowa-property-tax-overview, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://revenue.iowa.gov/feedback, anchor: Inheritance Tax, checked: 2026-12-24}
+  special_taxes: {url: https://revenue.iowa.gov/forms, anchor: Excise Tax, checked: 2026-12-24}
+  licenses: {url: https://revenue.iowa.gov/about, anchor: Business Permit, checked: 2026-12-24}
+deep: null

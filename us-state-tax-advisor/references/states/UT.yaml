@@ -1,0 +1,20 @@
+schema_version: 1
+code: UT
+name_en: Utah
+name_zh: 犹他州
+official_domains: [tax.utah.gov, utah.gov, jobs.utah.gov]
+agencies:
+  tax: {name: Division of Corporations & Commercial Code - Business Entities Tax I, url: https://www.utah.gov/business/closing/, anchor: Division of Corporations & Commercial Code - Business Entities Tax I, checked: 2026-12-24}
+  entity: {name: Business Services, url: https://www.utah.gov/business/industry.html, anchor: Business Services, checked: 2026-12-24}
+  labor_ui: {name: Department of Workforce Services, url: https://jobs.utah.gov/blog/post/2025/04/15/apprenticeships-and-certificates-reskilling-and-upskilling-utah-s-labor-force, anchor: Department of Workforce Services, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.utah.gov/business/running/government.html, anchor: Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.utah.gov/pmn/files/1308381.pdf, anchor: State Sales and Use, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.utah.gov/business/starting/government.html, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: mixed, url: https://www.utah.gov/pmn/files/1308381.pdf, anchor: Local Option, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.utah.gov/business/running/statistical.html, anchor: taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  special_taxes: {url: https://www.utah.gov/pmn/files/1308381.pdf, anchor: excise tax, checked: 2026-12-24}
+deep: null

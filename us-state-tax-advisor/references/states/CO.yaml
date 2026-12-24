@@ -1,0 +1,20 @@
+schema_version: 1
+code: CO
+name_en: Colorado
+name_zh: 科罗拉多州
+official_domains: [cdor.colorado.gov, mybiz.colorado.gov, cdle.colorado.gov, tax.colorado.gov, www.colorado.gov]
+agencies:
+  tax: {name: Colorado Department of Revenue, url: https://cdle.colorado.gov/dlss/labor-market-information-lmi/helpful-data-resources, anchor: Colorado Department of Revenue, checked: 2026-12-24}
+  entity: {name: Work Initiative The Office of Just Transition Colorado Disability Opportunity Office C, url: https://cdle.colorado.gov/businesses-employers, anchor: Work Initiative The Office of Just Transition Colorado Disability Opportunity Office C, checked: 2026-12-24}
+  labor_ui: {name: Colorado Department of Labor and Employment, url: https://cdle.colorado.gov/dlss/labor-market-information-lmi/local-area-unemployment-statistics-laus, anchor: Colorado Department of Labor and Employment, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://cdle.colorado.gov/employers/recruiting-hiring/hiring-a-veteran, anchor: income tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://cdle.colorado.gov/dlss/labor-market-information-lmi/helpful-data-resources, anchor: Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://cdle.colorado.gov/employers/incentives-tax-credits, anchor: taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: mixed, url: https://tax.colorado.gov/sites/default/files/documents/Sales_Tax_Guide_May_2026.pdf, anchor: Cities, counties, and special districts in Colorado, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://cdle.colorado.gov/employers/incentives-tax-credits, anchor: taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://tax.colorado.gov/sites/default/files/documents/Sales_Tax_Guide_May_2026.pdf, anchor: property tax, checked: 2026-12-24}
+deep: null

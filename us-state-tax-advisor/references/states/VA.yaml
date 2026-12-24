@@ -1,0 +1,22 @@
+schema_version: 1
+code: VA
+name_en: Virginia
+name_zh: 弗吉尼亚州
+official_domains: [tax.virginia.gov, virginia.gov, doli.virginia.gov, scc.virginia.gov]
+agencies:
+  tax: {name: Virginia Department of Taxation, url: https://www.tax.virginia.gov/home, anchor: Virginia Department of Taxation, checked: 2026-12-24}
+  entity: {name: business in Virginia, url: https://www.virginia.gov/services/business/, anchor: business in Virginia, checked: 2026-12-24}
+  labor_ui: {name: Unemployment Insurance, url: https://www.virginia.gov/services/employment/workers-comp-and-unemployment/, anchor: Unemployment Insurance, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.tax.virginia.gov/corporation-income-tax, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.tax.virginia.gov/other-sales-and-use-tax, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.tax.virginia.gov/all-other-business-taxes, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: other, url: https://www.tax.virginia.gov/retail-sales-and-use-tax, anchor: local tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.tax.virginia.gov/individual-income-tax-payment-options, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://www.tax.virginia.gov/guidance-documents, anchor: Property Taxes, checked: 2026-12-24}
+  estate_tax: {url: https://www.tax.virginia.gov/estate-and-inheritance-taxes, anchor: estate tax, checked: 2026-12-24}
+  special_taxes: {url: https://www.tax.virginia.gov/accessibility, anchor: Cigarette Tax, checked: 2026-12-24}
+deep: null

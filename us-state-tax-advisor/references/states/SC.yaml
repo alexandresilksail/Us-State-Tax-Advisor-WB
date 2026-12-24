@@ -1,0 +1,24 @@
+schema_version: 1
+code: SC
+name_en: South Carolina
+name_zh: 南卡罗来纳州
+official_domains: [dor.sc.gov, sc.gov, llr.sc.gov, sos.sc.gov]
+agencies:
+  tax: {name: South Carolina Department of Revenue, url: https://dor.sc.gov/business-income-taxes/corporate, anchor: South Carolina Department of Revenue, checked: 2026-12-24}
+  entity: {name: SC Secretary of State, url: https://sos.sc.gov/news/2026-09/sc-secretary-state-mark-hammond-invites-nominations-2026-angel-charities, anchor: SC Secretary of State, checked: 2026-12-24}
+  labor_ui: {name: SC Department of Consumer Affairs Federal Trade Commission IRS File a pol, url: https://dor.sc.gov/tax-education/security-center/tax-fraud, anchor: SC Department of Consumer Affairs Federal Trade Commission IRS File a pol, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://dor.sc.gov/business-income-taxes, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: state_plus_local, url: https://dor.sc.gov/sales-use-tax-index, anchor: Local Sales Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://dor.sc.gov/business-income-taxes/fiduciary, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: district, url: https://dor.sc.gov/sales-use-tax-index/local-sales-taxes, anchor: School District Tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://dor.sc.gov/withholding, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://dor.sc.gov/property, anchor: Property Taxes, checked: 2026-12-24}
+  estate_tax: {url: https://dor.sc.gov/business-income-taxes/fiduciary, anchor: Estate Tax, checked: 2026-12-24}
+  transfer_tax: {url: https://dor.sc.gov/businesses/file-pay-options-businesses, anchor: Deed Recording, checked: 2026-12-24}
+  special_taxes: {url: https://dor.sc.gov/alcohol-beverage-licensing-abl/license-directory, anchor: Tobacco Tax, checked: 2026-12-24}
+  licenses: {url: https://dor.sc.gov/businesses/apply-business-tax-account/licensing-retail-license, anchor: business license, checked: 2026-12-24}
+deep: null

@@ -1,0 +1,24 @@
+schema_version: 1
+code: VT
+name_en: Vermont
+name_zh: 佛蒙特州
+official_domains: [tax.vermont.gov, vermont.gov, labor.vermont.gov]
+agencies:
+  tax: {name: Vermont Department of Taxes, url: https://tax.vermont.gov/business-and-corp/register-renew-close-business, anchor: Vermont Department of Taxes, checked: 2026-12-24}
+  entity: {name: Business, url: https://www.vermont.gov/work, anchor: Business, checked: 2026-12-24}
+  labor_ui: {name: Department of Labor, url: https://labor.vermont.gov/unemployment-insurance/ui-claimants, anchor: Department of Labor, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://tax.vermont.gov/individuals, anchor: Personal Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: state_plus_local, url: https://tax.vermont.gov/research-and-reports/tax-rates-and-charts, anchor: Local Option Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://tax.vermont.gov/contact, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: city, url: https://tax.vermont.gov/municipal-officials, anchor: municipal property taxes, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://tax.vermont.gov/individuals/personal-income-tax/tax-credits, anchor: Personal Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+topics:
+  property_tax: {url: https://tax.vermont.gov/property, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://tax.vermont.gov/individuals/personal-income-tax/tax-credits, anchor: Estate Tax, checked: 2026-12-24}
+  transfer_tax: {url: https://tax.vermont.gov/data-and-statistics, anchor: Transfer Tax, checked: 2026-12-24}
+  special_taxes: {url: https://tax.vermont.gov/businesses, anchor: Excise Tax, checked: 2026-12-24}
+  licenses: {url: https://www.vermont.gov/work, anchor: Professional Licensing, checked: 2026-12-24}
+deep: null

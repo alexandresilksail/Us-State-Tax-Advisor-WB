@@ -1,0 +1,21 @@
+schema_version: 1
+code: MS
+name_en: Mississippi
+name_zh: 密西西比州
+official_domains: [dor.ms.gov, ms.gov, mdes.ms.gov, www.dor.ms.gov, www.sos.ms.gov]
+agencies:
+  tax: {name: Mississippi Department of Revenue, url: https://www.dor.ms.gov/business/business-tax-frequently-asked-questions, anchor: Mississippi Department of Revenue, checked: 2026-12-24}
+  entity: {name: Mississippi Secretary of State, url: https://www.dor.ms.gov/business/corporate-income-franchise-tax/tax-clearance-letter, anchor: Mississippi Secretary of State, checked: 2026-12-24}
+  labor_ui: {name: Mississippi Department of Employment Security, url: https://www.dor.ms.gov/business/business-tax-frequently-asked-questions, anchor: Mississippi Department of Employment Security, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.dor.ms.gov/business/corporate-income-and-franchise-tax, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.dor.ms.gov/sales-and-use-tax, anchor: SALES AND USE TAX, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.dor.ms.gov/business/sales-and-use-tax/tourism-and-economic-development-taxes, anchor: business taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: county, url: https://www.dor.ms.gov/county-services/local-property-appraisal, anchor: county Tax, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.dor.ms.gov/business/withholding-tax/bulk-filing-w2s-and-1099s, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://www.dor.ms.gov/county-services/property-tax-data, anchor: PROPERTY TAX, checked: 2026-12-24}
+  special_taxes: {url: https://www.dor.ms.gov/abc/permits-licenses, anchor: Excise Tax, checked: 2026-12-24}
+deep: null

@@ -1,0 +1,22 @@
+schema_version: 1
+code: NM
+name_en: New Mexico
+name_zh: 新墨西哥州
+official_domains: [tax.newmexico.gov, nm.gov, dws.state.nm.us]
+agencies:
+  tax: {name: New Mexico Taxation and Revenue Department, url: https://www.tax.newmexico.gov/businesses/corporate-income-franchise-tax-overview/, anchor: New Mexico Taxation and Revenue Department, checked: 2026-12-24}
+  entity: {name: Business, url: https://www.nm.gov/business, anchor: Business, checked: 2026-12-24}
+  labor_ui: {name: DEPARTMENT OF WORKFORCE SOLUTIONS, url: https://www.dws.nm.gov/en-us/Researchers/Data/Labor-Force-Unemployment, anchor: DEPARTMENT OF WORKFORCE SOLUTIONS, checked: 2026-12-24}
+extra_agencies: []
+facts:
+  income_tax: {value: other, url: https://www.tax.newmexico.gov/businesses/corporate-income-franchise-tax-overview/filing-requirements/, anchor: Personal Income Tax, checked: 2026-12-24, negative: false, reviewed: }
+  sales_tax: {value: other, url: https://www.tax.newmexico.gov/businesses/non-taxable-transaction-certificates-nttc/, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
+  business_taxes_index: {value: other, url: https://www.tax.newmexico.gov/all-nm-taxes/current-historic-tax-rates-overview/, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
+  local_layer: {value: other, url: https://www.tax.newmexico.gov/all-nm-taxes/gross-receipts-taxes-overview/monthly-local-government-distribution-reports-rp-500/, anchor: Local Option, checked: 2026-12-24, negative: false, reviewed: }
+  convenience_rule: {value: none, url: https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/property-tax/, anchor: Personal Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+topics:
+  property_tax: {url: https://www.tax.newmexico.gov/businesses/geographic-information-system-gis/new-mexico-property-tax-districts/, anchor: Property Tax, checked: 2026-12-24}
+  estate_tax: {url: https://www.tax.newmexico.gov/individuals/personal-income-tax-information-overview/estate-trust-and-fiduciary-income-tax/, anchor: Estate Tax, checked: 2026-12-24}
+  special_taxes: {url: https://www.tax.newmexico.gov/all-nm-taxes/other-reports-overview/monthly-combined-reporting-system-distribution-matrix/, anchor: Excise Tax, checked: 2026-12-24}
+deep: null
