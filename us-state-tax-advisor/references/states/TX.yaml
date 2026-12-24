@@ -1,22 +1,49 @@
 schema_version: 1
-code: TX
-name_en: Texas
-name_zh: 德克萨斯州
-official_domains: [comptroller.texas.gov, sos.texas.gov, twc.texas.gov, tabc.texas.gov]
+code: "TX"
+name_en: "Texas"
+name_zh: "德克萨斯州"
+official_domains:
+  - "comptroller.texas.gov"
+  - "sos.texas.gov"
+  - "twc.texas.gov"
+  - "tabc.texas.gov"
+  - "sos.state.tx.us"
 agencies:
-  tax: {name: Texas Comptroller of Public Accounts, url: https://comptroller.texas.gov/economy/development/sales-tax/, anchor: Texas Comptroller of Public Accounts, checked: 2026-12-24}
-  entity: {name: Texas Secretary of State, url: https://www.sos.texas.gov/business, anchor: Texas Secretary of State, checked: 2026-12-24}
-  labor_ui: {name: Texas Workforce Commission, url: https://comptroller.texas.gov/taxes/other-sites.php, anchor: Texas Workforce Commission, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://comptroller.texas.gov/taxes/other-sites.php, anchor: Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://comptroller.texas.gov/taxes/sales/, anchor: Local Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://comptroller.texas.gov/taxes/, anchor: Taxes and Fees, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: county, url: https://comptroller.texas.gov/taxes/property-tax/county-directory/, anchor: County tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://comptroller.texas.gov/taxes/file-pay/, anchor: Taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Texas Comptroller of Public Accounts"
+    url: "https://comptroller.texas.gov"
+    anchor: "Texas Comptroller of Public Accounts"
+    checked: "2026-12-24"
+  entity:
+    name: "Texas Secretary of State"
+    url: "https://webservices.sos.state.tx.us/NOTARY/notarylogin.aspx?xc=2"
+    anchor: "Texas Secretary of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Texas Workforce Commission"
+    url: "https://www.twc.texas.gov/"
+    anchor: "Texas Workforce Commission"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://comptroller.texas.gov/taxes/property-tax/, anchor: Property Tax, checked: 2026-12-24}
-  special_taxes: {url: https://comptroller.texas.gov/taxes/ag-timber/index.php, anchor: motor fuel tax, checked: 2026-12-24}
-  licenses: {url: https://comptroller.texas.gov/web-forms/tax-fraud/, anchor: occupational license, checked: 2026-12-24}
+  sales_use_tax:
+    url: "https://comptroller.texas.gov/economy/development/sales-tax/"
+    anchor: "Sales Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://comptroller.texas.gov/taxes/a-to-z.php"
+    anchor: "Taxes and Fees"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://comptroller.texas.gov/taxes/property-tax"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://www.tabc.texas.gov/services/tabc-licenses-permits/"
+    anchor: "Licenses"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://www.sos.texas.gov/business/terminate-or-withdraw-a-business-entity-or-registration"
+    anchor: "business entity"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

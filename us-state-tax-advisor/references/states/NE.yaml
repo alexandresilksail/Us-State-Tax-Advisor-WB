@@ -1,23 +1,55 @@
 schema_version: 1
-code: NE
-name_en: Nebraska
-name_zh: 内布拉斯加州
-official_domains: [revenue.nebraska.gov, sos.nebraska.gov, dol.nebraska.gov]
+code: "NE"
+name_en: "Nebraska"
+name_zh: "内布拉斯加州"
+official_domains:
+  - "revenue.nebraska.gov"
+  - "sos.nebraska.gov"
+  - "dol.nebraska.gov"
 agencies:
-  tax: {name: Department of Revenue, url: https://revenue.nebraska.gov/businesses/remittance-transfer-excise-tax, anchor: Department of Revenue, checked: 2026-12-24}
-  entity: {name: Secretary of State, url: https://sos.nebraska.gov/business-services/corporate-and-business, anchor: Secretary of State, checked: 2026-12-24}
-  labor_ui: {name: Unemployment Insurance, url: https://dol.nebraska.gov/UITax/UnemploymentInsuranceTax/CombinedTaxRates, anchor: Unemployment Insurance, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://revenue.nebraska.gov/about/fiduciary-income-tax-forms, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://revenue.nebraska.gov/about/forms/multi-use-tax-forms, anchor: Local Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://revenue.nebraska.gov/businesses/online-filing-nebraska-business-taxes, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: city, url: https://revenue.nebraska.gov/government/local-sales-and-use-tax-information, anchor: city tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://revenue.nebraska.gov/businesses/nebraska-income-tax-withholding, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Department of Revenue"
+    url: "https://revenue.nebraska.gov/about/legal-information/court-case-summaries"
+    anchor: "Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Nebraska Secretary of State"
+    url: "https://sos.nebraska.gov/business"
+    anchor: "Nebraska Secretary of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Department of Labor"
+    url: "https://dol.nebraska.gov"
+    anchor: "Department of Labor"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://revenue.nebraska.gov/about/frequently-asked-questions/nebraska-property-assessment-faqs, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://revenue.nebraska.gov/about/contact-us, anchor: Inheritance Tax, checked: 2026-12-24}
-  transfer_tax: {url: https://revenue.nebraska.gov/businesses/information-remote-sellers-and-marketplace-facilitators, anchor: Documentary Stamp, checked: 2026-12-24}
-  special_taxes: {url: https://revenue.nebraska.gov/about/forms/corporation-and-s-corporation-income-tax-forms, anchor: Excise Tax, checked: 2026-12-24}
+  income_tax:
+    url: "https://revenue.nebraska.gov/about/forms/corporation-and-s-corporation-income-tax-forms"
+    anchor: "Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://revenue.nebraska.gov/about/forms/multi-use-tax-forms"
+    anchor: "Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://revenue.nebraska.gov/businesses/online-filing-nebraska-business-taxes"
+    anchor: "Business Taxes"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://revenue.nebraska.gov/about/forms/income-tax-withholding-forms"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://revenue.nebraska.gov/about/nebraska-property-tax-credit"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://revenue.nebraska.gov/businesses/remittance-transfer-excise-tax"
+    anchor: "Excise Tax"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://sos.nebraska.gov/business"
+    anchor: "Business Services"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

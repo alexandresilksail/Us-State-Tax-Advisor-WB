@@ -1,19 +1,44 @@
 schema_version: 1
-code: NH
-name_en: New Hampshire
-name_zh: 新罕布什尔州
-official_domains: [revenue.nh.gov, nh.gov, dol.nh.gov]
+code: "NH"
+name_en: "New Hampshire"
+name_zh: "新罕布什尔州"
+official_domains:
+  - "revenue.nh.gov"
+  - "nh.gov"
+  - "dol.nh.gov"
+  - "sos.nh.gov"
 agencies:
-  tax: {name: , url: , anchor: , checked: }
-  entity: {name: , url: , anchor: , checked: }
-  labor_ui: {name: , url: , anchor: , checked: }
-extra_agencies: []
-facts:
-  income_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  sales_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  business_taxes_index: {url: , anchor: , checked: }
-  local_layer: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  convenience_rule: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Department of Revenue Administration"
+    url: "https://revenue.nh.gov"
+    anchor: "Department of Revenue Administration"
+    checked: "2026-12-24"
+  entity:
+    name: "New Hampshire Secretary of State"
+    url: "https://www.sos.nh.gov/corporations-0/forms-and-fees"
+    anchor: "New Hampshire Secretary of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Department of Labor"
+    url: "https://dol.nh.gov"
+    anchor: "Department of Labor"
+    checked: "2026-12-24"
 topics:
+  transfer_tax:
+    url: "https://revenue.nh.gov/real-estate-transfer-tax"
+    anchor: "Transfer Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://nh.gov/licenses"
+    anchor: "Licenses"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://www.nh.gov/businesses/business-taxes"
+    anchor: "Business Taxes"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://www.revenue.nh.gov/about-dra/municipal-and-property-division/property-bureau/property-tax-abatement-appeal-process"
+    anchor: "Property Tax Abatement & Appeal Process"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

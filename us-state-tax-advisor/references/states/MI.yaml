@@ -1,23 +1,57 @@
 schema_version: 1
-code: MI
-name_en: Michigan
-name_zh: 密歇根州
-official_domains: [michigan.gov]
+code: "MI"
+name_en: "Michigan"
+name_zh: "密歇根州"
+official_domains:
+  - "michigan.gov"
 agencies:
-  tax: {name: Department of Treasury, url: https://www.michigan.gov/taxes, anchor: Department of Treasury, checked: 2026-12-24}
-  entity: {name: Alert The Michigan Department of Licensing and Regulatory Affairs, url: https://www.michigan.gov/lara/bureau-list/cscl/other/contact-the-corporations-securities-commercial-licensing-bureau, anchor: Alert The Michigan Department of Licensing and Regulatory Affairs, checked: 2026-12-24}
-  labor_ui: {name: Unemployment Insurance Agency, url: https://www.michigan.gov/taxes/business-taxes/new-biz, anchor: Unemployment Insurance Agency, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://www.michigan.gov/taxes/citytax/forms/individual, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://www.michigan.gov/taxes/business-taxes/new-biz/about-the-streamlined-sales-and-use-tax-project, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://www.michigan.gov/taxes/business-taxes, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: city, url: https://www.michigan.gov/taxes/biz-forms, anchor: City Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://www.michigan.gov/taxes/business-taxes/withholding/withholding-tax-faqs, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Michigan Department of Treasury"
+    url: "https://www.michigan.gov/Treasury/"
+    anchor: "Michigan Department of Treasury"
+    checked: "2026-12-24"
+  entity:
+    name: "Economic & Community Development"
+    url: "https://www.michigan.gov/mdard/business-development/grow-your-business"
+    anchor: "Economic & Community Development"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Unemployment Insurance Agency"
+    url: "https://www.michigan.gov/leo/0,5863,7-336-94422_97241---,00.html"
+    anchor: "Unemployment Insurance Agency"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://www.michigan.gov/taxes/property/deferment, anchor: Property Tax, checked: 2026-12-24}
-  transfer_tax: {url: https://www.michigan.gov/taxes, anchor: Real Estate Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://www.michigan.gov/taxes/business-taxes/cit/2026-cit-forms-and-instructions, anchor: Excise Tax, checked: 2026-12-24}
-  licenses: {url: https://www.michigan.gov/lara, anchor: Professional Licensing, checked: 2026-12-24}
+  income_tax:
+    url: "https://www.michigan.gov/taxes/citytax/forms/individual"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://www.michigan.gov/taxes/business-taxes/new-biz/about-the-streamlined-sales-and-use-tax-project"
+    anchor: "Sales and Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://www.michigan.gov/taxes/citytax/flint/business"
+    anchor: "Business Taxes"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://www.michigan.gov/taxes/business-taxes/sales-use-tax/ask-suw"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://www.michigan.gov/taxes/property/deferment"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://www.michigan.gov/taxes/business-taxes/heavy-equipment"
+    anchor: "Excise Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://www.michigan.gov/lara/bureau-list/cscl/other/contact-the-corporations-securities-commercial-licensing-bureau"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://www.michigan.gov/taxes/business-taxes/new-biz/online-business-registration"
+    anchor: "Business Registration"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

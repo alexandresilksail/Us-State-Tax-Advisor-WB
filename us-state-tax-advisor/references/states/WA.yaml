@@ -1,24 +1,64 @@
 schema_version: 1
-code: WA
-name_en: Washington
-name_zh: 华盛顿州
-official_domains: [dor.wa.gov, sos.wa.gov, esd.wa.gov, lni.wa.gov, lcb.wa.gov, liquorandcannabis.wa.gov, paidleave.wa.gov, leg.wa.gov]
+code: "WA"
+name_en: "Washington"
+name_zh: "华盛顿州"
+official_domains:
+  - "dor.wa.gov"
+  - "sos.wa.gov"
+  - "esd.wa.gov"
+  - "lni.wa.gov"
+  - "lcb.wa.gov"
+  - "liquorandcannabis.wa.gov"
+  - "paidleave.wa.gov"
+  - "leg.wa.gov"
 agencies:
-  tax: {name: Washington State Department of Revenue, url: https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax, anchor: Washington State Department of Revenue, checked: 2026-12-24}
-  entity: {name: Washington Secretary of State, url: https://www.sos.wa.gov/corporations-charities/business-entities/start-or-register-business/steps-after-registration-secretary-state, anchor: Washington Secretary of State, checked: 2026-12-24}
-  labor_ui: {name: Employment Security Department, url: https://esd.wa.gov/employer-requirements/unemployment-taxes, anchor: Employment Security Department, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://dor.wa.gov/taxes-rates/income-tax, anchor: individual income tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://dor.wa.gov/file-pay-taxes/consumers-apply-sales-tax-refund, anchor: sales tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://dor.wa.gov/taxes-rates/business-occupation-tax, anchor: business Filing, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: district, url: https://dor.wa.gov/taxes-rates/property-tax, anchor: property tax levy, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://dor.wa.gov/taxes-rates/income-tax/frequently-asked-questions-about-income-tax, anchor: income tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Washington Department of Revenue"
+    url: "https://dor.wa.gov"
+    anchor: "Washington Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Steps after Registration with the Secretary of State"
+    url: "https://www.sos.wa.gov/corporations-charities/business-entities/start-or-register-business/steps-after-registration-secretary-state"
+    anchor: "Steps after Registration with the Secretary of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Federal Unemployment Tax Act (FUTA) certification or recertification"
+    url: "https://esd.wa.gov/employer-requirements/unemployment-taxes/federal-unemployment-tax-act-futa-certification-or-recertification"
+    anchor: "Federal Unemployment Tax Act (FUTA) certification or recertification"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://dor.wa.gov/about/unclaimed-property-ucp, anchor: Property tax, checked: 2026-12-24}
-  estate_tax: {url: https://dor.wa.gov/taxes-rates/other-taxes/estate-tax, anchor: Estate tax, checked: 2026-12-24}
-  transfer_tax: {url: https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bill%20Reports/Senate/6347.E%20SBR%20FBR%2026.htm, anchor: transfer tax, checked: 2026-12-24}
-  special_taxes: {url: https://dor.wa.gov/file-pay-taxes, anchor: Excise tax, checked: 2026-12-24}
-  licenses: {url: https://dor.wa.gov/forms-publications, anchor: Business license, checked: 2026-12-24}
+  income_tax:
+    url: "https://dor.wa.gov/taxes-rates/income-tax/frequently-asked-questions-about-income-tax"
+    anchor: "income tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://dor.wa.gov/file-pay-taxes/consumers-apply-sales-tax-refund"
+    anchor: "sales tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://esd.wa.gov/employer-requirements/closing-your-business-tax-account"
+    anchor: "business tax"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://dor.wa.gov/taxes-rates/property-tax"
+    anchor: "Property tax"
+    checked: "2026-12-24"
+  estate_tax:
+    url: "https://dor.wa.gov/estate-tax"
+    anchor: "Estate tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://dor.wa.gov/taxes-rates/other-taxes/real-estate-excise-tax"
+    anchor: "excise tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://dor.wa.gov/open-business/apply-business-license"
+    anchor: "business license"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://www.sos.wa.gov/corporations-charities/business-entities/business-entity-online-filing-instructions"
+    anchor: "Business Entity"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

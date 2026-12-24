@@ -1,24 +1,40 @@
 schema_version: 1
-code: FL
-name_en: Florida
-name_zh: 佛罗里达州
-official_domains: [floridarevenue.com, dos.myflorida.com, floridajobs.org, myfloridalicense.com]
+code: "FL"
+name_en: "Florida"
+name_zh: "佛罗里达州"
+official_domains:
+  - "floridarevenue.com"
+  - "dos.myflorida.com"
+  - "floridajobs.org"
+  - "myfloridalicense.com"
 agencies:
-  tax: {name: Florida Department of Revenue, url: https://floridarevenue.com/TaxLaw/Pages/results.aspx, anchor: Florida Department of Revenue, checked: 2026-12-24}
-  entity: {name: Florida Department of State, url: https://floridarevenue.com/taxes/Pages/default.aspx, anchor: Florida Department of State, checked: 2026-12-24}
-  labor_ui: {name: Florida Department of Commerce, url: https://floridarevenue.com/taxes/taxesfees/Pages/reemployment.aspx, anchor: Florida Department of Commerce, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://floridarevenue.com/faq/Pages/FAQSearch.aspx?Cat=4&Subcat=43, anchor: Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://floridarevenue.com/taxes/eservices/Pages/sutlogin.aspx, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://floridarevenue.com/taxes/businesses/Pages/newbusiness_startup.aspx, anchor: Taxes and Fees, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: county, url: https://floridarevenue.com/taxes/taxesfees/Pages/default.aspx, anchor: County Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://taxapp.floridarevenue.com/TaxInquiry/, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Florida Department of Revenue"
+    url: "https://pointmatch.floridarevenue.com/Default.aspx"
+    anchor: "Florida Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Florida Department of State"
+    url: "https://dos.myflorida.com"
+    anchor: "Florida Department of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "DISASTER UNEMPLOYMENT ASSISTANCE (DUA)"
+    url: "https://floridajobs.org/disaster-recovery/disaster-unemployment-assistance"
+    anchor: "DISASTER UNEMPLOYMENT ASSISTANCE (DUA)"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://floridarevenue.com/property/Pages/Home.aspx, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://floridarevenue.com/property/Pages/Home.aspx, anchor: Estate Tax, checked: 2026-12-24}
-  transfer_tax: {url: https://floridarevenue.com/Pages/contact.aspx, anchor: Documentary Stamp, checked: 2026-12-24}
-  special_taxes: {url: https://www.irs.gov/businesses, anchor: Excise taxes, checked: 2026-12-24}
-  licenses: {url: https://floridajobs.org/disaster-recovery/disaster-unemployment-assistance, anchor: business license, checked: 2026-12-24}
+  sales_use_tax:
+    url: "https://floridarevenue.com/taxes/eservices/Pages/sutlogin.aspx"
+    anchor: "Sales and Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://floridarevenue.com/taxes/taxesfees/Pages/default.aspx"
+    anchor: "Taxes and Fees"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://www.myfloridalicense.com/portalsearches/CESearch"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

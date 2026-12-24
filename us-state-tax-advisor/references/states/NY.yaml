@@ -1,23 +1,77 @@
 schema_version: 1
-code: NY
-name_en: New York
-name_zh: 纽约州
-official_domains: [tax.ny.gov, dos.ny.gov, dol.ny.gov, wcb.ny.gov, sla.ny.gov, cannabis.ny.gov, dfs.ny.gov, ag.ny.gov, health.ny.gov, nyc.gov, yonkersny.gov, businessexpress.ny.gov]
+code: "NY"
+name_en: "New York"
+name_zh: "纽约州"
+official_domains:
+  - "tax.ny.gov"
+  - "dos.ny.gov"
+  - "dol.ny.gov"
+  - "wcb.ny.gov"
+  - "sla.ny.gov"
+  - "cannabis.ny.gov"
+  - "dfs.ny.gov"
+  - "ag.ny.gov"
+  - "health.ny.gov"
+  - "nyc.gov"
+  - "yonkersny.gov"
+  - "businessexpress.ny.gov"
+  - "nysenate.gov"
 agencies:
-  tax: {name: New York State Department of Taxation and Finance, url: https://www.tax.ny.gov/about/, anchor: New York State Department of Taxation and Finance, checked: 2026-12-24}
-  entity: {name: New York State Department of Taxation and Finance, url: https://www.businessexpress.ny.gov/app/portal/content/start_a_business, anchor: New York State Department of Taxation and Finance, checked: 2026-12-24}
-  labor_ui: {name: New York State Department of Labor, url: https://dol.ny.gov/unemployment-insurance-ui-data-sharing, anchor: New York State Department of Labor, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://www.tax.ny.gov/forms/income_cur_forms.htm, anchor: personal income tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm, anchor: State and Local Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://www.nyc.gov/site/finance/business/business-filing-information.page, anchor: business taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: city, url: https://www.businessexpress.ny.gov/app/portal/content/start_a_business, anchor: City Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: own, url: https://www.tax.ny.gov/pit/file/nonresident-faqs.htm, anchor: bona fide employer office at your telecommuting location, checked: 2026-12-24, negative: false, reviewed: }
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Department of Taxation and Finance"
+    url: "https://www.tax.ny.gov"
+    anchor: "Department of Taxation and Finance"
+    checked: "2026-12-24"
+  entity:
+    name: "Division of Corporations, State Records, and Uniform Commercial Code"
+    url: "https://dos.ny.gov/division-corporations-state-records-and-uniform-commercial-code"
+    anchor: "Division of Corporations, State Records, and Uniform Commercial Code"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Unemployment Insurance for Employers, PEOs and TPRs"
+    url: "https://dol.ny.gov/unemployment"
+    anchor: "Unemployment Insurance for Employers, PEOs and TPRs"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://www.tax.ny.gov/pit/property/, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://www.tax.ny.gov/pit/estate/etidx.htm, anchor: Estate tax, checked: 2026-12-24}
-  transfer_tax: {url: https://www.tax.ny.gov/bus/transfer/rptidx.htm, anchor: Real estate transfer tax, checked: 2026-12-24}
-  special_taxes: {url: https://www.nyc.gov/site/finance/business/business-unincorporated-business-tax-ubt.page, anchor: Excise Taxes, checked: 2026-12-24}
+  income_tax:
+    url: "https://www.tax.ny.gov/pay/ind/pay-estimated-tax.htm"
+    anchor: "income tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/filing_requirements_for_sales_and_use_tax_returns.htm"
+    anchor: "Sales and Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://nyc.gov/site/finance/business/business-unincorporated-business-tax-ubt.page"
+    anchor: "Business Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://www.tax.ny.gov/bus/wt/wtidx.htm"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://www.tax.ny.gov/pit/property/munidataportal.htm"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  estate_tax:
+    url: "https://www.tax.ny.gov/pit/estate/etidx.htm"
+    anchor: "Estate tax"
+    checked: "2026-12-24"
+  transfer_tax:
+    url: "https://www.tax.ny.gov/bus/transfer/rptidx.htm"
+    anchor: "transfer tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://www.nyc.gov/site/finance/business/business.page"
+    anchor: "excise tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://cannabis.ny.gov/licensing"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://www.dos.ny.gov/corps/index.html"
+    anchor: "Business Entity"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

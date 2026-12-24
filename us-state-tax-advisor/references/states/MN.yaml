@@ -1,24 +1,55 @@
 schema_version: 1
-code: MN
-name_en: Minnesota
-name_zh: 明尼苏达州
-official_domains: [revenue.state.mn.us, mn.gov, dli.mn.gov]
+code: "MN"
+name_en: "Minnesota"
+name_zh: "明尼苏达州"
+official_domains:
+  - "revenue.state.mn.us"
+  - "mn.gov"
+  - "dli.mn.gov"
 agencies:
-  tax: {name: Department of Revenue, url: https://www.revenue.state.mn.us/business-tax-education, anchor: Department of Revenue, checked: 2026-12-24}
-  entity: {name: Business, url: https://www.dli.mn.gov/business/get-licenses-and-permits/permits, anchor: Business, checked: 2026-12-24}
-  labor_ui: {name: Department of Labor and Industry, url: https://www.dli.mn.gov/business, anchor: Department of Labor and Industry, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://www.revenue.state.mn.us/file-income-tax-return, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://www.revenue.state.mn.us/sales-tax-rate-calculator, anchor: state and local sales tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://www.revenue.state.mn.us/business-taxes-and-fees, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: county, url: https://www.revenue.state.mn.us/interactive-property-tax-data, anchor: county property tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://www.revenue.state.mn.us/individual-income-tax, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Minnesota Department of Revenue Divisions"
+    url: "https://www.revenue.state.mn.us/minnesota-department-revenue-divisions"
+    anchor: "Minnesota Department of Revenue Divisions"
+    checked: "2026-12-24"
+  entity:
+    name: "Do Business in Minnesota / Do Business in Minnesota"
+    url: "https://mn.gov/deed/dobusiness/"
+    anchor: "Do Business in Minnesota / Do Business in Minnesota"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Department of Labor and Industry"
+    url: "https://www.dli.mn.gov"
+    anchor: "Department of Labor and Industry"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://www.revenue.state.mn.us/filing-property-tax-refund, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://www.revenue.state.mn.us/businesses, anchor: Estate Tax, checked: 2026-12-24}
-  transfer_tax: {url: https://www.revenue.state.mn.us/update-your-business-information-online, anchor: Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://www.revenue.state.mn.us/find-form, anchor: Cigarette Tax, checked: 2026-12-24}
-  licenses: {url: https://www.revenue.state.mn.us/choosing-tax-preparer, anchor: professional licenses, checked: 2026-12-24}
+  income_tax:
+    url: "https://revenue.state.mn.us/individual-income-tax"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://revenue.state.mn.us/sales-and-use-tax"
+    anchor: "Sales and Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://www.revenue.state.mn.us/business-tax-education"
+    anchor: "Business Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://revenue.state.mn.us/withholding-tax"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://revenue.state.mn.us/property-taxes"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  estate_tax:
+    url: "https://revenue.state.mn.us/estate-tax"
+    anchor: "Estate Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://www.dli.mn.gov/business/get-licenses-and-permits/permits"
+    anchor: "Permits"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

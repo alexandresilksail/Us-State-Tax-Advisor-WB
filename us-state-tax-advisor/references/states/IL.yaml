@@ -1,23 +1,61 @@
 schema_version: 1
-code: IL
-name_en: Illinois
-name_zh: 伊利诺伊州
-official_domains: [tax.illinois.gov, ilsos.gov, ides.illinois.gov, ilcc.illinois.gov, illinois.gov]
+code: "IL"
+name_en: "Illinois"
+name_zh: "伊利诺伊州"
+official_domains:
+  - "tax.illinois.gov"
+  - "ilsos.gov"
+  - "ides.illinois.gov"
+  - "ilcc.illinois.gov"
+  - "illinois.gov"
 agencies:
-  tax: {name: Illinois Department of Revenue, url: https://tax.illinois.gov/aboutidor/contactus.html, anchor: Illinois Department of Revenue, checked: 2026-12-24}
-  entity: {name: Unemployment Insurance, url: https://ides.illinois.gov/content/dam/soi/en/web/ides/ides_forms_and_publications/EA-50_2026.pdf, anchor: Unemployment Insurance, checked: 2026-12-24}
-  labor_ui: {name: Illinois Department of Employment Security, url: https://ides.illinois.gov/faqs/federal-worker-unemployment-insurance-faq.html, anchor: Illinois Department of Employment Security, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://tax.illinois.gov/forms/incometax/individual.html, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://tax.illinois.gov/forms/sales.html, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://tax.illinois.gov/businesses/registration.html, anchor: tax types, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://tax.illinois.gov/localgovernments.html, anchor: Local Tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://tax.illinois.gov/research/taxinformation/withholdingincometax.html, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Illinois Department of Revenue"
+    url: "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/documents/localgovernment/ptax-1004.pdf"
+    anchor: "Illinois Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Illinois Secretary of State"
+    url: "https://ilsos.gov"
+    anchor: "Illinois Secretary of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "MyTax Illinois: Report and Pay Unemployment Insurance Taxes"
+    url: "https://ides.illinois.gov/employer-resources/mytaxillinois.html"
+    anchor: "MyTax Illinois: Report and Pay Unemployment Insurance Taxes"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://tax.illinois.gov/research/taxinformation/property.html, anchor: Property Taxes, checked: 2026-12-24}
-  estate_tax: {url: https://tax.illinois.gov/forms/incometax/individual.html, anchor: estate tax, checked: 2026-12-24}
-  transfer_tax: {url: https://tax.illinois.gov/forms/misc.html, anchor: Real Estate Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://tax.illinois.gov/aboutidor.html, anchor: Excise Taxes, checked: 2026-12-24}
+  income_tax:
+    url: "https://tax.illinois.gov/forms/incometax/individual.html"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://tax.illinois.gov/forms/sales/salesandusetax.html"
+    anchor: "Use Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://tax.illinois.gov/research/taxinformation/withholdingincometax.html"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://tax.illinois.gov/content/dam/soi/en/web/tax/research/publications/documents/localgovernment/ptax-1004.pdf"
+    anchor: "property tax"
+    checked: "2026-12-24"
+  transfer_tax:
+    url: "https://tax.illinois.gov/research/taxinformation/property/realestate"
+    anchor: "Transfer Tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://tax.illinois.gov/forms/excise.html"
+    anchor: "Excise Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://ilccportal.illinois.gov/s/license-lookup"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://ilsos.gov/departments/business_services/home.html"
+    anchor: "Business Services"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

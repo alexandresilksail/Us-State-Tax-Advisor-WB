@@ -2,19 +2,39 @@ schema_version: 1
 code: MT
 name_en: Montana
 name_zh: 蒙大拿州
-official_domains: [mtrevenue.gov, montana.gov, dli.mt.gov, revenue.mt.gov]
+official_domains:
+- mtrevenue.gov
+- montana.gov
+- dli.mt.gov
+- revenue.mt.gov
 agencies:
-  tax: {name: Montana Department of Revenue, url: https://mtrevenue.gov/about/index, anchor: Montana Department of Revenue, checked: 2026-12-24}
-  entity: {name: Business Information, url: https://montana.gov/business/, anchor: Business Information, checked: 2026-12-24}
-  labor_ui: {name: Department of Labor & Industry, url: https://dli.mt.gov/employer/index, anchor: Department of Labor & Industry, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://montana.gov/business/donations, anchor: State Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: none, url: https://revenue.mt.gov/taxes/general-sales-tax, anchor: Montana does not have a general-use sales tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  business_taxes_index: {value: , url: https://revenue.mt.gov/taxes/, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://revenue.mt.gov/taxes/general-sales-tax, anchor: state and local taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://montana.gov/business/donations, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: Montana Department of Revenue
+    url: https://mtrevenue.gov/
+    anchor: Montana Department of Revenue
+    checked: '2026-12-24'
+  entity:
+    name: Business information
+    url: https://montana.gov/business
+    anchor: Business information
+    checked: '2026-12-24'
+  labor_ui:
+    name: Montana Department of Labor & Industry
+    url: https://dli.mt.gov
+    anchor: Montana Department of Labor & Industry
+    checked: '2026-12-24'
 topics:
-  licenses: {url: https://dli.mt.gov/employer/, anchor: Professional License, checked: 2026-12-24}
+  income_tax:
+    url: https://mtrevenue.gov/taxes/
+    anchor: Income Tax
+    checked: '2026-12-24'
+  licenses:
+    url: https://bsd.dli.mt.gov/building-codes-permits/permit-applications/index.html
+    anchor: Permits
+    checked: '2026-12-24'
+  property_tax:
+    url: https://revenue.mt.gov/property/property-tax-help/
+    anchor: Property Tax Help
+    checked: '2026-12-24'
+extensions: {}
 deep: null

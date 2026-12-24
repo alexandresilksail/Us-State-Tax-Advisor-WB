@@ -1,19 +1,54 @@
 schema_version: 1
-code: MA
-name_en: Massachusetts
-name_zh: 马萨诸塞州
-official_domains: [mass.gov, sec.state.ma.us]
+code: "MA"
+name_en: "Massachusetts"
+name_zh: "马萨诸塞州"
+official_domains:
+  - "mass.gov"
+  - "sec.state.ma.us"
 agencies:
-  tax: {name: , url: , anchor: , checked: }
-  entity: {name: , url: , anchor: , checked: }
-  labor_ui: {name: , url: , anchor: , checked: }
-extra_agencies: []
-facts:
-  income_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  sales_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  business_taxes_index: {url: , anchor: , checked: }
-  local_layer: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  convenience_rule: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Massachusetts Department of Revenue"
+    url: "https://www.mass.gov/orgs/massachusetts-department-of-revenue"
+    anchor: "Massachusetts Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Secretary of the Commonwealth of Massachusetts"
+    url: "https://www.sec.state.ma.us"
+    anchor: "Secretary of the Commonwealth of Massachusetts"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Respond to requests for information as an unemployment claimant"
+    url: "https://www.mass.gov/how-to/respond-to-requests-for-information-as-an-unemployment-claimant"
+    anchor: "Respond to requests for information as an unemployment claimant"
+    checked: "2026-12-24"
 topics:
+  income_tax:
+    url: "https://www.mass.gov/info-details/personal-income-tax-filing-assistance"
+    anchor: "Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://www.mass.gov/guides/sales-and-use-tax"
+    anchor: "Sales and Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://www.mass.gov/info-details/amend-an-individual-or-business-tax-return"
+    anchor: "Business Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://www.mass.gov/lists/dor-withholding-tax-forms"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://www.mass.gov/guides/massachusetts-municipal-property-taxes"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  estate_tax:
+    url: "https://www.mass.gov/info-details/dor-estate-tax-forms-and-instructions"
+    anchor: "Estate Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://mass.gov/licensing"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

@@ -1,24 +1,58 @@
 schema_version: 1
-code: PA
-name_en: Pennsylvania
-name_zh: 宾夕法尼亚州
-official_domains: [pa.gov, phila.gov]
+code: "PA"
+name_en: "Pennsylvania"
+name_zh: "宾夕法尼亚州"
+official_domains:
+  - "pa.gov"
+  - "phila.gov"
 agencies:
-  tax: {name: Pennsylvania Department of Revenue, url: https://www.pa.gov/agencies/revenue/business-tax-credits-and-economic-development-programs, anchor: Pennsylvania Department of Revenue, checked: 2026-12-24}
-  entity: {name: Pennsylvania Department of State, url: https://www.pa.gov/agencies/dos, anchor: Pennsylvania Department of State, checked: 2026-12-24}
-  labor_ui: {name: Department of State, url: https://www.pa.gov/agencies/dos, anchor: Department of State, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide, anchor: Personal Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://www.pa.gov/agencies/revenue/resources/tax-rates, anchor: Local Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/corporation-taxes, anchor: business taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: city, url: https://www.phila.gov/services/payments-assistance-taxes/, anchor: City taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: own, url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation, anchor: The Convenience of the Employer Doctrine, checked: 2026-12-24, negative: false, reviewed: }
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Department of Revenue"
+    url: "https://www.phila.gov/2026-12-14-check-your-mailbox-2027-property-tax-bills-arriving-soon/"
+    anchor: "Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Pennsylvania Department of State"
+    url: "https://www.pa.gov/agencies/dos"
+    anchor: "Pennsylvania Department of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Department of Labor and Industry"
+    url: "https://www.dli.pa.gov/"
+    anchor: "Department of Labor and Industry"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://www.phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/realty-transfer-tax/, anchor: property tax, checked: 2026-12-24}
-  estate_tax: {url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/estates,-trusts-and-decedents, anchor: estate tax, checked: 2026-12-24}
-  transfer_tax: {url: https://www.pa.gov/services/revenue/make-a-realty-transfer-tax-payment, anchor: Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://www.pa.gov/agencies/revenue, anchor: Motor Fuel Tax, checked: 2026-12-24}
-  licenses: {url: https://www.pa.gov/agencies/dos, anchor: Occupational License, checked: 2026-12-24}
+  income_tax:
+    url: "https://www.pa.gov/agencies/revenue/resources/tax-types-and-information/corporation-taxes/corporate-net-income-tax/act-45-of-2025"
+    anchor: "Income Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://www.phila.gov/services/payments-assistance-taxes/taxes/tax-credits/business-tax-credits/distressed-business-tax-credit/"
+    anchor: "Business Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/income-subject-withholding-estimated-payments-penalties-interest-other-additions"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://www.pa.gov/agencies/revenue/newsroom/in-lehigh-county,-revenue-secretary-browne,-legislators-visit-senior-center-to-encourage-eligible-pennsylvanians-to-take-advantage-of-expanded-property-tax-rent-rebate-program"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  estate_tax:
+    url: "https://www.pa.gov/services/revenue/make-an-inheritance-tax-payment"
+    anchor: "Inheritance Tax"
+    checked: "2026-12-24"
+  transfer_tax:
+    url: "https://phila.gov/services/payments-assistance-taxes/taxes/property-and-real-estate-taxes/realty-transfer-tax"
+    anchor: "Transfer Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://www.phila.gov/services/permits-violations-licenses/"
+    anchor: "licenses"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://www.pa.gov/services/dos/register-a-business"
+    anchor: "Register a Business"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

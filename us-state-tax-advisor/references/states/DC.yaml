@@ -2,23 +2,60 @@ schema_version: 1
 code: DC
 name_en: District of Columbia
 name_zh: 哥伦比亚特区
-official_domains: [otr.cfo.dc.gov, dlcp.dc.gov, does.dc.gov]
+official_domains:
+- otr.cfo.dc.gov
+- dlcp.dc.gov
+- does.dc.gov
+- otr.dc.gov
+- corp.dccouncil.gov
 agencies:
-  tax: {name: Office of Tax and Revenue, url: https://otr.cfo.dc.gov/book/individual-income-tax-filing, anchor: Office of Tax and Revenue, checked: 2026-12-24}
-  entity: {name: Department of Licensing and Consumer Protection Consumer Alerts Busine, url: https://dlcp.dc.gov/release/dlcp-announces-launch-boss-new-unified-platform-business-registration-and-licensing, anchor: Department of Licensing and Consumer Protection Consumer Alerts Busine, checked: 2026-12-24}
-  labor_ui: {name: Department of Employment Services, url: https://does.dc.gov/release/district-columbia-adds-5800-jobs-october-unemployment-rate-declines-54-percent, anchor: Department of Employment Services, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://otr.cfo.dc.gov/es/page/dc-individual-and-fiduciary-income-tax-rates, anchor: Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://otr.cfo.dc.gov/page/sales-and-use-tax-faqs, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://otr.cfo.dc.gov/page/other-business-tax-types, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://otr.cfo.dc.gov/page/individual-filings-faqs, anchor: Local Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://otr.cfo.dc.gov/publication/bulk-filing-sales-and-use-withholding-and-information-returns, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: Office of Tax and Revenue
+    url: https://otr.cfo.dc.gov/rss.xml
+    anchor: Office of Tax and Revenue
+    checked: '2026-12-24'
+  entity:
+    name: New Business Registration
+    url: https://otr.cfo.dc.gov/page/new-business-registration
+    anchor: New Business Registration
+    checked: '2026-12-24'
+  labor_ui:
+    name: Department of Employment Services
+    url: https://does.dc.gov
+    anchor: Department of Employment Services
+    checked: '2026-12-24'
 topics:
-  property_tax: {url: https://otr.cfo.dc.gov/es/page/real-property-tax-rates, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://otr.cfo.dc.gov/page/dc-estate-inheritance-and-fiduciary-tax-information, anchor: estate tax, checked: 2026-12-24}
-  transfer_tax: {url: https://otr.cfo.dc.gov/page/recordation-transfer-tax-exemption-requirements, anchor: Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://otr.cfo.dc.gov/book/recorder-deeds-tax-forms, anchor: Cigarette Tax, checked: 2026-12-24}
-  licenses: {url: https://otr.cfo.dc.gov/page/new-business-registration, anchor: business license, checked: 2026-12-24}
+  income_tax:
+    url: https://otr.cfo.dc.gov/es/page/dc-individual-and-fiduciary-income-tax-rates
+    anchor: Income Tax
+    checked: '2026-12-24'
+  sales_use_tax:
+    url: https://otr.cfo.dc.gov/es/node/1794936
+    anchor: Sales and Use Tax
+    checked: '2026-12-24'
+  business_taxes:
+    url: https://otr.cfo.dc.gov/es/node/1793936
+    anchor: Tax Types
+    checked: '2026-12-24'
+  employer_withholding:
+    url: https://otr.cfo.dc.gov/es/node/1697946
+    anchor: Withholding
+    checked: '2026-12-24'
+  property_tax:
+    url: https://otr.cfo.dc.gov/es/page/real-property-tax-rates
+    anchor: Property Tax
+    checked: '2026-12-24'
+  transfer_tax:
+    url: https://otr.cfo.dc.gov/page/recordation-transfer-tax-exemption-requirements
+    anchor: Transfer Tax
+    checked: '2026-12-24'
+  licenses:
+    url: https://dlcp.dc.gov/page/what-kind-license-do-i-need
+    anchor: Business License
+    checked: '2026-12-24'
+  entity_registration:
+    url: https://dlcp.dc.gov/release/dlcp-announces-launch-boss-new-unified-platform-business-registration-and-licensing
+    anchor: Business Registration
+    checked: '2026-12-24'
+extensions: {}
 deep: null

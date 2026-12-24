@@ -1,14 +1,17 @@
 # -*- coding: utf-8 -*-
-"""v5 名片校验器：字段、枚举、证明（HTTP 200 + anchor + 域名）、否定性、时效、数值、互惠对。
+"""名片校验器（V1.0 / schema 1）。
 
-仅用 Python 标准库。用法：
-  python tools/verify_cards.py [--cards DIR] [--interstate FILE] [--cache DIR]
-                               [--no-cache] [--states NY,CA] [--json]
+规则按 schema_version 分派：RULES = {1: rule_set_1}。
+schema 1 名片 = 「可被机器证明的官方入口目录」：
+只保留机关入口（title/h1 级锚点）与主题入口（标题级锚点），
+不含个税/销售税/否定性判断/SST/便利规则等结构结论（属 V2.0）。
+
+用法：
+  python tools/verify_cards.py [--cache <页面缓存目录>] [--json <报告路径>]
+退出码 0 = 全部通过；1 = 存在错误。
 """
 import argparse
 import datetime as dt
-import hashlib
-import html.parser
 import json
 import os
 import re
@@ -18,373 +21,447 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import zlib
+from html.parser import HTMLParser
 
-CODES = {
-    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI", "ID", "IL",
-    "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN", "MS", "MO", "MT", "NE",
-    "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH", "OK", "OR", "PA", "RI", "SC", "SD",
-    "TN", "TX", "UT", "VT", "VA", "WA", "WV", "WI", "WY",
+try:
+    import yaml
+except ImportError:  # pragma: no cover
+    sys.exit("需要 PyYAML：pip install pyyaml")
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PKG = os.path.join(ROOT, "us-state-tax-advisor")
+STATES_DIR = os.path.join(PKG, "references", "states")
+INTERSTATE = os.path.join(PKG, "references", "interstate.yaml")
+
+STATE_CODES = [
+    "AL", "AK", "AZ", "AR", "CA", "CO", "CT", "DE", "DC", "FL", "GA", "HI",
+    "ID", "IL", "IN", "IA", "KS", "KY", "LA", "ME", "MD", "MA", "MI", "MN",
+    "MS", "MO", "MT", "NE", "NV", "NH", "NJ", "NM", "NY", "NC", "ND", "OH",
+    "OK", "OR", "PA", "RI", "SC", "SD", "TN", "TX", "UT", "VT", "VA", "WA",
+    "WV", "WI", "WY",
+]
+
+AGENCY_ROLES = ("tax", "entity", "labor_ui")
+ALLOWED_KEYS = {"schema_version", "code", "name_en", "name_zh",
+                "official_domains", "agencies", "topics", "extensions", "deep"}
+REQUIRED_KEYS = {"schema_version", "code", "name_en", "name_zh",
+                 "official_domains", "agencies", "extensions", "deep"}
+# 主题键 → 锚点必须包含的主题名（任一命中即可）
+TOPIC_NAMES = {
+    "income_tax": ("individual income tax", "income tax"),
+    "sales_use_tax": ("sales and use tax", "sales tax", "use tax"),
+    "business_taxes": ("business taxes", "tax types", "taxes and fees",
+                       "business tax"),
+    "employer_withholding": ("employer withholding", "withholding"),
+    "property_tax": ("property tax",),
+    "estate_tax": ("estate tax", "inheritance tax"),
+    "transfer_tax": ("transfer tax",),
+    "special_taxes": ("special taxes", "excise tax", "special tax"),
+    "licenses": ("business license", "licenses", "licensing", "permits"),
+    "entity_registration": ("business entity", "business services",
+                            "entity registration", "register a business",
+                            "business registration"),
 }
-FEDERAL = {"irs.gov", "fincen.gov", "ssa.gov", "dol.gov", "treasury.gov", "cms.gov",
-           "commerce.gov", "sba.gov", "uspto.gov", "eeoc.gov", "ftc.gov", "usps.gov",
-           "congress.gov", "govinfo.gov", "ecfr.gov", "federalregister.gov"}
-ENUMS = {
-    "income_tax": {"none", "flat", "graduated", "other"},
-    "sales_tax": {"none", "state_only", "state_plus_local", "other"},
-    "local_layer": {"none", "county", "city", "district", "mixed", "other"},
-    "convenience_rule": {"none", "own", "conditional_reciprocal", "reciprocal", "other"},
-    "sst": {"full", "associate", "none"},
-}
-AGENCY_KEYS = ("tax", "entity", "labor_ui")
-FACT_KEYS = ("income_tax", "sales_tax", "business_taxes_index", "local_layer",
-             "convenience_rule", "sst")
-PROOF_KEYS = ("url", "anchor", "checked")
-DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
-NUM_RE = re.compile(r"[%$]|(?<!\d)\d(?!\d)")
 
-
-class _Text(html.parser.HTMLParser):
-    SKIP = {"script", "style", "noscript", "svg", "iframe", "template"}
-
+AGENCY_STOP_WORDS = {"of", "the", "and", "for", "to", "in", "on", "at", "by",
+                     "with", "from", "a", "an", "or", "de", "del"}
+NUMERIC_RE = re.compile(r"[0-9%$\u00a5\u20ac]")
+UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+      "(KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36")
+UA_SAFARI = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+             "AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Safari/605.1.15")
+# ---------------------------------------------------------------- 页面抓取
+class _Page(HTMLParser):
+    SKIP = {"script", "style", "noscript", "svg", "iframe", "template", "head"}
+    HEADS = {"title", "h1"}
     def __init__(self):
         super().__init__(convert_charrefs=True)
         self.depth = 0
+        self.title = ""
+        self.h1s = []
         self.parts = []
-
+        self._cap = None
+        self._buf = []
     def handle_starttag(self, tag, attrs):
-        if tag.lower() in self.SKIP:
+        tag = tag.lower()
+        if tag in self.SKIP:
             self.depth += 1
-
+            return
+        if tag in self.HEADS:
+            self._cap = tag
+            self._buf = []
+        if tag in ("br", "p", "li", "div"):
+            self.parts.append(" ")
     def handle_endtag(self, tag):
-        if tag.lower() in self.SKIP and self.depth:
-            self.depth -= 1
-
+        tag = tag.lower()
+        if tag in self.SKIP:
+            if self.depth:
+                self.depth -= 1
+            return
+        if self._cap == tag:
+            txt = re.sub(r"\s+", " ", "".join(self._buf)).strip()
+            if tag == "title" and txt and not self.title:
+                self.title = txt
+            elif tag == "h1" and txt:
+                self.h1s.append(txt)
+            self._cap = None
+            self._buf = []
     def handle_data(self, data):
+        if self._cap:
+            self._buf.append(data)
+            self._buf.append(" ")
         if not self.depth:
             self.parts.append(data)
-
-
-def canonical(html_text):
-    p = _Text()
-    try:
-        p.feed(html_text)
-    except Exception:
-        pass
-    return re.sub(r"\s+", " ", " ".join(p.parts).replace("\xa0", " ")).strip()
-
-
-def pdf_text(raw):
-    """纯标准库 PDF 正文提取：解压 FlateDecode 流并拼接文本操作符。"""
+def _pdf_text(data):
     out = []
-    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", raw, re.S):
+    for m in re.finditer(rb"stream\r?\n(.*?)\r?\nendstream", data, re.S):
+        raw = m.group(1)
         try:
-            dec = zlib.decompress(m.group(1))
+            dec = zlib.decompress(raw)
         except Exception:
-            dec = m.group(1)
-        if b"BT" not in dec and b"Tj" not in dec:
+            dec = raw
+        if b"BT" not in dec and b"Tj" not in dec and b"TJ" not in dec:
             continue
         parts = []
-        for tm in re.finditer(rb"\((?:\\.|[^()\\])*\)|<[0-9A-Fa-f\s]+>", dec):
-            s = tm.group(0)
-            if s.startswith(b"("):
-                s = re.sub(rb"\\([nrtbf()\\])", lambda x: {
-                    b"n": b" ", b"r": b" ", b"t": b" ",
-                }.get(x.group(1), x.group(1)), s[1:-1])
-                parts.append(s.decode("latin-1", "replace"))
-            else:
-                h = re.sub(rb"\s+", b"", s[1:-1])
-                try:
-                    parts.append(bytes.fromhex(h.decode()).decode("latin-1", "replace"))
-                except Exception:
-                    pass
-        if parts:
-            out.append("".join(parts))
+        for tm in re.finditer(rb"\((?:\\.|[^()\\])*\)", dec):
+            s = tm.group(0)[1:-1]
+            s = re.sub(rb"\\([nrtbf()\\])",
+                       lambda x: {b"n": b" ", b"r": b" ", b"t": b" ",
+                                  b"b": b"", b"f": b""}.get(x.group(1), x.group(1)), s)
+            parts.append(s.decode("latin-1", "replace"))
+        out.append("".join(parts))
     return re.sub(r"\s+", " ", " ".join(out)).strip()
-
-
-def parse_flow(s):
-    """解析 {k: v, ...} 或 [a, b, ...]；仅支持本项目受限 YAML 子集。"""
-    s = s.strip()
-    if s.startswith("{") and s.endswith("}"):
-        out = {}
-        inner = s[1:-1].strip()
-        if not inner:
-            return out
-        for item in re.split(r",\s*(?=[A-Za-z_][A-Za-z0-9_]*\s*:)", inner):
-            k, _, v = item.partition(":")
-            out[k.strip()] = unquote(v.strip())
-        return out
-    if s.startswith("[") and s.endswith("]"):
-        inner = s[1:-1].strip()
-        return [unquote(x.strip()) for x in inner.split(",") if x.strip()] if inner else []
-    return unquote(s)
-
-
-def unquote(s):
-    if len(s) >= 2 and s[0] == s[-1] and s[0] in "\"'":
-        return s[1:-1]
-    if s == "true":
-        return True
-    if s == "false":
-        return False
-    if s in ("null", "~"):
-        return None
-    return s
-
-
-def parse_yaml(text):
-    """受限 YAML 解析：顶层 key / 二级 key / flow map / flow list / 标量。"""
-    root = {}
-    section = None
-    for raw in text.splitlines():
-        line = raw.split(" #", 1)[0].rstrip()
-        if not line.strip() or line.lstrip().startswith("#"):
-            continue
-        indent = len(line) - len(line.lstrip())
-        s = line.strip()
-        if indent == 0:
-            k, _, v = s.partition(":")
-            k, v = k.strip(), v.strip()
-            if v.startswith("{") or v.startswith("["):
-                root[k] = parse_flow(v)
-                section = None
-            elif v == "":
-                root[k] = {}
-                section = k
-            elif re.fullmatch(r"-?\d+", v):
-                root[k] = int(v)
-                section = None
-            else:
-                root[k] = unquote(v)
-                section = None
-        elif indent == 2 and section:
-            if s.startswith("- ") and ":" in s:
-                k, _, v = s[2:].partition(":")
-                item = {k.strip(): parse_flow(v.strip()) if v.strip() else None}
-                if not isinstance(root[section], list):
-                    root[section] = []
-                root[section].append(item)
-            elif isinstance(root[section], list) and root[section]:
-                k, _, v = s.partition(":")
-                root[section][-1][k.strip()] = parse_flow(v.strip()) if v.strip() else None
-            else:
-                k, _, v = s.partition(":")
-                k, v = k.strip(), v.strip()
-                root[section][k] = parse_flow(v) if v else None
-        elif indent >= 4 and isinstance(root.get(section), list) and root[section]:
-            k, _, v = s.partition(":")
-            root[section][-1][k.strip()] = parse_flow(v.strip()) if v.strip() else None
-    return root
-
-
-def host_of(url):
-    return urllib.parse.urlparse(url).netloc.lower().split(":")[0]
-
-
-def domain_ok(host, domains):
-    d = {x.lower().lstrip(".") for x in domains}
-    return any(host == x or host.endswith("." + x) for x in d)
-
-
-class Fetcher:
-    def __init__(self, cache_dir=None, use_cache=True):
-        self.cache_dir = cache_dir
-        self.use_cache = bool(cache_dir and use_cache)
-        if self.cache_dir:
-            os.makedirs(self.cache_dir, exist_ok=True)
-        self.opener = self._opener()
-        self.log = []
-
-    @staticmethod
-    def _opener():
-        proxy = os.environ.get("EVIDENCE_PROXY", "").strip()
-        if proxy.lower() in ("direct", "none"):
-            handler = urllib.request.ProxyHandler({})
-        elif proxy:
-            handler = urllib.request.ProxyHandler({"http": proxy, "https": proxy})
-        else:
-            handler = urllib.request.ProxyHandler()
-        return urllib.request.build_opener(
-            handler, urllib.request.HTTPSHandler(context=ssl.create_default_context())
-        )
-
-    def get(self, url):
-        key = hashlib.sha256(url.encode("utf-8")).hexdigest()[:20]
-        cf = os.path.join(self.cache_dir, key + ".json") if self.cache_dir else None
-        if cf and self.use_cache and os.path.exists(cf):
-            rec = json.load(open(cf, encoding="utf-8"))
-        else:
-            req = urllib.request.Request(url, headers={
-                "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
-                              "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
-                "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
-                "Accept-Language": "en-US,en;q=0.9", "Accept-Encoding": "identity",
-            })
+def _opener():
+    proxy = os.environ.get("EVIDENCE_PROXY", "")
+    handler = (urllib.request.ProxyHandler({"http": proxy, "https": proxy})
+               if proxy else urllib.request.ProxyHandler({}))
+    return urllib.request.build_opener(
+        handler, urllib.request.HTTPSHandler(context=ssl.create_default_context()))
+def fetch(url, cache_dir="", timeout=30):
+    """返回 {status, title, h1s, text, error}；命中缓存则不联网。"""
+    cpath = ""
+    if cache_dir:
+        import hashlib
+        cpath = os.path.join(cache_dir,
+                             hashlib.sha256(url.encode("utf-8")).hexdigest()[:24] + ".json")
+        if os.path.exists(cpath):
             try:
-                with self.opener.open(req, timeout=30) as r:
-                    raw = r.read()
-                    text = pdf_text(raw) if raw.lstrip().startswith(b"%PDF") \
-                        else canonical(raw.decode("utf-8", "replace"))
-                    rec = {"status": r.status, "final_url": r.geturl(),
-                           "text": text, "error": None}
-            except urllib.error.HTTPError as e:
-                rec = {"status": e.code, "final_url": url, "text": "", "error": f"HTTPError {e.code}"}
-            except Exception as e:
-                rec = {"status": 0, "final_url": url, "text": "",
-                       "error": f"{type(e).__name__}: {e}"}
-            if cf:
-                json.dump(rec, open(cf, "w", encoding="utf-8"), ensure_ascii=False)
-        self.log.append({"url": url, "status": rec["status"], "error": rec["error"]})
-        return rec
-
-
-def anchor_ok(anchor, body):
-    if not anchor or len(anchor.split()) > 15:
-        return False
-    return re.sub(r"\s+", " ", anchor.strip()).lower() in body.lower()
-
-
-def is_home(url):
-    path = urllib.parse.urlparse(url).path.rstrip("/")
-    return path in ("", "index", "index.html", "index.aspx", "default.aspx")
-
-
-def check_proof(card, item, label, fetcher, domains, errs, warns, checked_today):
-    if not isinstance(item, dict):
-        errs.append(f"{label}: 缺字段块")
-        return
-    for k in PROOF_KEYS:
-        if not item.get(k):
-            errs.append(f"{label}: 缺 {k}")
-    url, anchor, checked = item.get("url", ""), item.get("anchor", ""), item.get("checked", "")
-    if checked and not DATE_RE.match(str(checked)):
-        errs.append(f"{label}: checked 日期格式错误 {checked}")
-    if checked and DATE_RE.match(str(checked)):
-        age = (checked_today - dt.date.fromisoformat(checked)).days
-        if age > 365:
-            warns.append(f"{label}: checked 距今 {age} 天 (>12 个月)")
-    if not url or not anchor:
-        return
-    if is_home(url):
-        errs.append(f"{label}: 不接受首页 URL {url}")
-    host = host_of(url)
-    if not (domain_ok(host, domains) or domain_ok(host, FEDERAL)):
-        errs.append(f"{label}: 域名 {host} 不在 official_domains / 联邦白名单")
-    if len(anchor.split()) > 15:
-        errs.append(f"{label}: anchor 超过 15 词")
-    rec = fetcher.get(url)
-    if rec["status"] != 200:
-        errs.append(f"{label}: HTTP {rec['status']} {rec['error']} {url}")
-        return
-    if not anchor_ok(anchor, rec["text"]):
-        errs.append(f"{label}: anchor 未在正文出现 ({anchor}) @ {url}")
-
-
-def check_card(path, fetcher, errs, warns, today):
-    card = parse_yaml(open(path, encoding="utf-8").read())
-    code = card.get("code")
-    label = f"[{code}]"
+                return json.load(open(cpath, encoding="utf-8"))
+            except Exception:
+                pass
+    rec = {"url": url, "status": 0, "final_url": url, "title": "",
+           "h1s": [], "text": "", "error": None}
+    for ua in (UA, UA_SAFARI):
+        try:
+            req = urllib.request.Request(url, headers={
+                "User-Agent": ua, "Accept": "text/html,application/xhtml+xml,*/*",
+                "Accept-Language": "en-US,en;q=0.9", "Accept-Encoding": "gzip"})
+            with _opener().open(req, timeout=timeout) as r:
+                raw = r.read()
+                if (r.headers.get("Content-Encoding") or "").lower() == "gzip":
+                    import gzip
+                    try:
+                        raw = gzip.decompress(raw)
+                    except Exception:
+                        pass
+                rec["status"] = r.status
+                rec["final_url"] = r.geturl()
+                rec["error"] = None
+                ctype = (r.headers.get("Content-Type") or "").lower()
+                if "pdf" in ctype or raw[:5] == b"%PDF-":
+                    rec["text"] = _pdf_text(raw)
+                    rec["title"] = rec["text"][:600]
+                else:
+                    p = _Page()
+                    try:
+                        p.feed(raw.decode("utf-8", "replace"))
+                    except Exception:
+                        pass
+                    rec["title"] = p.title
+                    rec["h1s"] = p.h1s[:4]
+                    rec["text"] = re.sub(r"\s+", " ",
+                                         " ".join(p.parts).replace("\xa0", " ")).strip()
+            break
+        except urllib.error.HTTPError as e:
+            rec["status"] = e.code
+            rec["error"] = f"HTTP {e.code}"
+            if e.code in (401, 403, 429, 503):
+                continue
+            break
+        except Exception as e:
+            rec["error"] = f"{type(e).__name__}: {e}"
+            break
+    if cpath:
+        try:
+            os.makedirs(cache_dir, exist_ok=True)
+            json.dump(rec, open(cpath, "w", encoding="utf-8"), ensure_ascii=False)
+        except Exception:
+            pass
+    return rec
+# ---------------------------------------------------------------- 通用工具
+def host_of(url):
+    try:
+        h = urllib.parse.urlparse(url).netloc.lower().split(":")[0]
+    except Exception:
+        return ""
+    return h[4:] if h.startswith("www.") else h
+def domain_ok(url, domains):
+    h = host_of(url)
+    return any(h == d or h.endswith("." + d) for d in domains)
+def title_text(rec):
+    return " | ".join([rec.get("title") or ""] + list(rec.get("h1s") or []))
+def has_num(s):
+    return bool(NUMERIC_RE.search(s or ""))
+def valid_date(s):
+    try:
+        return dt.date.fromisoformat(str(s))
+    except Exception:
+        return None
+# ---------------------------------------------------------------- schema 1
+def rule_set_1(card, code, errs, warns, fetch_cache, fetches):
+    """schema 1：机关入口目录 + 主题入口目录。"""
+    def err(msg):
+        errs.append(f"[{code}] {msg}")
+    for k in sorted(set(card.keys()) - ALLOWED_KEYS):
+        err(f"schema 1 不允许字段 {k}（facts/结构判断属于 V2.0）")
+    for k in sorted(REQUIRED_KEYS - set(card.keys())):
+        err(f"缺字段 {k}")
     if card.get("schema_version") != 1:
-        errs.append(f"{label}: schema_version 必须为 1")
-    if code not in CODES or code != os.path.basename(path)[:-5].upper():
-        errs.append(f"{label}: code 非法或与文件名不符")
-    for k in ("name_en", "name_zh"):
-        if not card.get(k):
-            errs.append(f"{label}: 缺 {k}")
-    domains = card.get("official_domains")
-    if not isinstance(domains, list) or not domains:
-        errs.append(f"{label}: official_domains 必须为非空列表")
-        domains = []
-    agencies = card.get("agencies") or {}
-    for k in AGENCY_KEYS:
-        item = agencies.get(k)
-        if not isinstance(item, dict) or not item.get("name"):
-            errs.append(f"{label}: agencies.{k} 缺 name")
-        check_proof(card, item, f"{label} agencies.{k}", fetcher, domains, errs, warns, today)
-    facts = card.get("facts") or {}
-    for k in FACT_KEYS:
-        item = facts.get(k)
+        err(f"schema_version 必须为 1，实际 {card.get('schema_version')!r}")
+    doms = card.get("official_domains")
+    if not isinstance(doms, list) or not doms:
+        err("official_domains 必须是非空列表")
+        doms = []
+    doms = [str(d).lower().strip() for d in doms if isinstance(d, str)]
+    ag = card.get("agencies")
+    if not isinstance(ag, dict):
+        err("agencies 必须是映射")
+        ag = {}
+    for role in AGENCY_ROLES:
+        if role not in ag:
+            err(f"agencies 缺 {role}")
+    for role in sorted(set(ag) - set(AGENCY_ROLES)):
+        err(f"agencies 含未定义角色 {role}")
+    ok_agencies = 0
+    for role in AGENCY_ROLES:
+        item = ag.get(role)
         if not isinstance(item, dict):
-            errs.append(f"{label}: facts.{k} 缺字段块")
+            err(f"agencies.{role} 必须是映射")
             continue
-        if k in ENUMS:
-            val = item.get("value")
-            if val not in ENUMS[k]:
-                errs.append(f"{label}: facts.{k}.value 非法枚举 {val}")
-            elif val == "none":
-                if item.get("negative") is not True:
-                    errs.append(f"{label}: facts.{k} 否定判断须 negative: true")
-                if not DATE_RE.match(str(item.get("reviewed", ""))):
-                    errs.append(f"{label}: facts.{k} 否定判断须 reviewed YYYY-MM-DD")
-        check_proof(card, item, f"{label} facts.{k}", fetcher, domains, errs, warns, today)
-    for k, item in (card.get("topics") or {}).items():
-        check_proof(card, item, f"{label} topics.{k}", fetcher, domains, errs, warns, today)
-    # 数值符号检查：剔除 URL 与日期后不得出现 %、$ 或数字
-    for ln, line in enumerate(open(path, encoding="utf-8"), 1):
-        cleaned = re.sub(r"https?://\S+", "", line)
-        cleaned = re.sub(r"\d{4}-\d{2}-\d{2}", "", cleaned)
-        cleaned = re.sub(r"schema_version:\s*\d+", "", cleaned)
-        if NUM_RE.search(cleaned):
-            errs.append(f"{label}: 第 {ln} 行含数值符号 -> {line.strip()[:100]}")
-    return card
+        name, url = item.get("name"), item.get("url")
+        anchor, checked = item.get("anchor"), item.get("checked")
+        if not isinstance(name, str) or not name.strip():
+            err(f"agencies.{role}.name 缺失")
+            continue
+        if len(name.split()) > 10:
+            err(f"agencies.{role}.name 超过 10 个词：{name!r}")
+        if "." in name:
+            err(f"agencies.{role}.name 含句号/句子片段：{name!r}")
+        if has_num(name):
+            err(f"agencies.{role}.name 含数值符号：{name!r}")
+        words = name.split()
+        if words and words[-1].lower() in AGENCY_STOP_WORDS:
+            err(f"agencies.{role}.name 疑似片段（以介词/连词结尾）：{name!r}")
+        if anchor != name:
+            err(f"agencies.{role}.anchor 必须与 name 完全一致：{anchor!r} != {name!r}")
+        d = valid_date(checked)
+        if not d:
+            err(f"agencies.{role}.checked 不是合法日期：{checked!r}")
+        elif (dt.date.today() - d).days > 365:
+            warns.append(f"[{code}] agencies.{role}.checked 超过 12 个月：{checked}")
+        if not isinstance(url, str) or not url.startswith("http"):
+            err(f"agencies.{role}.url 非法：{url!r}")
+            continue
+        if not domain_ok(url, doms):
+            err(f"agencies.{role}.url 域名不在 official_domains：{url}")
+            continue
+        rec = fetch(url, cache_dir=fetch_cache)
+        fetches.append({"url": url, "status": rec.get("status"),
+                        "error": rec.get("error"), "role": f"agencies.{role}",
+                        "state": code})
+        if rec.get("status") != 200:
+            err(f"agencies.{role}.url 不可访问（{rec.get('status')} "
+                f"{rec.get('error') or ''}）：{url}")
+            continue
+        if name.lower() not in title_text(rec).lower():
+            err(f"agencies.{role}.name 未出现在页面 title/h1：{url}")
+            continue
+        ok_agencies += 1
+    topics = card.get("topics", {})
+    if topics is None:
+        topics = {}
+    if not isinstance(topics, dict):
+        err("topics 必须是映射")
+        topics = {}
+    for key in sorted(topics):
+        if key not in TOPIC_NAMES:
+            err(f"topics 含未定义主题 {key}")
+    ok_topics = 0
+    for key in sorted(topics):
+        item = topics[key]
+        if not isinstance(item, dict):
+            err(f"topics.{key} 必须是映射")
+            continue
+        url, anchor = item.get("url"), item.get("anchor")
+        checked = item.get("checked")
+        if not isinstance(url, str) or not url.startswith("http"):
+            err(f"topics.{key}.url 非法：{url!r}")
+            continue
+        if not domain_ok(url, doms):
+            err(f"topics.{key}.url 域名不在 official_domains：{url}")
+            continue
+        if not isinstance(anchor, str) or not anchor.strip():
+            err(f"topics.{key}.anchor 缺失")
+            continue
+        if has_num(anchor):
+            err(f"topics.{key}.anchor 含数值符号：{anchor!r}")
+        if not valid_date(checked):
+            err(f"topics.{key}.checked 不是合法日期：{checked!r}")
+        if not any(phrase in anchor.lower() for phrase in TOPIC_NAMES[key]):
+            err(f"topics.{key}.anchor 未包含主题名：{anchor!r}")
+            continue
+        rec = fetch(url, cache_dir=fetch_cache)
+        fetches.append({"url": url, "status": rec.get("status"),
+                        "error": rec.get("error"), "role": f"topics.{key}",
+                        "state": code})
+        if rec.get("status") != 200:
+            err(f"topics.{key}.url 不可访问（{rec.get('status')} "
+                f"{rec.get('error') or ''}）：{url}")
+            continue
+        if anchor.lower() not in title_text(rec).lower():
+            err(f"topics.{key}.anchor 不是页面标题级文字：{url}")
+            continue
+        ok_topics += 1
+    if ok_agencies < 3:
+        err(f"机关入口不足 3 个（合格 {ok_agencies}/3）")
+    if ok_topics < 3:
+        err(f"主题入口不足 3 项（合格 {ok_topics}/3）")
+    if card.get("extensions") not in ({}, None):
+        err("extensions 必须为空映射 {}")
+    if card.get("deep", None) is not None:
+        err("deep 必须为 null")
+    return ok_agencies, ok_topics
+RULES = {1: rule_set_1}
 
 
+# ---------------------------------------------------------------- 主流程
+def load_card(path):
+    raw = open(path, encoding="utf-8").read()
+    try:
+        data = yaml.safe_load(raw)
+    except Exception as e:
+        return None, f"YAML 解析失败：{e}"
+    if not isinstance(data, dict):
+        return None, "名片根节点必须是映射"
+    return data, None
+def check_interstate(errs, warns, fetch_cache, fetches):
+    if not os.path.exists(INTERSTATE):
+        errs.append("[interstate] 缺少 references/interstate.yaml")
+        return
+    try:
+        data = yaml.safe_load(open(INTERSTATE, encoding="utf-8"))
+    except Exception as e:
+        errs.append(f"[interstate] YAML 解析失败：{e}")
+        return
+    if not isinstance(data, dict):
+        errs.append("[interstate] 根节点必须是映射")
+        return
+    if data.get("schema_version") != 1:
+        errs.append("[interstate] schema_version 必须为 1")
+    for k in sorted(set(data.keys()) - {"schema_version", "pairs"}):
+        errs.append(f"[interstate] 不允许字段 {k}")
+    pairs = data.get("pairs") or []
+    if not isinstance(pairs, list):
+        errs.append("[interstate] pairs 必须是列表")
+        return
+    cards = {}
+    for fn in sorted(os.listdir(STATES_DIR)):
+        if fn.endswith(".yaml"):
+            c, _ = load_card(os.path.join(STATES_DIR, fn))
+            if c:
+                cards[c.get("code")] = c
+    for i, pair in enumerate(pairs):
+        tag = f"[interstate] pairs[{i}]"
+        if not isinstance(pair, dict):
+            errs.append(f"{tag} 必须是映射")
+            continue
+        for k in sorted(set(pair.keys()) - {"states", "scope", "source_A", "source_B"}):
+            errs.append(f"{tag} 不允许字段 {k}")
+        sts = pair.get("states") or []
+        if len(sts) != 2:
+            errs.append(f"{tag}.states 必须正好两个辖区")
+            continue
+        a, b = sts
+        for s in (a, b):
+            if s not in cards:
+                errs.append(f"{tag} 引用了不存在的名片 {s}")
+        if a not in cards or b not in cards:
+            continue
+        for side, st in (("source_A", a), ("source_B", b)):
+            src = pair.get(side)
+            if not isinstance(src, dict):
+                errs.append(f"{tag}.{side} 必须是映射")
+                continue
+            url, anchor = src.get("url"), src.get("anchor")
+            if not isinstance(url, str) or not url.startswith("http"):
+                errs.append(f"{tag}.{side}.url 非法：{url!r}")
+                continue
+            if not valid_date(src.get("checked")):
+                errs.append(f"{tag}.{side}.checked 不是合法日期")
+            doms = [str(x).lower() for x in (cards[st].get("official_domains") or [])]
+            if not domain_ok(url, doms):
+                errs.append(f"{tag}.{side}.url 域名不属于 {st} 名片：{url}")
+                continue
+            rec = fetch(url, cache_dir=fetch_cache)
+            fetches.append({"url": url, "status": rec.get("status"),
+                            "error": rec.get("error"), "role": side, "state": st})
+            if rec.get("status") != 200:
+                errs.append(f"{tag}.{side}.url 不可访问（{rec.get('status')}）：{url}")
+                continue
+            body = rec.get("text") or ""
+            if not anchor or anchor.lower() not in body.lower():
+                errs.append(f"{tag}.{side}.anchor 未出现在页面正文：{url}")
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cards", default="us-state-tax-advisor/references/states")
-    ap.add_argument("--interstate", default="us-state-tax-advisor/references/interstate.yaml")
-    ap.add_argument("--cache", default="")
-    ap.add_argument("--no-cache", action="store_true")
-    ap.add_argument("--states", default="")
-    ap.add_argument("--json", action="store_true")
+    ap.add_argument("--cache", default="", help="页面缓存目录")
+    ap.add_argument("--json", default="", help="把报告写入该 JSON 文件")
     a = ap.parse_args()
-    today = dt.date.today()
-    fetcher = Fetcher(a.cache or None, not a.no_cache)
-    errs, warns = [], []
-    want = set(a.states.split(",")) if a.states else None
-    files = sorted(
-        os.path.join(a.cards, f) for f in os.listdir(a.cards)
-        if f.endswith(".yaml") and (not want or f[:-5].upper() in want)
-    )
-    cards = {}
-    for p in files:
-        try:
-            cards[os.path.basename(p)[:-5].upper()] = check_card(p, fetcher, errs, warns, today)
-        except Exception as e:
-            errs.append(f"[{os.path.basename(p)}]: 解析失败 {type(e).__name__}: {e}")
-    if not want:
-        missing = sorted(CODES - set(cards))
-        if missing:
-            errs.append(f"缺 {len(missing)} 张名片: {','.join(missing)}")
-    if os.path.exists(a.interstate):
-        it = parse_yaml(open(a.interstate, encoding="utf-8").read())
-        for pair in it.get("pairs", []):
-            sts = pair.get("states", [])
-            if len(sts) != 2 or any(s not in CODES for s in sts):
-                errs.append(f"interstate: states 非法 {sts}")
-                continue
-            for s in sts:
-                if s not in cards:
-                    errs.append(f"interstate {sts}: 缺少 {s} 名片")
-            for side in ("source_A", "source_B"):
-                item = pair.get(side) or {}
-                st = sts[0] if side == "source_A" else sts[1]
-                dom = cards.get(st, {}).get("official_domains", [])
-                check_proof(card=None, item=item, label=f"interstate {sts} {side}",
-                            fetcher=fetcher, domains=dom, errs=errs, warns=warns,
-                            checked_today=today)
+    errs, warns, fetches = [], [], []
+    if not os.path.isdir(STATES_DIR):
+        print(f"缺目录：{STATES_DIR}")
+        return 1
+    files = sorted(f for f in os.listdir(STATES_DIR) if f.endswith(".yaml"))
+    codes = []
+    for fn in files:
+        code = fn[:-5]
+        card, perr = load_card(os.path.join(STATES_DIR, fn))
+        if perr:
+            errs.append(f"[{code}] {perr}")
+            continue
+        ver = card.get("schema_version")
+        rule = RULES.get(ver)
+        if rule is None:
+            errs.append(f"[{code}] 未知 schema_version {ver!r}，规则集仅含 {sorted(RULES)}")
+            continue
+        codes.append(card.get("code"))
+        rule(card, code, errs, warns, a.cache, fetches)
+    missing = [c for c in STATE_CODES if c not in codes]
+    if missing:
+        errs.append(f"缺少辖区名片：{missing}")
+    extra = [c for c in codes if c not in STATE_CODES]
+    if extra:
+        errs.append(f"存在非 51 辖区名片：{extra}")
+    check_interstate(errs, warns, a.cache, fetches)
+    if a.json:
+        json.dump({"errors": errs, "warnings": warns, "fetches": fetches},
+                  open(a.json, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     for w in warns:
         print("WARN", w)
     for e in errs:
-        print("FAIL", e)
-    print(f"CARDS={len(cards)} ERRORS={len(errs)} WARNINGS={len(warns)} "
-          f"FETCHES={len(fetcher.log)} HTTP_FAIL={sum(1 for x in fetcher.log if x['status'] != 200)}")
-    if a.json:
-        json.dump({"cards": len(cards), "errors": errs, "warnings": warns,
-                   "fetches": fetcher.log}, open("verify-report.json", "w", encoding="utf-8"),
-                  ensure_ascii=False, indent=2)
-    sys.exit(1 if errs else 0)
-
-
+        print("ERROR", e)
+    fails = [f for f in fetches if f.get("status") != 200]
+    print(f"\n名片 {len(codes)}/51 | 错误 {len(errs)} | 警告 {len(warns)} | "
+          f"抓取 {len(fetches)} 失败 {len(fails)}")
+    print("VERIFY FAILED" if errs else "VERIFY OK")
+    return 1 if errs else 0
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

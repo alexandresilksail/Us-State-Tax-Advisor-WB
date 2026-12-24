@@ -1,21 +1,62 @@
 schema_version: 1
-code: GA
-name_en: Georgia
-name_zh: 佐治亚州
-official_domains: [dor.georgia.gov, dol.georgia.gov]
+code: "GA"
+name_en: "Georgia"
+name_zh: "佐治亚州"
+official_domains:
+  - "dor.georgia.gov"
+  - "dol.georgia.gov"
 agencies:
-  tax: {name: Department of Revenue, url: https://dor.georgia.gov/alcohol-tobacco/alcohol-tobacco-excise-tax, anchor: Department of Revenue, checked: 2026-12-24}
-  entity: {name: Register a New Business in Georgia, url: https://dor.georgia.gov/taxes/register-new-business-georgia, anchor: Register a New Business in Georgia, checked: 2026-12-24}
-  labor_ui: {name: Department of Labor, url: https://dol.georgia.gov/blog-post/2026-12-21/unemployment-insurance-system-back-online, anchor: Department of Labor, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://dor.georgia.gov/taxes/years-individual-income-tax-forms, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://dor.georgia.gov/taxes/sales-use-tax, anchor: Local Option Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://dor.georgia.gov/taxes/register-new-business-georgia/business-registration-faq, anchor: tax types, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: county, url: https://dor.georgia.gov/local-government-services/filing-property-tax-georgia, anchor: county tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://dor.georgia.gov/taxes/power-attorney-third-party-authorization-tax, anchor: Taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Department of Revenue"
+    url: "https://dor.georgia.gov/about-department-revenue"
+    anchor: "Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Register a new business in Georgia"
+    url: "https://dor.georgia.gov/taxes/register-new-business-georgia"
+    anchor: "Register a new business in Georgia"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Department of Labor"
+    url: "https://dol.georgia.gov/press-releases/2026-12-07/georgia-department-labor-releases-2026-georgia-wage-estimates"
+    anchor: "Department of Labor"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://dor.georgia.gov/unclaimed-property, anchor: Property Tax, checked: 2026-12-24}
-  special_taxes: {url: https://dor.georgia.gov/about-department-revenue, anchor: Excise Taxes, checked: 2026-12-24}
+  income_tax:
+    url: "https://dor.georgia.gov/taxes/years-individual-income-tax-forms"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://dor.georgia.gov/taxes/business-taxes/sales-use-tax"
+    anchor: "Use Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://dor.georgia.gov/business-taxes"
+    anchor: "Business Taxes"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://dor.georgia.gov/taxes/withholding-tax-employers"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://dor.georgia.gov/local-government-services/filing-property-tax-georgia"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  transfer_tax:
+    url: "https://dor.georgia.gov/real-estate-transfer-tax"
+    anchor: "Transfer Tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://dor.georgia.gov/alcohol-tobacco/alcohol-tobacco-excise-tax"
+    anchor: "Excise Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://dor.georgia.gov/alcohol-tobacco/applying-tobacco-licenses-permits"
+    anchor: "Licenses"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://dor.georgia.gov/taxes/register-new-business-georgia/business-registration-faq"
+    anchor: "Business Registration"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

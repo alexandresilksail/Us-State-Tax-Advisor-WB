@@ -1,22 +1,52 @@
 schema_version: 1
-code: WV
-name_en: West Virginia
-name_zh: 西弗吉尼亚州
-official_domains: [tax.wv.gov, wv.gov, labor.wv.gov, sos.wv.gov]
+code: "WV"
+name_en: "West Virginia"
+name_zh: "西弗吉尼亚州"
+official_domains:
+  - "tax.wv.gov"
+  - "wv.gov"
+  - "labor.wv.gov"
+  - "sos.wv.gov"
 agencies:
-  tax: {name: West Virginia Tax Division, url: https://tax.wv.gov/BUSINESS/SALESANDUSETAX/Pages/SalesAndUseTax.aspx, anchor: West Virginia Tax Division, checked: 2026-12-24}
-  entity: {name: Secretary of State, url: https://sos.wv.gov/business/service-process/service-secretary-state, anchor: Secretary of State, checked: 2026-12-24}
-  labor_ui: {name: Division of Labor, url: https://www.wv.gov/business, anchor: Division of Labor, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://tax.wv.gov/Individuals/Pages/Individuals.aspx, anchor: Personal Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://tax.wv.gov/Business/SalesAndUseTax/MunicipalSalesAndUseTax/Pages/MunicipalSalesAndUseTax.aspx, anchor: local sales tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://tax.wv.gov/Business/BusinessRegistration/Pages/BusinessRegistration.aspx, anchor: business filings, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: city, url: https://tax.wv.gov/Business/SalesAndUseTax/ECommerce/RemoteSellers/Pages/RemoteSellersAndWestVirginiaTax.aspx, anchor: municipal sales taxes, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://tax.wv.gov/Business/Withholding/Pages/WithholdingTaxForms.aspx, anchor: personal income tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "West Virginia Tax Division"
+    url: "https://tax.wv.gov"
+    anchor: "West Virginia Tax Division"
+    checked: "2026-12-24"
+  entity:
+    name: "WV Secretary of State Business Entity Search"
+    url: "https://apps.wv.gov/SOS/BusinessEntitySearch/"
+    anchor: "WV Secretary of State Business Entity Search"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Division of Labor"
+    url: "https://labor.wv.gov"
+    anchor: "Division of Labor"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://tax.wv.gov/Business/PropertyTax/Pages/PropertyTax.aspx, anchor: Property Tax, checked: 2026-12-24}
-  special_taxes: {url: https://tax.wv.gov/Business/Pages/Business.aspx, anchor: Excise Tax, checked: 2026-12-24}
-  licenses: {url: https://tax.wv.gov/Business/BusinessRegistration/Pages/BusinessRegistration.aspx, anchor: Business License, checked: 2026-12-24}
+  income_tax:
+    url: "https://tax.wv.gov/Individuals/FrequentlyAskedQuestions/Pages/IndividualsFrequentlyAskedQuestions.aspx"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://tax.wv.gov/Business/SalesAndUseTax/ECommerce/MarketplaceFacilitators/Pages/MarketplaceFacilitators.aspx"
+    anchor: "Sales and Use Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://tax.wv.gov/Business/Withholding/HelpAndGeneralInformation/Pages/WithholdingHelpAndGeneralInformation.aspx"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://tax.wv.gov/Business/PropertyTax/Pages/PropertyTax.aspx"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://sos.wv.gov/licensing/general-information/business-and-licensing-division-contact-information"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://tax.wv.gov/Business/BusinessRegistration/Pages/BusinessRegistration.aspx"
+    anchor: "Business Registration"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

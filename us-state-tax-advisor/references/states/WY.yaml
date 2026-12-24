@@ -2,21 +2,41 @@ schema_version: 1
 code: WY
 name_en: Wyoming
 name_zh: 怀俄明州
-official_domains: [revenue.wyo.gov, wyomingbusiness.org, dws.wyo.gov, wyo.gov]
+official_domains:
+- revenue.wyo.gov
+- wyomingbusiness.org
+- dws.wyo.gov
+- sos.wyo.gov
+- wyoleg.gov
+- excise-tax-div.wyo.gov
 agencies:
-  tax: {name: Wyoming Department of Revenue, url: https://revenue.wyo.gov/agency-leadership/leadership-bio, anchor: Wyoming Department of Revenue, checked: 2026-12-24}
-  entity: {name: Business Council, url: https://revenue.wyo.gov/agency-leadership, anchor: Business Council, checked: 2026-12-24}
-  labor_ui: {name: Community Development Authority Department of Education Department of Health University of Wyoming Com, url: https://revenue.wyo.gov/agency-leadership, anchor: Community Development Authority Department of Education Department of Health University of Wyoming Com, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: , url: , anchor: , checked: , negative: false, reviewed: }
-  sales_tax: {value: other, url: https://revenue.wyo.gov/rules-and-regulations, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://revenue.wyo.gov/property-tax-refund-program, anchor: Taxpayer, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://ai.wyo.gov/divisions/economic-analysis/revenue/sales-and-use, anchor: lodging tax collections by local entity, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://revenue.wyo.gov/our-mission, anchor: taxes, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: Wyoming Department of Revenue
+    url: https://revenue.wyo.gov
+    anchor: Wyoming Department of Revenue
+    checked: '2026-12-24'
+  entity:
+    name: Business Council
+    url: http://www.wyomingbusiness.org/
+    anchor: Business Council
+    checked: '2026-12-24'
+  labor_ui:
+    name: Department of Workforce Services
+    url: https://wyoleg.gov/ARULES/2009/AR09-060workforce.htm
+    anchor: Department of Workforce Services
+    checked: '2026-12-24'
 topics:
-  property_tax: {url: https://revenue.wyo.gov/property-tax-refund-program, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://revenue.wyo.gov/our-mission, anchor: estate tax, checked: 2026-12-24}
-  special_taxes: {url: https://revenue.wyo.gov/home, anchor: Excise Tax, checked: 2026-12-24}
+  property_tax:
+    url: https://revenue.wyo.gov/property-tax-refund-program
+    anchor: Property Tax
+    checked: '2026-12-24'
+  sales_use_tax:
+    url: https://excise-tax-div.wyo.gov/sales-use-tax-rate-charts
+    anchor: Sales & Use Tax Rate Charts
+    checked: '2026-12-24'
+  entity_registration:
+    url: https://sos.wyo.gov/Business/ReportFraud
+    anchor: Business Entity Fraud Reporting
+    checked: '2026-12-24'
+extensions: {}
 deep: null

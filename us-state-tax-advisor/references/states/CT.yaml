@@ -1,24 +1,45 @@
 schema_version: 1
-code: CT
-name_en: Connecticut
-name_zh: 康涅狄格州
-official_domains: [portal.ct.gov]
+code: "CT"
+name_en: "Connecticut"
+name_zh: "康涅狄格州"
+official_domains:
+  - "portal.ct.gov"
 agencies:
-  tax: {name: Connecticut Department of Revenue Services, url: https://portal.ct.gov/drs/corporation-tax/tax-information, anchor: Connecticut Department of Revenue Services, checked: 2026-12-24}
-  entity: {name: Occupational Professional Licensing Division, url: https://portal.ct.gov/DCP/Agency-Administration/Division-Home-Pages/Occupational--Professional-Licensing-Division, anchor: Occupational Professional Licensing Division, checked: 2026-12-24}
-  labor_ui: {name: Connecticut Department of Labor, url: https://portal.ct.gov/dol/communications/press-room/2026/october-and-november-labor-situation-data-show-continued-low-unemployment-with-mixed-job-growth?archived=true, anchor: Connecticut Department of Labor, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://portal.ct.gov/drs/drs-forms/current-year-forms/individual-income-tax-forms, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://portal.ct.gov/drs/sales-tax/tax-information, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://portal.ct.gov/drs/miscellaneous-taxes/other-tax-page/state-tax-developments/2026-developments, anchor: tax types, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://portal.ct.gov/drs/sales-tax/tax-information, anchor: local jurisdictions, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: own, url: https://portal.ct.gov/drs/withholding-taxes/tax-information, anchor: Convenience of the Employer Test in Determining Connecticut Sourced Income, checked: 2026-12-24, negative: false, reviewed: }
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Connecticut Department of Revenue Services"
+    url: "https://portal.ct.gov/drs"
+    anchor: "Connecticut Department of Revenue Services"
+    checked: "2026-12-24"
+  entity:
+    name: "Occupational Professional Licensing Division"
+    url: "https://portal.ct.gov/DCP/Agency-Administration/Division-Home-Pages/Occupational--Professional-Licensing-Division"
+    anchor: "Occupational Professional Licensing Division"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Connecticut Department of Labor"
+    url: "https://portal.ct.gov/dolui/benefits-booklet/benefits-booklet---a-guide-to-collecting-benefits-in-connecticut"
+    anchor: "Connecticut Department of Labor"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://portal.ct.gov/drs/taxes/trust-and-estates/tax-information, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://portal.ct.gov/drs/individuals/individual-income-tax, anchor: Estate Tax, checked: 2026-12-24}
-  transfer_tax: {url: https://portal.ct.gov/drs/businesses/new-business-portal/for-businesses, anchor: Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://portal.ct.gov/drs/businesses/new-business-portal/for-businesses, anchor: Cigarette Tax, checked: 2026-12-24}
-  licenses: {url: https://portal.ct.gov/dcp/occupational-and-professional-division/occupational--profess/continuing-education-for-occupational-and-professional-licenses, anchor: Professional Licenses, checked: 2026-12-24}
+  income_tax:
+    url: "https://portal.ct.gov/drs/drs-forms/current-year-forms/individual-income-tax-forms"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://portal.ct.gov/governor/news/press-releases/2026/08-2026/governor-lamont-announces-sales-tax-reductions?language=en_US"
+    anchor: "Sales Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://portal.ct.gov/drs/corporation-tax/tax-information"
+    anchor: "Business Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://portal.ct.gov/drs/withholding-taxes/tax-information"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://portal.ct.gov/DCP/Agency-Administration/Division-Home-Pages/Occupational--Professional-Licensing-Division"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

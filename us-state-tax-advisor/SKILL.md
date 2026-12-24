@@ -11,7 +11,9 @@ agent_created: true
 ## 名片与覆盖范围
 
 - 每个辖区仅有一张名片：`references/states/<ST>.yaml`。**只读目标州这一张名片，不得读取整个 `states/` 目录**（多州问题逐州分别打开对应文件）。
-- 名片只提供结构性枚举、官方机关与官方入口 URL、anchor 与核验日期；`schema_version: 1` 为版本字段，`deep` 预留深度包路径，`topics` 为可选入口。
+- 名片是**官方入口目录**：只含 `official_domains`、三个机关入口（`agencies.tax` / `agencies.entity` / `agencies.labor_ui`）、可选主题入口（`topics`）、预留的 `extensions` 与 `deep`。每条入口都带具体 URL、页面标题级 anchor 与核验日期。
+- **名片不含个税、销售税、SST、便利规则等结构判断**，这些一律现场检索，并按 `topic-map.md` 的关键词去官方页面查。
+- **名片是路由，不是答案**：名片只告诉你去哪个官方页面，回答不得引用名片作为结论依据。
 - 回答中引用的具体页面 URL 必须是现场打开的官方页面；域名须属于该州名片的 `official_domains` 或联邦官方域名。
 
 ## Step 1 — 澄清（先问后答）
@@ -27,7 +29,8 @@ agent_created: true
 
 ## Step 2 — 检索（现场取证）
 
-- 读取目标州名片 `references/states/<ST>.yaml`（只读这一张），按其中的机关与官方入口现场抓取；主题入口见 `references/topic-map.md`。
+- 读取目标州名片 `references/states/<ST>.yaml`（只读这一张），按其中的机关与主题入口现场抓取；主题入口见 `references/topic-map.md`。
+- 名片里没有税率、门槛、日期，也没有"某州有没有某税"这类结论：这些问题必须现场打开官方页面查，并把页面上的原文记下来。
 - 来源优先级：①法规原文 → ②官方机关指引与表格 → ③官方 FAQ → ④权威二手资料（仅作补充并显式标注）。
 - 必须核对：税年适用性、页面最近修订日期、待生效变更、地方层是否另有规则。表格号只有在现场检索确认后才可引用。
 - 多州问题逐州拆开，各读各的名片，分别核对两州官方来源；跨州通用框架见 `references/workflow/interstate-guide.md`，互惠对见 `references/interstate.yaml`。
@@ -64,7 +67,7 @@ agent_created: true
 
 | 需要什么 | 读哪个 |
 |---|---|
-| 目标州机关、官方入口与结构枚举 | `references/states/<ST>.yaml`（只读这一张） |
+| 目标州机关与官方入口（路由表） | `references/states/<ST>.yaml`（只读这一张） |
 | 主题 → 名片字段 → 检索关键词 | `references/topic-map.md` |
 | 澄清问题 | `references/workflow/intake-checklists.md` |
 | 回答骨架 | `references/workflow/answer-template.md` |

@@ -1,23 +1,48 @@
 schema_version: 1
-code: AR
-name_en: Arkansas
-name_zh: 阿肯色州
-official_domains: [dfa.arkansas.gov, atap.arkansas.gov, portal.arkansas.gov, labor.arkansas.gov]
+code: "AR"
+name_en: "Arkansas"
+name_zh: "阿肯色州"
+official_domains:
+  - "dfa.arkansas.gov"
+  - "atap.arkansas.gov"
+  - "portal.arkansas.gov"
+  - "labor.arkansas.gov"
 agencies:
-  tax: {name: Arkansas Taxpayer Access Point, url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/miscellaneous-tax/, anchor: Arkansas Taxpayer Access Point, checked: 2026-12-24}
-  entity: {name: Business, url: https://www.dfa.arkansas.gov/about/secretarys-office/, anchor: Business, checked: 2026-12-24}
-  labor_ui: {name: , url: , anchor: , checked: }
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/composite-filing/, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/, anchor: Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/motor-fuel-tax/, anchor: Local Tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/withholding-tax-branch/withholding-tax-forms-instructions/, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Arkansas Department of Finance and Administration"
+    url: "https://dfa.arkansas.gov/"
+    anchor: "Arkansas Department of Finance and Administration"
+    checked: "2026-12-24"
+  entity:
+    name: "Serving the Citizens and Businesses of Arkansas"
+    url: "https://dfa.arkansas.gov/"
+    anchor: "Serving the Citizens and Businesses of Arkansas"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Arkansas Department of Labor"
+    url: "https://labor.arkansas.gov/licensing/appraisers-abstracters-home-inspectors/"
+    anchor: "Arkansas Department of Labor"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/, anchor: Property Taxes, checked: 2026-12-24}
-  estate_tax: {url: https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/fiduciary-and-estate-income-tax-forms/, anchor: Estate Tax, checked: 2026-12-24}
-  transfer_tax: {url: https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/, anchor: Transfer Tax, checked: 2026-12-24}
-  special_taxes: {url: https://www.dfa.arkansas.gov/office/taxes/tax-credits-special-refunds/, anchor: Excise Tax, checked: 2026-12-24}
+  income_tax:
+    url: "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/fiduciary-and-estate-income-tax-forms/,"
+    anchor: "Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://www.dfa.arkansas.gov/office/taxes/excise-tax-administration/sales-use-tax/sales-use-tax-rates/,"
+    anchor: "Use Tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://www.dfa.arkansas.gov/office/taxes/income-tax-administration/withholding-tax-branch/withholding-tax-forms-instructions/,"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://dfa.arkansas.gov/taxes/property-tax"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://labor.arkansas.gov/labor/code-enforcement/boiler-inspection-licensing-and-permits/"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

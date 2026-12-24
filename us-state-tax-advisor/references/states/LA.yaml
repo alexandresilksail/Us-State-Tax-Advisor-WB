@@ -1,20 +1,49 @@
 schema_version: 1
-code: LA
-name_en: Louisiana
-name_zh: 路易斯安那州
-official_domains: [revenue.louisiana.gov, louisiana.gov, laworks.net, revenue.la.gov]
+code: "LA"
+name_en: "Louisiana"
+name_zh: "路易斯安那州"
+official_domains:
+  - "revenue.louisiana.gov"
+  - "louisiana.gov"
+  - "laworks.net"
+  - "revenue.la.gov"
+  - "sos.la.gov"
 agencies:
-  tax: {name: Louisiana Department of Revenue, url: https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/i-made-a-purchase-of-property-for-my-own-use-from-a-vendor-who-did-not-collect-the-sales-or-use-tax-from-me-is-the-purchase-taxable/, anchor: Louisiana Department of Revenue, checked: 2026-12-24}
-  entity: {name: business in Louisiana, url: https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax/, anchor: business in Louisiana, checked: 2026-12-24}
-  labor_ui: {name: Louisiana Workforce Commission, url: https://laors9.laworks.net/LaStarsRegistration, anchor: Louisiana Workforce Commission, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://esweb.revenue.louisiana.gov/IndividualIncomeTax/Login.aspx?ReturnUrl=%2fIndividualIncomeTax, anchor: Individual income tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: state_plus_local, url: https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/what-is-the-sales-tax-rate-in-louisiana, anchor: Local sales tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://revenue.louisiana.gov/businesses/widely-used-tax-types/withholding, anchor: Tax Types, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: other, url: https://revenue.louisiana.gov/individuals/general-resources/watercraft-sales-tax/, anchor: local tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://revenue.louisiana.gov/tax-professionals/general-resources/louisiana-withholding-tax-tables/, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: "Are rentals with an operator taxable?, Louisiana Department of Revenue"
+    url: "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/are-rentals-with-an-operator-taxable/"
+    anchor: "Are rentals with an operator taxable?, Louisiana Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Louisiana Secretary of State"
+    url: "https://www.sos.la.gov"
+    anchor: "Louisiana Secretary of State"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Unemployment Insurance Wage & Tax Reporting Services"
+    url: "https://www.laworks.net/UnemploymentInsurance/UI_WageTaxReportingOverview.asp"
+    anchor: "Unemployment Insurance Wage & Tax Reporting Services"
+    checked: "2026-12-24"
 topics:
-  special_taxes: {url: https://revenue.louisiana.gov/businesses, anchor: Excise Tax, checked: 2026-12-24}
+  income_tax:
+    url: "https://revenue.louisiana.gov/businesses/widely-used-tax-types/corporate-income-franchise-tax/"
+    anchor: "Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://revenue.louisiana.gov/tax-education-and-faqs/faqs/sales-tax/are-purchases-related-to-a-data-center-in-louisiana-exempt-from-sales-and-use-tax/"
+    anchor: "sales and use tax"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "http://revenue.louisiana.gov/businesses/widely-used-tax-types/withholding"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://louisiana.gov/licenses"
+    anchor: "Licenses"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "https://sos.la.gov/business-services"
+    anchor: "Business Services"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

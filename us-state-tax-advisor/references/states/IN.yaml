@@ -1,23 +1,49 @@
 schema_version: 1
-code: IN
-name_en: Indiana
-name_zh: 印第安纳州
-official_domains: [in.gov]
+code: "IN"
+name_en: "Indiana"
+name_zh: "印第安纳州"
+official_domains:
+  - "in.gov"
 agencies:
-  tax: {name: Indiana Department of Revenue, url: https://secure.in.gov/dor/i-am-a/business-corp/tax-form-types/, anchor: Indiana Department of Revenue, checked: 2026-12-24}
-  entity: {name: Indiana Secretary of State, url: https://www.in.gov/sos/business/, anchor: Indiana Secretary of State, checked: 2026-12-24}
-  labor_ui: {name: Conditions Indiana Department of Workforce Development Online Services Job Seeker Service, url: https://www.in.gov/dwd/indiana-unemployment/employers/, anchor: Conditions Indiana Department of Workforce Development Online Services Job Seeker Service, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://secure.in.gov/dor/i-am-a/individual/individual-faq, anchor: Individual Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://www.in.gov/dor/i-am-a/business-corp/sales-use-tax-refunds/, anchor: Sales and Use Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://secure.in.gov/dor/i-am-a/business-corp/tax-form-types/, anchor: Tax Types, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: county, url: https://www.in.gov/dor/i-am-a/business-corp/withholding/filing-a-wh-1, anchor: county tax, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://secure.in.gov/dor/i-am-a/individual/individual-income-tax-overview, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Indiana Department of Revenue"
+    url: "https://www.in.gov/dor/tax-forms/corporate/current-corporatepartnership"
+    anchor: "Indiana Department of Revenue"
+    checked: "2026-12-24"
+  entity:
+    name: "Welcome to the Office of Secretary of State Diego Morales"
+    url: "https://www.in.gov/sos"
+    anchor: "Welcome to the Office of Secretary of State Diego Morales"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "Indiana Unemployment for Employers: Employer Qualifications and Special Circumstances"
+    url: "https://www.in.gov/dwd/indiana-unemployment/employers/employer-guide/employer-qualifications-and-special-circumstances"
+    anchor: "Indiana Unemployment for Employers: Employer Qualifications and Special Circumstances"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://www.in.gov/dor/tax-forms/other-forms/property-tax, anchor: Property Tax, checked: 2026-12-24}
-  estate_tax: {url: https://www.in.gov/dor/tax-forms/fiduciary/, anchor: Inheritance Tax, checked: 2026-12-24}
-  special_taxes: {url: https://secure.in.gov/dor/i-am-a/individual/individual-income-tax-overview, anchor: Alcohol Tax, checked: 2026-12-24}
-  licenses: {url: https://www.in.gov/dor/i-am-a/business-corp/business-faq/, anchor: business license, checked: 2026-12-24}
+  income_tax:
+    url: "https://secure.in.gov/dor/i-am-a/individual/individual-faq"
+    anchor: "Individual Income Tax"
+    checked: "2026-12-24"
+  sales_use_tax:
+    url: "https://www.in.gov/dor/resources/tax-rates-and-reports/rates-fees-and-penalties/corporate-sales-tax-history"
+    anchor: "Sales Tax"
+    checked: "2026-12-24"
+  business_taxes:
+    url: "https://secure.in.gov/dor/i-am-a/business-corp/tax-form-types"
+    anchor: "Tax Types"
+    checked: "2026-12-24"
+  employer_withholding:
+    url: "https://secure.in.gov/dor/business-tax/withholding-income-tax/wh-3w-2-withholding-tax-electronic-filing"
+    anchor: "Withholding"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://www.in.gov/dor/tax-forms/other-forms/property-tax"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  estate_tax:
+    url: "https://www.in.gov/dor/tax-forms/individual/inheritance-tax-information"
+    anchor: "Inheritance Tax"
+    checked: "2026-12-24"
+extensions: {}
 deep: null

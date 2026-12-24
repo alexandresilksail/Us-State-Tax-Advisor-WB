@@ -2,19 +2,40 @@ schema_version: 1
 code: HI
 name_en: Hawaii
 name_zh: 夏威夷州
-official_domains: [tax.hawaii.gov, portal.ehawaii.gov, labor.hawaii.gov]
+official_domains:
+- tax.hawaii.gov
+- portal.ehawaii.gov
+- labor.hawaii.gov
+- dcca.hawaii.gov
+- cca.hawaii.gov
 agencies:
-  tax: {name: Department of Taxation, url: https://tax.hawaii.gov/ada-notice/, anchor: Department of Taxation, checked: 2026-12-24}
-  entity: {name: Business, url: https://portal.ehawaii.gov/business/tax-services/, anchor: Business, checked: 2026-12-24}
-  labor_ui: {name: Department of Labor and Industrial Relations, url: https://labor.hawaii.gov/administrative-rules/, anchor: Department of Labor and Industrial Relations, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://labor.hawaii.gov/forms/, anchor: income tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: none, url: https://tax.hawaii.gov/get, anchor: GET is NOT a sales tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  business_taxes_index: {value: other, url: https://tax.hawaii.gov/faq/, anchor: tax types, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: county, url: https://tax.hawaii.gov/get, anchor: county surcharge, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://tax.hawaii.gov/contact/, anchor: Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: none, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
+  tax:
+    name: Department of Taxation
+    url: https://tax.hawaii.gov
+    anchor: Department of Taxation
+    checked: '2026-12-24'
+  entity:
+    name: Business Registration Division
+    url: https://cca.hawaii.gov/breg/
+    anchor: Business Registration Division
+    checked: '2026-12-24'
+  labor_ui:
+    name: Department of Labor and Industrial Relations
+    url: https://labor.hawaii.gov
+    anchor: Department of Labor and Industrial Relations
+    checked: '2026-12-24'
 topics:
-  special_taxes: {url: https://tax.hawaii.gov/blog/, anchor: Excise Tax, checked: 2026-12-24}
+  special_taxes:
+    url: https://tax.hawaii.gov/get,
+    anchor: Excise Tax
+    checked: '2026-12-24'
+  income_tax:
+    url: https://tax.hawaii.gov/blog/blog14-comparing-hawaii-income-taxes/
+    anchor: Income Tax
+    checked: '2026-12-24'
+  licenses:
+    url: https://labor.hawaii.gov/hiosh/home/permits-and-certifications/
+    anchor: Permits and Certifications
+    checked: '2026-12-24'
+extensions: {}
 deep: null

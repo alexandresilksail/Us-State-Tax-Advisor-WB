@@ -1,13 +1,38 @@
+schema_version: 1
 pairs:
-  - states: [PA, MD]
-    scope: employee compensation subject to employer withholding only
-    source_A: {url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation, anchor: Pennsylvania currently has reciprocal agreements with Indiana, Maryland, checked: 2026-12-24}
-    source_B: {url: https://www.marylandtaxes.gov/forms/Tax_Publications/Administrative_Releases/Income_and_Estate_Tax_Releases/ar_it3.pdf, anchor: Written reciprocal agreements, however, were entered into with Pennsylvania, checked: 2026-12-24}
-  - states: [PA, NJ]
-    scope: employee compensation subject to employer withholding only
-    source_A: {url: https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation, anchor: Pennsylvania currently has reciprocal agreements with Indiana, Maryland, New Jersey, checked: 2026-12-24}
-    source_B: {url: https://nj.gov/treasury/taxation/njit25.shtml, anchor: PA/NJ Reciprocal Income Tax Agreement, checked: 2026-12-24}
-  - states: [IL, IA]
-    scope: compensation of Illinois residents earned in Iowa
-    source_A: {url: https://tax.illinois.gov/individuals/filingrequirements.html, anchor: Based on reciprocal agreements between Illinois and these states, checked: 2026-12-24}
-    source_B: {url: https://tax.iowa.gov/iowa-illinois-reciprocal-agreement, anchor: Iowa - Illinois Reciprocal Agreement, checked: 2026-12-24}
+  - states:
+      - "PA"
+      - "MD"
+    scope: "employee compensation subject to employer withholding only"
+    source_A:
+      url: "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation"
+      anchor: "Pennsylvania currently has reciprocal agreements with Indiana, Maryland"
+      checked: "2026-12-24"
+    source_B:
+      url: "https://www.marylandtaxes.gov/forms/Tax_Publications/Administrative_Releases/Income_and_Estate_Tax_Releases/ar_it3.pdf"
+      anchor: "Written reciprocal agreements, however, were entered into with Pennsylvania"
+      checked: "2026-12-24"
+  - states:
+      - "PA"
+      - "NJ"
+    scope: "employee compensation subject to employer withholding only"
+    source_A:
+      url: "https://www.pa.gov/agencies/revenue/forms-and-publications/pa-personal-income-tax-guide/gross-compensation"
+      anchor: "Pennsylvania currently has reciprocal agreements with Indiana, Maryland, New Jersey"
+      checked: "2026-12-24"
+    source_B:
+      url: "https://nj.gov/treasury/taxation/njit25.shtml"
+      anchor: "PA/NJ Reciprocal Income Tax Agreement"
+      checked: "2026-12-24"
+  - states:
+      - "IL"
+      - "IA"
+    scope: "compensation of Illinois residents earned in Iowa"
+    source_A:
+      url: "https://tax.illinois.gov/individuals/filingrequirements.html"
+      anchor: "Based on reciprocal agreements between Illinois and these states"
+      checked: "2026-12-24"
+    source_B:
+      url: "https://tax.iowa.gov/iowa-illinois-reciprocal-agreement"
+      anchor: "Iowa - Illinois Reciprocal Agreement"
+      checked: "2026-12-24"

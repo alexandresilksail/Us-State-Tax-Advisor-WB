@@ -1,23 +1,47 @@
 schema_version: 1
-code: RI
-name_en: Rhode Island
-name_zh: 罗得岛州
-official_domains: [tax.ri.gov, ri.gov, dlt.ri.gov]
+code: "RI"
+name_en: "Rhode Island"
+name_zh: "罗得岛州"
+official_domains:
+  - "tax.ri.gov"
+  - "ri.gov"
+  - "dlt.ri.gov"
 agencies:
-  tax: {name: Division of Taxation, url: https://tax.ri.gov/tax-sections/sales-excise-taxes, anchor: Division of Taxation, checked: 2026-12-24}
-  entity: {name: Business, url: https://www.sos.ri.gov/divisions/business-services, anchor: Business, checked: 2026-12-24}
-  labor_ui: {name: Department of Labor and Training, url: https://dlt.ri.gov/press-releases/rhode-island-based-jobs-fell-300-october-november-unemployment-rate-decreased-34-0, anchor: Department of Labor and Training, checked: 2026-12-24}
-extra_agencies: []
-facts:
-  income_tax: {value: other, url: https://tax.ri.gov/tax-amnesty, anchor: Personal Income Tax, checked: 2026-12-24, negative: false, reviewed: }
-  sales_tax: {value: other, url: https://tax.ri.gov/tax-sections/sales-excise-taxes/non-owner-occupied-property-tax, anchor: Sales Tax, checked: 2026-12-24, negative: false, reviewed: }
-  business_taxes_index: {value: other, url: https://www.ri.gov/business/, anchor: Business Taxes, checked: 2026-12-24, negative: false, reviewed: }
-  local_layer: {value: city, url: https://municipalfinance.ri.gov/property-tax-appeals, anchor: local municipality, checked: 2026-12-24, negative: false, reviewed: }
-  convenience_rule: {value: none, url: https://tax.ri.gov:443/online-services, anchor: Personal Income Tax, checked: 2026-12-24, negative: true, reviewed: 2026-12-24}
-  sst: {value: full, url: https://www.streamlinedsalestax.org/for-businesses/sales-tax-registration-sstrs, anchor: Streamlined Full Member States, checked: 2026-12-24, negative: false, reviewed: }
+  tax:
+    name: "Division of Taxation"
+    url: "https://tax.ri.gov:443/about-us"
+    anchor: "Division of Taxation"
+    checked: "2026-12-24"
+  entity:
+    name: "Register your Business Online"
+    url: "https://tax.ri.gov:443/online-services/register-your-business-online"
+    anchor: "Register your Business Online"
+    checked: "2026-12-24"
+  labor_ui:
+    name: "How to Apply for Unemployment Benefits"
+    url: "https://dlt.ri.gov/individuals/apply-unemployment-benefits"
+    anchor: "How to Apply for Unemployment Benefits"
+    checked: "2026-12-24"
 topics:
-  property_tax: {url: https://tax.ri.gov:443/guidance/information-and-faqs, anchor: Property tax, checked: 2026-12-24}
-  estate_tax: {url: https://tax.ri.gov:443/online-services/file-tax-return, anchor: Estate Tax, checked: 2026-12-24}
-  special_taxes: {url: https://tax.ri.gov:443/online-services/make-payment-online, anchor: Excise Taxes, checked: 2026-12-24}
-  licenses: {url: https://tax.ri.gov/tax-amnesty, anchor: professional license, checked: 2026-12-24}
+  business_taxes:
+    url: "https://tax.ri.gov:443/forms/business-tax-forms"
+    anchor: "Business Tax"
+    checked: "2026-12-24"
+  property_tax:
+    url: "https://tax.ri.gov/tax-sections/sales-excise-taxes/non-owner-occupied-property-tax"
+    anchor: "Property Tax"
+    checked: "2026-12-24"
+  special_taxes:
+    url: "https://tax.ri.gov/tax-sections/sales-excise-taxes"
+    anchor: "Excise Tax"
+    checked: "2026-12-24"
+  licenses:
+    url: "https://ri.gov/licenses"
+    anchor: "Licensing"
+    checked: "2026-12-24"
+  entity_registration:
+    url: "http://www.sos.ri.gov/divisions/Business-Portal/Forms"
+    anchor: "Business Services"
+    checked: "2026-12-24"
+extensions: {}
 deep: null
